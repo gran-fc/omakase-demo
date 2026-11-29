@@ -382,7 +382,7 @@ h1,h2,h3,p{margin:0}
       $('#micT').textContent='録音中 0:00';
       $('#micS').textContent='もう一度押すと、止まります。';
       st.tick=setInterval(function(){ $('#micT').textContent='録音中 '+fmt((Date.now()-st.t0)/1000) },250);
-      st.limit=setTimeout(stopRec,30000);
+      st.limit=setTimeout(function(){stopRec();toast('10分たったので、録音を止めました')},600000);
     }).catch(function(){
       stopTracks(); voiceIdle();
       toast('マイクが使えませんでした。声なしでも進めます');
