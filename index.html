@@ -401,6 +401,77 @@ button.rowx{width:100%;text-align:left;cursor:pointer}
 .reelph .pl svg{width:20px;height:20px;fill:var(--pink);margin-left:3px}
 .dstat{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--sub);margin:0 4px 8px}
 .dstat .st2{font-size:11.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:1px 9px;white-space:nowrap}
+/* プロフィール画像＝サロンの設定の入口 */
+.avbtn{flex:none;border-radius:50%;padding:0;line-height:0;margin-left:2px}
+.avbtn:active{transform:scale(.96)}
+/* 写真・動画の入口。メインは「スマホの写真・動画を選ぶ」。デモ用の写真は控えめなテキストリンク */
+label.btn.pickmain,.btn.pickmain{margin-top:10px;min-height:58px;font-size:18px;background:var(--paper);color:var(--pink);border:2px solid var(--pink);box-shadow:var(--shadow-s)}
+.btn.pickmain .ico{color:var(--pink)}
+.two .mini{min-height:56px;flex-direction:row;gap:6px;font-size:15px}
+.two .mini .ico{width:21px;height:21px}
+.demos{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
+.demolink{min-height:40px;padding:0 4px;font-size:13.5px;font-weight:700;color:var(--faint);text-decoration:underline;text-underline-offset:3px}
+/* 気になる競合サロン（見本。保存・送信しない。URLは開かない） */
+.cpnote{font-size:13.5px;color:var(--sub);font-weight:700;line-height:1.65;margin-bottom:8px}
+.clist{display:grid;gap:8px}
+.crow{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:10px 6px 10px 12px}
+.crow .m{flex:1;min-width:0}
+.crow b{display:block;font-size:15.5px;font-weight:900;line-height:1.45}
+.crow .kd{display:inline-block;font-size:11.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:0 8px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.crow .u{display:block;font-size:12.5px;color:var(--sub);font-weight:700;word-break:break-all;line-height:1.5;margin-top:2px}
+.crow .mm{display:block;font-size:12.5px;color:var(--faint);line-height:1.55;margin-top:2px}
+.crow button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--sub);border:1px solid var(--line);flex:none}
+.crow button svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.cadd{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.cadd input{min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:#fff;min-width:0}
+.cadd input:focus{outline:none;border-color:var(--pink)}
+.cadd .chips .chip{min-height:42px;font-size:14px;padding:0 12px}
+/* AIと相談して直す（見本。本物のAIにはつながない。送らない・保存しない） */
+.aiask{margin-top:14px;background:linear-gradient(160deg,#fff,#FFF3F7);border:1.5px solid var(--pink-line);border-radius:24px;padding:14px 14px 12px;box-shadow:var(--shadow-s)}
+.aiask .btn{min-height:60px;font-size:18.5px}
+.aiask p{font-size:13.5px;color:var(--sub);line-height:1.65;margin-top:8px;padding:0 2px}
+.aimerit{display:flex;gap:10px;align-items:flex-start;background:var(--pink-soft);border-radius:20px;padding:11px 14px;margin:2px 0 4px}
+.aimerit .ico{color:var(--pink);width:22px;height:22px;margin-top:2px}
+.aimerit b{display:block;font-size:15px;line-height:1.5}
+.aimerit span{display:block;font-size:13px;color:var(--sub);line-height:1.6;margin-top:2px}
+.aibase{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:8px 12px 8px 8px;margin-bottom:10px}
+.aibase img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
+.aibase .k{font-size:11.5px;font-weight:900;color:var(--sub)}
+.aibase .v{font-size:14.5px;font-weight:900;line-height:1.4;text-wrap:balance}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px}
+.bub{max-width:88%;font-size:15px;line-height:1.7;padding:9px 14px;border-radius:20px;box-shadow:var(--shadow-s);word-break:break-word}
+.bub.ai{align-self:flex-start;background:var(--paper);border-top-left-radius:6px}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;font-weight:700;border-top-right-radius:6px}
+.bub .bwho{display:block;font-size:11px;font-weight:900;color:var(--pink);margin-bottom:1px}
+.bub.typing{color:var(--faint);font-weight:700}
+.bub.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink-line);margin:0 2px;animation:dots 1s infinite}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dots{50%{transform:translateY(-4px);background:var(--pink)}}
+.rev{align-self:stretch;background:var(--paper);border:1.5px dashed var(--pink-line);border-radius:20px;padding:10px 14px 12px}
+.rev .k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--sub);margin-bottom:4px}
+.rev .k .ico{width:16px;height:16px;color:var(--pink)}
+.rev h4{margin:0 0 4px;font-size:16px;font-weight:900;line-height:1.5}
+.rev p{font-size:15px;line-height:1.8}
+.rev p span{display:block;margin-bottom:6px}
+.rev mark{background:linear-gradient(transparent 55%,#F9D2DF 55%);color:inherit;padding:0 1px}
+.rev .hash{color:var(--sub);font-size:13.5px;overflow-wrap:anywhere}
+.aiin{position:sticky;bottom:0;z-index:3;margin:6px -6px 0;padding:10px 6px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,247,242,0),var(--bg) 14px)}
+.aichips{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;flex-wrap:nowrap}
+.aichips::-webkit-scrollbar{display:none}
+.aichips .chip{flex:none;min-height:46px;font-size:14.5px;border-color:var(--pink-line);color:var(--pink);font-weight:900}
+.aichips .chip.used{background:var(--pink-soft);opacity:.6}
+.aibox{display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:5px 5px 5px 14px}
+.aibox:focus-within{border-color:var(--pink)}
+.aibox input{flex:1;min-width:0;border:0;outline:none;background:none;font:inherit;font-size:16px;color:var(--ink);padding:8px 0}
+.aibox button{flex:none;min-width:64px;min-height:44px;border-radius:16px;background:var(--pink);color:#fff;font-weight:900;font-size:15.5px}
+.aiin .btn.primary{margin-top:8px;min-height:58px;font-size:18.5px}
+.aidone .okh{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:900;margin:6px 0 10px}
+.aidone .okh i{width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center}
+.aidone .okh i .ico{width:20px;height:20px;stroke-width:2.6}
+.aidone .post .txt p span mark{background:none;padding:0}
+.likes2{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.likes2 span{font-size:13.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.likes2 span.none{color:var(--sub);background:var(--bg);border:1px solid var(--line)}
 /* 改行の整え（1〜2文字だけ次の行に落ちるのを防ぐ。Safari 17.5以降で balance、Safari 26以降で pretty が効く） */
 p,li,.lead2,.note span,.fine,.spec .r .v,.spec .r .v small,.ktab td,.dmemo,.dquote,.txt p span,.hpph div,.stock .lbl,.vtxt span{text-wrap:pretty}
 h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
@@ -417,6 +488,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     <symbol id="i-ba" viewBox="0 0 24 24"><rect x="3.500" y="6" width="7" height="12" rx="2"/><rect x="13.500" y="6" width="7" height="12" rx="2"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="M5 17l4.500-4 3 2.500L16 12l3 3"/></symbol>
     <symbol id="i-karte" viewBox="0 0 24 24"><rect x="5.500" y="4" width="13" height="16.500" rx="2.500"/><path d="M9 4v-.5h6V4"/><path d="M8.500 10h7M8.500 13.500h7M8.500 17h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.500h7l4 4V20.500H7z"/><path d="M10 12h5M10 15.500h5"/></symbol>
@@ -435,7 +507,8 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
   </defs>
 </svg>
 
-<!-- 写真を入れるための入力。写真はこの画面の中だけで使い、送りません。保存もしません。
+<!-- 写真を入れるための入力。撮った写真・選んだ写真と動画・デモ用の写真は、この画面の中だけで使い、送りません。保存もしません。
+     roll がメインの入口（「スマホの写真・動画を選ぶ」）。デモ用の写真は、デモ機で使う控えめな入口として残す。
      cam  = その場でカメラで撮る（capture あり・1枚ずつ）
      camV = 動画をその場で撮る（iPhoneで写真と動画の両方を1つの入口で開けない場合に備えて、動画だけの入口も置く）
      roll = カメラロールから選ぶ（capture なし・何枚でも一度に。写真は合計10枚、動画は3本まで） -->
@@ -452,8 +525,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     <div class="top">
       <div class="brand">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
       <span class="sample">見本</span>
-      <button type="button" class="gear" id="openSet" aria-label="サロンの設定"><svg class="ico"><use href="#i-gear"/></svg></button>
-      <img class="avatar" src="img/P36.jpg" alt="">
+      <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/P36.jpg" alt=""></button>
     </div>
     <h1 class="hello"><small><img class="slogo" src="img/logo_sample.svg" alt="ロゴ">プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
 
@@ -472,12 +544,12 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
         <h2>今日のお客様の、<br>喜びの声を記録します</h2>
         <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。</p>
         <button type="button" class="btn primary" id="startVoice"><svg class="ico"><use href="#i-mic"/></svg>声を記録する</button>
-        <div class="three">
-          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで<br>撮る</label>
-          <label class="mini" for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
-          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを<br>撮る</label>
+        <label class="btn pickmain" for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>スマホの写真・動画を選ぶ</label>
+        <div class="two">
+          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで撮る</label>
+          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを撮る</label>
         </div>
-        <button type="button" class="btn plain" id="useSample">見本の写真で試す</button>
+        <div class="demos"><button type="button" class="demolink" id="useSample">デモ用の写真を使う</button></div>
       </div>
     </article>
 
@@ -491,7 +563,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     <div id="draftHome"></div>
     <button type="button" class="morebtn" id="openDrafts"><span>下書きをすべて見る（<span id="draftN">5</span>件・見本）</span><span class="go">›</span></button>
     <button type="button" class="setrow" id="openSet2"><svg class="ico"><use href="#i-gear"/></svg><span><b>サロンの設定（見本）</b><span>メニューとロゴを、サロンごとに登録できます</span></span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v5）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v6）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -529,17 +601,14 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <p class="nophoto" id="noPhoto">施術の写真、ビフォーアフター、お店、カルテの写真を、10枚まで残せます。</p>
       <div class="phhead hide" id="vHead" style="margin-top:12px"><b>このお客様の動画</b><span id="vCount">0 / 3本</span></div>
       <div class="thumbs hide" id="vthumbs"></div>
-      <div class="three">
-        <label class="mini" for="cam" id="shoot2" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで<br>撮る</label>
-        <label class="mini" for="roll" id="pickRoll2" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
-        <label class="mini" for="camV" id="shootV" role="button"><svg class="ico"><use href="#i-video"/></svg>動画を<br>撮る</label>
+      <label class="btn pickmain" for="roll" id="pickRoll2" role="button"><svg class="ico"><use href="#i-roll"/></svg>スマホの写真・動画を選ぶ</label>
+      <div class="two">
+        <label class="mini" for="cam" id="shoot2" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで撮る</label>
+        <label class="mini" for="camV" id="shootV" role="button"><svg class="ico"><use href="#i-video"/></svg>動画を撮る</label>
       </div>
-      <div class="minis">
-        <button type="button" id="useSample2"><svg class="ico"><use href="#i-photo"/></svg>見本の写真</button>
-        <button type="button" id="useSampleV"><svg class="ico"><use href="#i-video"/></svg>見本の動画</button>
-      </div>
+      <div class="demos"><button type="button" class="demolink" id="useSample2">デモ用の写真を使う</button><button type="button" class="demolink" id="useSampleV">デモ用の動画を使う</button></div>
       <div class="phmsg" id="phMsg"></div>
-      <p class="rules" id="mediaRules">写真は10枚まで、動画は3本までです（おひとり分）。動画は3分までがおすすめです（3分を超えるリールは、新しい人にはおすすめされません）。15分を超える動画と、300MBを超える動画は、重くなるので入れません。カメラロールからは、写真と動画をまとめて選べます。</p>
+      <p class="rules" id="mediaRules">写真は10枚まで、動画は3本までです（おひとり分）。動画は3分までがおすすめです（3分を超えるリールは、新しい人にはおすすめされません）。15分を超える動画と、300MBを超える動画は、重くなるので入れません。「スマホの写真・動画を選ぶ」では、アルバムから写真と動画をまとめて選べます。上限を超えた分は足さずに、理由をお知らせします。</p>
     </div>
 
     <div class="q"><svg class="ico"><use href="#i-memo"/></svg>メモ<small>書かなくても大丈夫です</small></div>
@@ -677,7 +746,18 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <div class="mlist" id="mlist"></div>
       <div class="madd"><input type="text" id="mname" maxlength="20" placeholder="メニューの名前（例：まつ毛パーマ）" enterkeyhint="done"><button type="button" id="madd">足す</button></div>
     </div>
-    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の設定です。ここで変えた内容は、保存も送信もしません。アプリを閉じると、見本のメニューとロゴにもどります。</span></div>
+    <div class="q"><svg class="ico"><use href="#i-shop"/></svg>気になる競合サロン<small>キックオフで登録します</small></div>
+    <div class="card">
+      <p class="cpnote">キックオフのときに、気になるサロンのホームページ・ホットペッパー・インスタのURLをお聞きして、登録します。AIが原案を作るとき、あなたのお店の特徴が伝わる言い方を選ぶ参考にします。原稿に競合の名前は出しません。</p>
+      <div class="clist" id="clist"></div>
+      <div class="cadd">
+        <input type="text" id="cname" maxlength="30" placeholder="店名（例：サロン〇〇）" aria-label="競合サロンの店名">
+        <input type="url" id="curl" maxlength="200" placeholder="URL（例：https://example.com/salon）" aria-label="競合サロンのURL" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="chips one" id="ckind"><button type="button" class="chip on" data-k="HP">HP</button><button type="button" class="chip" data-k="ホットペッパー">ホットペッパー</button><button type="button" class="chip" data-k="インスタ">インスタ</button><button type="button" class="chip" data-k="そのほか">そのほか</button></div>
+        <button type="button" class="btn ghost" id="cadd" style="min-height:52px;font-size:16px">この競合サロンを足す</button>
+      </div>
+    </div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の設定です。店名とURLは架空です。ここで変えた内容は、保存も送信もしません。URLを開くこともしません。アプリを閉じると、見本のメニュー・ロゴ・競合サロンにもどります。</span></div>
   </section>
 
   <!-- ===== 画面5：お客様の笑顔DB（見本一覧） ===== -->
@@ -723,6 +803,33 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     </div>
     <div id="draftDetail"></div>
     <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。文章は見本（架空）です。</span></div>
+  </section>
+
+  <!-- ===== 画面9：AIと相談して直す（見本。本物のAIにはつながらない。送らない・保存しない。もどると消える） ===== -->
+  <section class="view" id="v-aichat">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backAi" aria-label="下書きにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>AIと相談して直す</h1><span class="sample">見本</span>
+    </div>
+    <div class="aibase" id="aiBase"></div>
+    <div class="aimerit"><svg class="ico"><use href="#i-heart"/></svg><div><b>あなたの好みを覚えて、次から反映します</b><span>言い回しや絵文字の量など、相談した内容から好みを覚えます。次の下書きは、その好みとお客様の声を合わせて作ります。</span></div></div>
+    <div id="aiTalk">
+      <div class="chat" id="chat"></div>
+      <div class="aiin" id="aiIn">
+        <div class="aichips" id="aiChips">
+          <button type="button" class="chip" data-q="もっとやわらかく">もっとやわらかく</button>
+          <button type="button" class="chip" data-q="写真の説明を増やして">写真の説明を増やして</button>
+          <button type="button" class="chip" data-q="もう少し短く">もう少し短く</button>
+          <button type="button" class="chip" data-q="絵文字を少しだけ">絵文字を少しだけ</button>
+          <button type="button" class="chip" data-q="個室の静かさを伝えて">個室の静かさを伝えて</button>
+        </div>
+        <div class="aibox"><input type="text" id="aiText" maxlength="100" enterkeyhint="send" autocomplete="off" placeholder="例：絵文字はなしで" aria-label="AIに伝えること"><button type="button" id="aiSend">送る</button></div>
+        <button type="button" class="btn primary" id="aiOk"><svg class="ico"><use href="#i-heart"/></svg>これでOK</button>
+      </div>
+    </div>
+    <div class="aidone hide" id="aiDone"></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>デモでは、本物のAIにはつながっていません。返事と直した原稿は、あらかじめ用意した見本です。相談した内容は、どこにも送らず、保存もしません。もどると消えます。</span></div>
   </section>
 
   <div class="sheet" id="numSheet" role="dialog" aria-modal="true">
@@ -1261,7 +1368,34 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
   on('#openSet',function(){ go('settei') });
   on('#openSet2',function(){ go('settei') });
   on('#back3',function(){ go('home') });
-  function resetSettings(){ st.menus=MENU0.slice(); $('#mname').value=''; setLogo(LOGO0); drawMenus() }
+
+  /* ---------- 気になる競合サロン（キックオフで登録する見本。店名もURLも架空。保存・送信しない。URLは開かない） ---------- */
+  var COMP0=[
+    {name:'サロン・ド・ミモザ（架空）',kind:'HP',url:'https://example.com/mimosa/',date:'2026-11-20',memo:'駅から歩いて3分。フェイシャルのメニューが多い'},
+    {name:'エステ ルーチェ 駅前店（架空）',kind:'ホットペッパー',url:'https://example.net/hotpepper/luce/',date:'2026-11-20',memo:'夜21時まで営業。はじめての方向けのコースがある'},
+    {name:'beauty_hinata（架空）',kind:'インスタ',url:'https://example.org/instagram/beauty_hinata',date:'2026-11-20',memo:'スタッフ紹介と店内の写真をよく投稿している'}
+  ], MAX_COMP=10;
+  st.comps=COMP0.slice();
+  function drawComps(){
+    $('#clist').innerHTML=st.comps.map(function(c,i){
+      return '<div class="crow"><div class="m"><b><span class="kd">'+esc(c.kind)+'</span>'+esc(c.name)+'</b><span class="u">'+esc(c.url)+'</span><span class="mm">'+(c.memo? esc(c.memo)+'　' : '')+'登録：'+esc(c.date)+'</span></div><button type="button" data-i="'+i+'" aria-label="'+esc(c.name)+'を消す">'+X_SVG+'</button></div>';
+    }).join('') || '<p class="cpnote" style="margin:0">いまは登録がありません（見本）。</p>';
+  }
+  $('#clist').addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(!b) return; st.comps.splice(+b.getAttribute('data-i'),1); drawComps(); toast('消しました（保存はしません）') });
+  $('#ckind').addEventListener('click',function(ev){ var c=ev.target.closest('.chip'); if(!c) return; $$('#ckind .chip').forEach(function(x){x.classList.toggle('on',x===c)}) });
+  function addComp(){
+    var n=($('#cname').value||'').replace(/\s+/g,' ').trim(), u=($('#curl').value||'').trim(), k=$('#ckind .chip.on');
+    if(!n){ toast('店名を入れてください'); return }
+    if(!/^https?:\/\/[^\s]+\.[^\s]+/.test(u)){ toast('URLは https:// から入れてください'); return }
+    if(st.comps.length>=MAX_COMP){ toast('このデモでは、競合サロンは10件までです'); return }
+    var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    st.comps.push({name:n,kind:k?k.getAttribute('data-k'):'HP',url:u,date:ds+'（この画面だけ）',memo:''});
+    $('#cname').value=''; $('#curl').value=''; drawComps(); toast('足しました（保存も送信もしません）');
+  }
+  on('#cadd',addComp);
+  function resetComps(){ st.comps=COMP0.slice(); $('#cname').value=''; $('#curl').value=''; $$('#ckind .chip').forEach(function(x,i){x.classList.toggle('on',i===0)}); drawComps() }
+  drawComps();
+  function resetSettings(){ st.menus=MENU0.slice(); $('#mname').value=''; setLogo(LOGO0); drawMenus(); resetComps() }
   drawMenus(); drawNums(); drawPhotos();
 
   /* ---------- もどる・最初にもどる ---------- */
@@ -1270,7 +1404,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     clearPhotos(); clearMemo();
     $('#ok').classList.add('on');
     $$('.chips .chip').forEach(function(x){x.classList.remove('on')});
-    showIg('feed'); showTab('ig'); $('#making').classList.remove('on'); closeNum();
+    showIg('feed'); showTab('ig'); $('#making').classList.remove('on'); closeNum(); aiReset();
     go('home');
   }
   // 閉じたときは、数字とサロンの設定も見本にもどす
@@ -1370,10 +1504,126 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     else if(d.kind==='reel') h+='<div class="reelph"><span class="hint">リールの案（静止画の見本）</span><img src="'+esc(d.img)+'" alt=""><div class="pl"><i>'+PLAY+'</i></div><div class="cap"><b>'+d.capB+'</b>'+lg+'</div></div><div class="txt"><div class="k">動画の流れ（案）</div><ol class="plan" style="padding-left:1.3em;margin:0">'+d.plan.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><div class="k">キャプション</div><p>'+body+'</p><p class="hash">'+esc(d.hash)+'</p></div>';
     else h+='<div class="hpph"><img src="'+esc(d.img)+'" alt=""><div>残した写真を、<br>ブログにも使えます。</div></div><div class="txt"><div class="k">掲載先：ブログ（サロンボードから投稿）</div><div class="k">タイトル</div><h3>'+esc(d.title)+'</h3><span class="mihon" style="margin-left:0">見本</span><div class="k">本文</div><p>'+body+'</p></div>';
     h+='<div class="spec">'+dspec(d,txt)+'</div></article>';
-    h+='<button type="button" class="btn primary" id="dCopy" style="margin-top:14px"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>';
+    h+='<div class="aiask"><button type="button" class="btn primary" id="dAi"><svg class="ico"><use href="#i-chat"/></svg>AIと相談して直す</button><p>「もっとやわらかく」などのボタンか、言葉で伝えると、AIが直した原稿を出します（見本）。</p></div>';
+    h+='<button type="button" class="btn ghost" id="dCopy" style="margin-top:12px"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>';
     $('#draftDetail').innerHTML=h; $('#dTitle').textContent=KH[d.kind]; go('draft');
+    on('#dAi',function(){ aiOpen(d) });
     on('#dCopy',function(){ var t=(d.title? d.title+'\n\n':'')+txt; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast('コピーしました（この端末の中だけです）')},function(){toast('コピーできませんでした')}) } else toast('コピーできませんでした') });
   }
+
+  /* ---------- AIと相談して直す（見本） ----------
+     本物のAIは呼ばない。返事と直した原稿は、下に用意した見本の組み合わせ。
+     相談の中身は、この画面の変数の中だけ。送らない・保存しない。もどる／最初にもどる／閉じると消える。 */
+  var PHOTO_NOTE={d1:'写真は、施術のあとに撮らせていただいた一枚です（掲載の許可あり）。',
+    d2:'動画では、ヘッドスパの手元と、お部屋のようすを映しています。',
+    d3:'写真は、お店の外観です。はじめての方は、この入口を目印にお越しください。',
+    d4:'写真は、施術のあとに、お客様と一緒に記録の写真を撮っているところです。',
+    d5:'写真は、はじめにお話をうかがうカウンセリングの席です。'};
+  var LIKE={soft:'語尾はやわらかく',photo:'写真の説明を一文そえる',short:'文章は短め',emoji:'絵文字は少しだけ',noemoji:'絵文字は使わない',room:'個室の静かさを伝える'};
+  var REPLY={
+    soft:'語尾をやわらかくしました。「どうぞ」を「お気軽にどうぞ」にして、はじめての方へのひと言を最後に足しています。',
+    photo:'写真に何が写っているかを、一文で足しました。',
+    short:'まんなかの段落を外して、短くしました。お客様の言葉は、そのまま残しています。',
+    short0:'これより短くすると、お客様の言葉が削れてしまいます。長さは、このままにしています。',
+    emoji:'絵文字を2つだけ足しました。多いと読みにくくなるので、控えめにしています。',
+    noemoji:'絵文字を使わない形にしました。',
+    room:'個室で静かに過ごせることを、2文目に入れました。',
+    same:'その直しは、もう入っています。ほかに直したいところがあれば、教えてください。',
+    ng:'「必ず」や「〇%」のように効果を言い切る言葉は、媒体の決まりと法律に合わせて使いません。かわりに、お客様が話した言葉をそのまま生かしています。原稿は変えていません。',
+    other:'見本のため、書いていただいた言葉のとおりには直せません。近い直し方として、語尾をやわらかくした案をお見せします。',
+    other2:'見本のため、書いていただいた言葉のとおりには直せません。原稿は今のままにしています。下のボタンの直し方も試せます。'};
+  var ai={d:null, f:{}, turns:0, timer:null};
+  function aiText(d,f){
+    // もとの段落に、選ばれた直しを決まった順で当てる。足した文・変えた文は印をつける。
+    var ps=d.body.map(function(t){return {t:t,c:false}});
+    if(f.short && ps.length>=3) ps.splice(1,1);
+    if(f.room) ps.splice(1,0,{t:'施術のあいだは、ほかのお客様と顔を合わせない、静かな個室です。',c:true});
+    if(f.photo) ps.splice(1,0,{t:PHOTO_NOTE[d.id]||'写真は、当サロンのお部屋のようすです。',c:true});
+    if(f.soft){
+      ps.forEach(function(p){ var n=p.t.replace(/からどうぞ。/,'から、お気軽にどうぞ。').replace(/でご確認ください。/,'で、ゆっくりご覧くださいね。'); if(n!==p.t){p.t=n;p.c=true} });
+      ps.push({t:'はじめての方も、どうぞ安心してお越しくださいね。',c:true});
+    }
+    if(f.emoji && !f.noemoji){ ps[0]={t:ps[0].t+'🌿',c:true}; var L=ps.length-1; ps[L]={t:ps[L].t+'☺️',c:true} }
+    return ps;
+  }
+  function aiPlain(d,ps){ return (d.title? d.title+'\n\n':'')+ps.map(function(p){return p.t}).join('\n\n')+(d.hash?'\n\n'+d.hash:'') }
+  function aiHtml(d,ps,marks){
+    var h=d.title? '<h4>'+esc(d.title)+'</h4>' : (d.head? '<h4>'+esc(d.head)+'</h4>' : '');
+    h+='<p>'+ps.map(function(p){ var t=esc(p.t).replace(/\n/g,'<br>'); return '<span>'+(marks&&p.c?'<mark>'+t+'</mark>':t)+'</span>' }).join('')+'</p>';
+    if(d.hash) h+='<p class="hash">'+esc(d.hash)+'</p>';
+    return h;
+  }
+  function aiBub(cls,html){ var e=document.createElement('div'); e.className='bub '+cls; e.innerHTML=html; $('#chat').appendChild(e); return e }
+  function aiReset(){
+    clearTimeout(ai.timer); ai={d:null,f:{},turns:0,timer:null};
+    var c=$('#chat'); if(c) c.innerHTML=''; var t=$('#aiText'); if(t) t.value='';
+    $$('#aiChips .chip').forEach(function(b){b.classList.remove('used')});
+    $('#aiTalk').classList.remove('hide'); $('#aiDone').classList.add('hide'); $('#aiDone').innerHTML='';
+  }
+  function aiOpen(d){
+    aiReset(); ai.d=d;
+    $('#aiBase').innerHTML='<img src="'+esc(d.img)+'" alt=""><div><div class="k">相談する下書き：'+KN[d.kind]+'</div><div class="v">'+esc(d.head||d.title||d.capB.replace(/<br>/g,''))+'</div></div>';
+    aiBub('ai','<span class="bwho">AI（見本）</span>この下書きを、どう直しますか？<br>下のボタンを押すか、言葉で書いて「送る」を押してください。');
+    go('aichat');
+  }
+  function aiRead(q){
+    // 書かれた言葉から、直し方を選ぶ（見本の決まった組み合わせだけ）
+    if(/必ず|絶対|消え|治|%|％|No\.?1|ナンバーワン|一番|最高/.test(q)) return ['ng'];
+    var k=[];
+    if(/絵文字|えもじ|顔文字/.test(q)) k.push(/なし|無し|いらない|要らない|外|使わない|やめ|消して/.test(q)?'noemoji':'emoji');
+    if(/やわらか|柔らか|やさし|優し|かたい|固い|硬い|親しみ/.test(q)) k.push('soft');
+    if(/写真|画像|動画/.test(q)) k.push('photo');
+    if(/短|長い|長すぎ|簡潔|へら|減ら/.test(q)) k.push('short');
+    if(/個室|静か|ひとり|一人|プライベート/.test(q)) k.push('room');
+    return k.length? k : ['other'];
+  }
+  function aiAsk(q){
+    q=String(q||'').trim(); if(!q||!ai.d) return;
+    var d=ai.d; ai.turns++;
+    aiBub('me',esc(q));
+    var typing=aiBub('ai typing','<i></i><i></i><i></i>');
+    typing.scrollIntoView({block:'nearest'});
+    var keys=aiRead(q), msgs=[], changed=false;
+    keys.forEach(function(k){
+      if(k==='ng'){ msgs.push(REPLY.ng); return }
+      if(k==='other'){ if(ai.f.soft){ msgs.push(REPLY.other2); return } msgs.push(REPLY.other); ai.f.soft=true; changed=true; return }
+      if(k==='short' && d.body.length<3){ msgs.push(REPLY.short0); return }
+      if(k==='noemoji'){ if(ai.f.noemoji){ msgs.push(REPLY.same); return } ai.f.noemoji=true; ai.f.emoji=false; changed=true; msgs.push(REPLY.noemoji); return }
+      if(k==='emoji' && ai.f.noemoji){ ai.f.noemoji=false }
+      if(ai.f[k]){ msgs.push(REPLY.same); return }
+      ai.f[k]=true; changed=true; msgs.push(REPLY[k]);
+    });
+    var chip=$$('#aiChips .chip').filter(function(b){return b.getAttribute('data-q')===q})[0]; if(chip) chip.classList.add('used');
+    clearTimeout(ai.timer);
+    ai.timer=setTimeout(function(){
+      typing.classList.remove('typing'); typing.innerHTML='<span class="bwho">AI（見本）</span>'+msgs.map(esc).join('<br>');
+      if(changed){
+        var r=document.createElement('div'); r.className='rev';
+        r.innerHTML='<div class="k"><svg class="ico"><use href="#i-doc"/></svg><span>直した原稿（見本）。<span style="color:var(--pink)">印のところ</span>が変わりました</span></div>'+aiHtml(d,aiText(d,ai.f),true);
+        $('#chat').appendChild(r);
+      }
+      typing.scrollIntoView({block:'start',behavior:'smooth'});
+    },900);
+  }
+  function aiFinish(){
+    if(!ai.d) return; clearTimeout(ai.timer);
+    var d=ai.d, ps=aiText(d,ai.f), likes=Object.keys(ai.f).filter(function(k){return ai.f[k]});
+    var h='<div class="okh"><i><svg class="ico"><use href="#i-check"/></svg></i>仕上がりました（見本）</div>';
+    h+='<article class="post"><div class="hpph"><img src="'+esc(d.img)+'" alt=""><div>'+KN[d.kind]+'<br>仕上げた原稿</div></div><div class="txt">'+aiHtml(d,ps,false).replace('<h4>','<h3>').replace('</h4>','</h3>')+'</div></article>';
+    h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-heart"/></svg>今回の相談で覚える好み（見本）</div><div class="likes2">'+(likes.length? likes.map(function(k){return '<span>'+LIKE[k]+'</span>'}).join('') : '<span class="none">今回は、もとの原稿のまま</span>')+'</div>';
+    h+='<p class="fine" style="text-align:left;margin-top:8px">本番では、この好みを覚えて、次の下書きから反映します。デモでは覚えません。もどると消えます。</p></div>';
+    h+='<button type="button" class="btn primary" id="aiCopy" style="margin-top:12px"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>';
+    h+='<button type="button" class="btn ghost" id="aiBack2" style="margin-top:8px"><svg class="ico"><use href="#i-back"/></svg>下書きにもどる</button>';
+    $('#aiDone').innerHTML=h; $('#aiTalk').classList.add('hide'); $('#aiDone').classList.remove('hide');
+    window.scrollTo(0,0);
+    on('#aiCopy',function(){ var t=aiPlain(d,ps); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast('コピーしました（この端末の中だけです）')},function(){toast('コピーできませんでした')}) } else toast('コピーできませんでした') });
+    on('#aiBack2',function(){ var id=d.id; aiReset(); openDraft(id,draftFrom) });
+  }
+  $$('#aiChips .chip').forEach(function(b){ b.addEventListener('click',function(){ aiAsk(b.getAttribute('data-q')) }) });
+  on('#aiSend',function(){ var t=$('#aiText'); aiAsk(t.value); t.value='' });
+  $('#aiText').addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); aiAsk(this.value); this.value='' } });
+  on('#aiOk',aiFinish);
+  on('#backAi',function(){ var id=ai.d&&ai.d.id; aiReset(); if(id) openDraft(id,draftFrom); else go('drafts') });
   drawSmileList(); drawDrafts();
   on('#openSmile',function(){ go('smile') });
   on('#openDrafts',function(){ go('drafts') });
@@ -1381,7 +1631,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
   on('#backS2',function(){ go('smile') });
   on('#backD1',function(){ go('home') });
   on('#backD2',function(){ go(draftFrom) });
-  window.__omakase={openSmile:openSmile,openDraft:openDraft,go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
+  window.__omakase={aiOpen:function(id){aiOpen(DRAFTS.filter(function(x){return x.id===id})[0])},aiAsk:aiAsk,aiFinish:aiFinish,ai:function(){return ai},openSmile:openSmile,openDraft:openDraft,go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
 })();
 </script>
 </body>

@@ -190,15 +190,57 @@ td b{font-weight:900}
 .loop span{background:var(--paper);border-radius:99px;padding:6px 14px;box-shadow:var(--shadow-s)}
 .loop i{font-style:normal;color:var(--pink)}
 
-/* 6 承認 */
-.apv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.apv .idea{display:flex;flex-direction:column;margin:0}
-.apv .acts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
-.apv .acts .btn{width:100%;min-height:54px;font-size:17px}
-.apv .st{display:none;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;background:#E8F3EC;color:#2E6B4F;font-weight:900;font-size:17px}
-.apv .idea.ok .st{display:flex}.apv .idea.ok .acts{display:none}
-.apv .idea.ok{outline:2px solid #BFE0CC}
-.apv .idea.fix .st{display:flex;background:var(--beige);color:var(--sub)}.apv .idea.fix .acts{display:none}
+/* 6 オーナーとAIの壁打ち */
+.wall{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.logs{display:grid;gap:12px}
+.lg{background:var(--bg);border-radius:20px;padding:12px 14px}
+.lg .lh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:8px}
+.lg .lh .dt{font-size:13px;font-weight:900;color:var(--sub);white-space:nowrap}
+.lg .lh .pill{margin:0}
+.lg .lh b{flex-basis:100%;font-size:15.5px;line-height:1.5}
+.say{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.say .who{flex:none;font-size:12px;font-weight:900;border-radius:99px;padding:2px 9px;margin-top:3px;white-space:nowrap}
+.say .who.o{background:var(--pink);color:#fff}
+.say .who.a{background:var(--beige);color:var(--sub)}
+.say p{font-size:15px;line-height:1.7;background:var(--paper);border-radius:4px 16px 16px 16px;padding:6px 12px;min-width:0}
+.say.o p{background:var(--pink-soft)}
+.likes{list-style:none;margin:4px 0 0;padding:0}
+.likes li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid #F3ECE3}
+.likes li:last-child{border-bottom:0}
+.likes li i{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.likes li b{font-size:17px;line-height:1.45}
+.likes li span{font-size:14px;color:var(--sub);line-height:1.6}
+.likes li small{display:inline-block;font-size:12px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.mix{background:linear-gradient(160deg,#fff,#FFF6F9);border:2px solid var(--pink-line)}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px;font-weight:900}
+.eq span{background:var(--paper);border-radius:99px;padding:6px 14px;box-shadow:var(--shadow-s);font-size:15px;white-space:nowrap}
+.eq i{font-style:normal;color:var(--pink);font-size:20px}
+.mix p{font-size:15.5px;line-height:1.75}
+.mix .nx{background:var(--paper);border-radius:18px;padding:12px 14px;margin-top:12px}
+.mix .nx .k{font-size:12.5px;font-weight:900;color:var(--sub)}
+.mix .nx b{display:block;font-size:18px;line-height:1.5;margin:2px 0 4px}
+.mix .nx p{font-size:15px}
+.foot2{display:none}
+/* 競合との違い（画面3）・競合サロン（画面8） */
+.diff{margin-top:16px}
+.diff .dg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:6px}
+.diff .dc{background:var(--bg);border-radius:18px;padding:12px 14px}
+.diff .dc .k{font-size:12.5px;font-weight:900;color:var(--sub);margin-bottom:4px}
+.diff .dc p{font-size:15px;line-height:1.7}
+.diff .dc.me{background:var(--pink-soft)}
+.diff .dc.me b{display:block;font-size:17px;line-height:1.5;margin:2px 0}
+.diff .rule{font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.7}
+.comp{margin-top:16px}
+.db>.card{min-width:0}
+.comp td{white-space:normal;text-align:left;vertical-align:top}
+.comp th{text-align:left}
+.comp td.u{font-size:13.5px;color:var(--sub);word-break:break-all;min-width:180px}
+.comp td.m{font-size:14px;color:var(--sub);min-width:200px}
+.comp td.n{font-weight:900;min-width:150px}
+.comp td.d{white-space:nowrap}
+.comp .tagm{white-space:nowrap}
+.comp .kd{display:inline-block;font-size:12.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:1px 9px;white-space:nowrap}
+
 
 /* 7 サロンに届く */
 .deliver{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:center}
@@ -209,13 +251,13 @@ td b{font-weight:900}
 @keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
 .push img{width:38px;height:38px;border-radius:10px;flex:none}
 .push b{display:block;font-size:14px}
-.push span{font-size:13px;color:var(--sub);line-height:1.5}
+.push span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
 .screen .h{font-size:20px;font-weight:900;margin:18px 4px 8px}
 .screen .r{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;box-shadow:var(--shadow-s);padding:8px;margin-bottom:8px}
 .screen .r img{width:48px;height:48px;border-radius:12px;object-fit:cover}
 .screen .r .k{font-size:11.5px;color:var(--sub);font-weight:700;line-height:1.3}
 .screen .r .v{font-size:14.5px;font-weight:900;line-height:1.4}
-.screen .r .nw{margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:1px 8px}
+.screen .r .nw{white-space:nowrap;flex:none;margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:1px 8px}
 .screen .nt{font-size:12px;color:var(--sub);text-align:center;margin-top:12px;line-height:1.6}
 .pts{display:grid;gap:12px}
 .pts .it{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow-s)}
@@ -240,6 +282,134 @@ td b{font-weight:900}
 .toast{position:fixed;left:calc(50% + 140px);bottom:100px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:16px;font-weight:700;padding:12px 22px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.mats{grid-template-columns:1fr 1fr}.voicecard{grid-row:auto}}
+/* ここから下は、Macの広い画面（1280px以上）には効かない。iPad とスマホのための調整 */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none}
+@media (max-width:1279px){
+  .wrap{grid-template-columns:252px 1fr}
+  .side{padding:20px 12px}
+  .logo b{font-size:20px}
+  .nav button{font-size:14.5px;padding:9px 10px;white-space:nowrap}
+  table{font-size:14.5px}
+  th,td{padding:8px 7px}
+  .ctr i{display:none}
+  .main{padding:20px 24px 120px}
+  .bar{flex-wrap:wrap;row-gap:10px}
+  .flow{order:3;flex-basis:100%;flex-wrap:wrap;row-gap:6px}
+  .flow span{white-space:nowrap}
+  .db{grid-template-columns:1fr}
+  .deliver{grid-template-columns:340px 1fr;gap:24px}
+  .phone{width:330px;height:660px}
+  .wall{grid-template-columns:1fr 1fr}
+  .pager{right:24px}
+  .toast{left:calc(50% + 126px)}
+}
+@media (max-width:1100px){
+  .arrive{grid-template-columns:1fr}
+  .ideas{grid-template-columns:1fr 1fr}
+  .charts{grid-template-columns:1fr 1fr}
+  .charts .ch:last-child{grid-column:span 2}
+  .learn{grid-template-columns:1fr}
+  .wall{grid-template-columns:1fr}
+  .deliver{grid-template-columns:1fr}
+  .diff .dg{grid-template-columns:1fr}
+}
+/* iPad の縦とスマホ：左のメニューを、上の横スクロールのタブにする */
+@media (max-width:900px){
+  .wrap{display:block}
+  .side{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-right:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:0 4px 14px rgba(120,84,60,.06)}
+  .logo{padding:0;flex:none;line-height:1.25}
+  .logo small{font-size:10.5px}
+  .logo b{font-size:15px}
+  .logo br,.logo .s{display:none}
+  .nav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:none;white-space:nowrap;min-height:44px;padding:6px 14px 6px 6px;font-size:14.5px;border:1px solid var(--line);background:var(--paper);border-radius:99px}
+  .nav button.on{border-color:var(--pink-line)}
+  .nav button .n{width:26px;height:26px;font-size:13px}
+  .side .foot{display:none}
+  .foot2{display:block;font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+  .main{padding:16px 20px 130px;overflow:clip}
+  .flow{display:none}
+  .mihonbig{font-size:14px;padding:5px 14px}
+  .ttl h1{font-size:25px}
+  .lede{margin-left:0;font-size:16px}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .mats{grid-template-columns:1fr 1fr}
+  .pager{left:0;right:0;bottom:0;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,247,242,0),rgba(251,247,242,.96) 30%)}
+  .pager .btn{flex:1;max-width:320px;min-height:60px;padding:0 16px}
+  .toast{left:50%;bottom:110px;max-width:90vw;text-align:center}
+  /* 1〜2文字だけ次の行に落ちるのを減らす（効くのは対応しているブラウザだけ） */
+  h1,h2,h3,b,.lg .lh b{text-wrap:balance}
+  p,li,span{text-wrap:pretty}
+}
+/* スマホ */
+@media (max-width:600px){
+  body{font-size:16px}
+  .side{padding:6px 8px 6px 12px;gap:8px}
+  .logo b{font-size:13.5px}
+  .main{padding:12px 14px 120px}
+  .main::before{width:300px;height:300px;right:-140px;top:-120px}
+  .bar{gap:8px;margin-bottom:14px}
+  .shop{padding:4px 12px 4px 4px;min-width:0;flex:1}
+  .shop img{width:36px;height:36px}
+  .shop b{font-size:14px}
+  .shop small{font-size:11.5px}
+  .mihonbig{font-size:12.5px;padding:4px 11px;flex:none}
+  .ttl{align-items:flex-start;gap:10px}
+  .ttl .n{width:34px;height:34px;font-size:16px;margin-top:2px}
+  .ttl h1{font-size:21px;line-height:1.45}
+  .tagm{font-size:11.5px}
+  .lede{font-size:15px;margin-bottom:14px}
+  .card{padding:16px;border-radius:22px}
+  .bell{padding:20px;border-radius:24px}
+  .bell h2{font-size:21px}
+  .bell h2 br{display:none}
+  .bell .thumbs{flex-wrap:wrap;gap:8px}
+  .bell .thumbs div{width:58px;height:58px;border-radius:14px}
+  .btn{min-height:56px;padding:0 18px;font-size:17px}
+  .bell .btn,.mkrow .btn{width:100%}
+  .mkrow{flex-wrap:wrap}
+  .mats{grid-template-columns:1fr}
+  .ideas{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 14px}
+  .kpi .v{font-size:25px}
+  .charts{grid-template-columns:1fr}
+  .charts .ch:last-child{grid-column:auto}
+  .card h3.h3t{flex-wrap:wrap}
+  .h3t .tbtn{margin-left:30px}
+  .bell .btn{position:relative;z-index:1}
+  .swipe{display:block;font-size:12.5px;font-weight:700;color:var(--faint);margin:0 0 4px}
+  table{font-size:14.5px}
+  .word{grid-template-columns:96px 1fr 50px;gap:8px}
+  .word b{font-size:15.5px}
+  .next b.c{font-size:20px}
+  .loop{font-size:13.5px}
+  .loop span{padding:4px 10px}
+  .phone{width:100%;max-width:320px;height:620px;border-radius:44px;padding:12px}
+  .screen{border-radius:34px;padding:50px 12px 12px}
+  .pts b{font-size:17px}
+  .pts span{font-size:14.5px}
+  .say p{font-size:14.5px}
+  .likes li b{font-size:16px}
+  .eq span{font-size:14px;padding:5px 12px}
+  /* データベースの見本は、1項目ずつのカードにする */
+  .rec thead{display:none}
+  .rec,.rec tbody,.rec tr,.rec td{display:block;width:auto}
+  .rec tr{padding:10px 0;border-bottom:1px solid #F3ECE3}
+  .rec td{border:0;padding:1px 0}
+  .rec td.f{width:auto;font-size:15px}
+  .rec td.w{width:auto;font-size:12.5px;margin-top:2px}
+  .pager .btn{min-height:56px;font-size:17px}
+  /* 競合サロンの表も、1件ずつのカードにする */
+  .ctb thead{display:none}
+  .ctb,.ctb tbody,.ctb tr,.ctb td{display:block;width:auto;min-width:0!important}
+  .ctb tr{padding:10px 0;border-bottom:1px solid #F3ECE3}
+  .ctb td{border:0;padding:1px 0}
+  .comp .swipe{display:none}
+  .ctb td.d::before{content:"登録：";color:var(--sub);font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -259,6 +429,7 @@ td b{font-weight:900}
     <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v4.500"/><path d="M12 15.700v.2"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.500l1.800 5 5 1.800-5 1.800-1.800 5-1.800-5-5-1.800 5-1.800z"/><path d="M18.500 15.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z"/></symbol>
     <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.700"/><path d="M5 6v12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700V6"/><path d="M5 12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14v10H10l-4 3.500V16H5z"/></symbol>
     <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10l1.500-5h13L20 10"/><path d="M5.500 10v9h13v-9"/></symbol>
   </defs>
 </svg>
@@ -269,20 +440,20 @@ td b{font-weight:900}
     <nav class="nav" id="nav">
       <button data-s="1"><span class="n">1</span>素材が届く</button>
       <button data-s="2"><span class="n">2</span>届いた素材</button>
-      <button data-s="3"><span class="n">3</span>AIが作った案</button>
+      <button data-s="3"><span class="n">3</span>AIが自動で作った原案</button>
       <button data-s="4"><span class="n">4</span>広告の数字</button>
       <button data-s="5"><span class="n">5</span>反応の良い言葉</button>
-      <button data-s="6"><span class="n">6</span>サロンに返す</button>
-      <button data-s="7"><span class="n">7</span>サロンに「できた」</button>
+      <button data-s="6"><span class="n">6</span>オーナーとAIの壁打ち</button>
+      <button data-s="7"><span class="n">7</span>仕上げた原稿</button>
       <button data-s="8"><span class="n">8</span>データベースへの入り方</button>
     </nav>
-    <div class="foot">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-12-01（v5）</div>
+    <div class="foot">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-12-01（v6）</div>
   </aside>
 
   <main class="main">
     <div class="bar">
       <div class="shop"><img src="img/P36.jpg" alt=""><div><b>プライベートエステ みほん</b><small>担当：GRAN 運用チーム（見本）</small></div></div>
-      <div class="flow" id="flow"><span>素材</span>→<span>案</span>→<span>配信</span>→<span>学ぶ</span>→<span>返す</span>→<span>できた</span></div>
+      <div class="flow" id="flow"><span>素材</span>→<span>案</span>→<span>配信</span>→<span>学ぶ</span>→<span>壁打ち</span>→<span>できた</span></div>
       <span class="mihonbig">見本（架空）</span>
     </div>
 
@@ -338,13 +509,13 @@ td b{font-weight:900}
         <div class="mat"><div class="ph"><span class="lb">お店</span><img src="img/P25.jpg" alt=""></div><div class="bd"><b>お店の外観</b>はじめての方が場所を思い浮かべやすくなります</div></div>
         <div class="mat"><div class="karte"><span class="lb">カルテの写真</span><div class="kp"><div class="t">カルテ（見本）</div><div class="mask"></div><i class="m" style="margin-top:34px"></i><i class="s"></i><i></i><i class="m"></i><div class="mask2"></div></div></div><div class="bd"><b>カルテ（黒い部分は隠してあります）</b>GRANが使うのは、メニューと来店のきっかけだけです</div></div>
       </div>
-      <div style="margin-top:18px;display:flex;gap:12px;align-items:center"><button class="btn primary" id="makeIdeas"><svg class="ico"><use href="#i-spark"/></svg>この素材から、AIに案をつくらせる</button><span class="fine" style="margin:0">デモでは、あらかじめ用意した見本の案を表示します。</span></div>
+      <div class="mkrow" style="margin-top:18px;display:flex;gap:12px;align-items:center"><button class="btn primary" id="makeIdeas"><svg class="ico"><use href="#i-spark"/></svg>AIが原案をつくるところを見る</button><span class="fine" style="margin:0">素材が届くと、AIが自動で原案を作ります。デモでは、あらかじめ用意した見本の原案を表示します。</span></div>
     </section>
 
     <!-- 3 案 -->
     <section class="step" data-s="3">
-      <div class="ttl"><span class="n">3</span><h1>AIが作った案<span class="tagm">見本</span></h1></div>
-      <p class="lede">お客様Aの言葉「ひとりの時間」「仕事帰り」をもとに、投稿・紹介文・広告の案をまとめて作りました。</p>
+      <div class="ttl"><span class="n">3</span><h1>AIが自動で原案を作ります<span class="tagm">見本</span></h1></div>
+      <p class="lede">お客様Aの言葉「ひとりの時間」「仕事帰り」をもとに、AIが投稿・紹介文・広告の原案をまとめて自動で作りました。原案はそのままサロンのアプリに届き、オーナーがAIと相談して好みに直せます。</p>
       <div class="ideas">
         <div class="col">
           <h3><svg class="ico"><use href="#i-insta"/></svg>インスタの投稿</h3>
@@ -364,10 +535,19 @@ td b{font-weight:900}
         </div>
         <div class="col">
           <h3><svg class="ico"><use href="#i-ad"/></svg>広告の案（3つを試します）</h3>
-          <div class="idea"><div class="k">広告 A</div><b>「ひとりの時間」がほしい日に。</b><p>完全予約制のプライベートエステ。静かな個室で、お一人ずつ。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
-          <div class="idea"><div class="k">広告 B</div><b>仕事帰りに、静かな個室で90分。</b><p>はじめての方も、ゆっくりご相談ください。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
-          <div class="idea"><div class="k">広告 C</div><b>がんばる毎日に、リフレッシュを。</b><p>フェイシャルとボディのメニューがあります。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
+          <div class="idea"><div class="k">広告 A</div><b>「ひとりの時間」がほしい日に。</b><p>完全予約制のプライベートエステ。静かな個室で、お一人ずつ。</p><span class="chk">✓ 自動の表現チェック：言い切る表現なし</span></div>
+          <div class="idea"><div class="k">広告 B</div><b>仕事帰りに、静かな個室で90分。</b><p>はじめての方も、ゆっくりご相談ください。</p><span class="chk">✓ 自動の表現チェック：言い切る表現なし</span></div>
+          <div class="idea"><div class="k">広告 C</div><b>がんばる毎日に、リフレッシュを。</b><p>フェイシャルとボディのメニューがあります。</p><span class="chk">✓ 自動の表現チェック：言い切る表現なし</span></div>
         </div>
+      </div>
+      <div class="card diff">
+        <h3><svg class="ico"><use href="#i-shop"/></svg>競合との違いを出す（キックオフで登録した競合サロン 3件から・見本）</h3>
+        <div class="dg">
+          <div class="dc"><div class="k">近くのサロンが前に出していること（公開情報から）</div><p>駅からの近さ。夜遅くまでの営業。はじめての方向けのコース。</p></div>
+          <div class="dc me"><div class="k">このサロンが伝えること（お客様Aの声から）</div><b>完全予約制の個室で、お一人ずつ。</b><p>「ひとりの時間」「仕事帰り」という言葉が、お客様から出ています。</p></div>
+          <div class="dc"><div class="k">原案への入れ方</div><p>インスタ案2と広告Bの見出しに「静かな個室」「仕事帰り」を入れました。</p></div>
+        </div>
+        <p class="rule">書き方の決まり：競合の名前は原稿に出しません。比べて悪く言うこともしません。「うちは個室で、ゆっくりできる」のように、自分のお店の特徴を述べる形にします。</p>
       </div>
       <p class="fine">表現チェックの見本：「必ず」「〇%」「シミが消える」など、効果を約束したり言い切ったりする言葉は使いません。</p>
       <p class="fine">媒体の決まりに合わせます。インスタは、本文2,200字まで、ハッシュタグ5個まで（アプリのヘルプ）、写真と動画は1つの投稿に20点まで。リールは3分以内がおすすめです。ホットペッパーのブログの字数と写真の枚数は、一般公開の公式ページでは確認できていないので、サロンボードの投稿画面で確かめます。</p>
@@ -391,8 +571,9 @@ td b{font-weight:900}
         <div class="card ch" id="c3"><h3>予約（週ごと）</h3><svg></svg><div class="tip"></div></div>
       </div>
       <div class="card">
-        <h3><svg class="ico"><use href="#i-ad"/></svg>広告ごとの数字（8週間・見本）<button class="tbtn" id="wkBtn">週ごとの表を見る</button></h3>
-        <table id="adTbl">
+        <h3 class="h3t"><svg class="ico"><use href="#i-ad"/></svg>広告ごとの数字（8週間・見本）<button class="tbtn" id="wkBtn">週ごとの表を見る</button></h3>
+        <p class="swipe">表は、横にずらすと続きが見えます →</p>
+        <div class="tscroll"><table id="adTbl">
           <thead><tr><th>広告</th><th>費用</th><th>表示回数</th><th>クリック</th><th>クリック率</th><th>予約</th><th>来店</th><th>1人あたり費用</th></tr></thead>
           <tbody>
             <tr><td><b>A</b> 「ひとりの時間」がほしい日に。</td><td>14,000円</td><td>12,000</td><td>456</td><td><div class="ctr"><i style="width:76px"></i><span>3.8%</span></div></td><td>10</td><td>8</td><td><b>1,750円</b></td></tr>
@@ -404,7 +585,7 @@ td b{font-weight:900}
         <table id="wkTbl" class="hide">
           <thead><tr><th>週</th><th>費用</th><th>表示回数</th><th>クリック</th><th>予約</th><th>来店</th></tr></thead>
           <tbody id="wkBody"></tbody>
-        </table>
+        </table></div>
         <p class="fine">数字はすべて見本（架空）です。実際の結果を示すものでも、結果を約束するものでもありません。</p>
       </div>
     </section>
@@ -429,36 +610,82 @@ td b{font-weight:900}
       </div>
     </section>
 
-    <!-- 6 承認 -->
+    <!-- 6 オーナーとAIの壁打ち -->
     <section class="step" data-s="6">
-      <div class="ttl"><span class="n">6</span><h1>サロンに、案を返します<span class="tagm">見本</span></h1></div>
-      <div class="apv" id="apv">
-        <div class="idea"><div class="k">インスタの投稿</div><b>「ひとりの時間」を、つくりに来てください。</b><p>施術の写真 ＋ お客様Aの声（許可あり）</p>
-          <div class="acts"><button class="btn primary ap">サロンに返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>返しました</span></div></div>
-        <div class="idea"><div class="k">ホットペッパーの紹介文</div><b>一人ひとりと向き合う、完全予約制のサロン</b><p>紹介文の差し替え案</p>
-          <div class="acts"><button class="btn primary ap">サロンに返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>返しました</span></div></div>
-        <div class="idea"><div class="k">次の広告の案</div><b>仕事帰りに、「ひとりの時間」を。</b><p>広告Cと入れ替えて配信する案</p>
-          <div class="acts"><button class="btn primary ap">サロンに返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>返しました</span></div></div>
+      <div class="ttl"><span class="n">6</span><h1>オーナーとAIの壁打ちが、たまっていきます<span class="tagm">見本</span></h1></div>
+      <p class="lede">AIの原案は、自動でサロンのアプリに届きます。オーナーはスマホでAIと相談して、原稿を好みに直します。そのやりとりが、ここにたまります。</p>
+      <div class="wall">
+        <div class="card">
+          <h3><svg class="ico"><use href="#i-chat"/></svg>壁打ちの記録（見本）</h3>
+          <div class="logs">
+            <div class="lg">
+              <div class="lh"><span class="dt">12月3日 13:25</span><span class="pill">ホットペッパーのブログ</span><b>一人ひとりと向き合う、完全予約制のサロン</b></div>
+              <div class="say o"><span class="who o">オーナー</span><p>絵文字はなしで。個室なのを、もっと伝えたい（文字で入力）</p></div>
+              <div class="say"><span class="who a">AI</span><p>絵文字を外しました。2文目に「お一人ずつ、静かな個室でご案内します」を入れました。</p></div>
+            </div>
+            <div class="lg">
+              <div class="lh"><span class="dt">12月2日 21:11</span><span class="pill">インスタの投稿</span><b>「ひとりの時間」を、つくりに来てください。</b></div>
+              <div class="say o"><span class="who o">オーナー</span><p>これでOK</p></div>
+              <div class="say"><span class="who a">AI</span><p>仕上がりました。「やわらかい語尾」と「写真の説明を一文そえる」を、このサロンの好みとして覚えました。</p></div>
+            </div>
+            <div class="lg">
+              <div class="lh"><span class="dt">12月2日 21:10</span><span class="pill">インスタの投稿</span><b>「ひとりの時間」を、つくりに来てください。</b></div>
+              <div class="say o"><span class="who o">オーナー</span><p>写真の説明を増やして</p></div>
+              <div class="say"><span class="who a">AI</span><p>写真が個室のベッドまわりであることを、一文で足しました。</p></div>
+            </div>
+            <div class="lg">
+              <div class="lh"><span class="dt">12月2日 21:08</span><span class="pill">インスタの投稿</span><b>「ひとりの時間」を、つくりに来てください。</b></div>
+              <div class="say o"><span class="who o">オーナー</span><p>もっとやわらかく</p></div>
+              <div class="say"><span class="who a">AI</span><p>「どうぞ」を「お気軽にどうぞ」にしました。はじめての方へのひと言を最後に足しました。</p></div>
+            </div>
+            <div class="lg">
+              <div class="lh"><span class="dt">11月28日 22:40</span><span class="pill">インスタのリール</span><b>途中で、寝てしまいそうな60分。</b></div>
+              <div class="say o"><span class="who o">オーナー</span><p>もう少し短く</p></div>
+              <div class="say"><span class="who a">AI</span><p>3つの段落を2つにまとめました。お客様の言葉は、そのまま残しています。</p></div>
+            </div>
+          </div>
+          <p class="fine">日時・指示・直した要点は、すべて見本（架空）です。壁打ちの記録にも、お客様の本名・連絡先・住所・カルテに書かれた体の状態は入れません。</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3><svg class="ico"><use href="#i-heart"/></svg>このサロンの好み（壁打ちから・見本）</h3>
+            <ul class="likes">
+              <li><i>1</i><b>語尾はやわらかく</b><span>「どうぞ」より「お気軽にどうぞ」<small>相談 4回から</small></span></li>
+              <li><i>2</i><b>絵文字は控えめ</b><span>1つの投稿に1つまで。ブログには入れない<small>相談 3回から</small></span></li>
+              <li><i>3</i><b>個室の静かさを推す</b><span>「お一人ずつ」「静かな個室」を入れる<small>相談 3回から</small></span></li>
+              <li><i>4</i><b>写真の説明を一文そえる</b><span>何が写っているかを短く書く<small>相談 2回から</small></span></li>
+              <li><i>5</i><b>文章は短め</b><span>段落は2〜3つ<small>相談 2回から</small></span></li>
+            </ul>
+            <p class="fine">好みは、壁打ちの記録からAIがまとめます。オーナーがアプリで消したり変えたりできる想定です（見本）。</p>
+          </div>
+          <div class="card mix">
+            <h3><svg class="ico"><use href="#i-spark"/></svg>好みと声が重なると</h3>
+            <div class="eq"><span>オーナーの好み</span><i>×</i><span>お客様の声</span></div>
+            <p>オーナーの好みと、お客様が実際に話した言葉を重ねて、次の原案を作ります。相談が増えるほど、そのサロンらしい言い回しに近づけていきます。</p>
+            <div class="nx"><div class="k">次の原案（AIが作成・見本）</div><b>静かな個室で、「ひとりの時間」を。</b><p>仕事帰りにも寄れる、完全予約制のサロンです。お一人ずつご案内します。はじめての方も、お気軽にどうぞ🌿</p>
+              <div><span class="pill pk">好み：やわらかい語尾</span><span class="pill pk">好み：絵文字は1つ</span><span class="pill pk">好み：個室の静かさ</span><span class="pill">声：ひとりの時間</span><span class="pill">声：仕事帰り</span></div></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 7 できた -->
+    <!-- 7 仕上げた原稿 -->
     <section class="step" data-s="7">
-      <div class="ttl"><span class="n">7</span><h1>サロンに「できた」が届きます<span class="tagm">見本</span></h1></div>
-      <p class="lede">サロンのアプリに、下書きが届きます。</p>
+      <div class="ttl"><span class="n">7</span><h1>オーナーが仕上げた原稿が、できあがります<span class="tagm">見本</span></h1></div>
+      <p class="lede">AIの原案に、オーナーがスマホで「もっとやわらかく」などと伝えて直します。「これでOK」を押すと、仕上がりです。</p>
       <div class="deliver">
         <div class="phone"><div class="screen">
-          <div class="push"><img src="icon-180.png" alt=""><div><b style="white-space:nowrap">おまかせマーケティング®</b><span>GRANから「できた」が届きました。インスタ1件・ホットペッパー1件・広告の新しい案1件（見本）</span></div></div>
-          <div class="h">できた下書き</div>
-          <div class="r"><img src="img/P06.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」を、つくりに来てください。</div></div><span class="nw">NEW</span></div>
-          <div class="r"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合う、完全予約制のサロン</div></div><span class="nw">NEW</span></div>
-          <div class="r"><img src="img/P33a.jpg" alt=""><div><div class="k">広告の案</div><div class="v">GRANが配信を入れ替えます</div></div><span class="nw">NEW</span></div>
+          <div class="push"><img src="icon-180.png" alt=""><div><b style="white-space:nowrap">おまかせマーケティング®</b><span>インスタの原稿が仕上がりました。AIと3回相談しています（見本）</span></div></div>
+          <div class="h">仕上げた原稿</div>
+          <div class="r"><img src="img/P06.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」を、つくりに来てください。</div></div><span class="nw">仕上げ</span></div>
+          <div class="r"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合う、完全予約制のサロン</div></div><span class="nw">仕上げ</span></div>
+          <div class="r"><img src="img/P33a.jpg" alt=""><div><div class="k">次の広告の案</div><div class="v">好みを入れた案で、次の配信を試します</div></div><span class="nw">NEW</span></div>
           <p class="nt">この画面は見本です。<br>自動で投稿されることはありません。</p>
         </div></div>
         <div class="pts">
-          <div class="it"><svg class="ico"><use href="#i-heart"/></svg><div><b>サロンがやるのは、声・写真・動画・カルテ・メモを残すことだけ</b><span>文章づくり・広告の配信・数字の確認は、GRANとAIが受け持ちます。</span></div></div>
-          <div class="it"><svg class="ico"><use href="#i-hand"/></svg><div><b>投稿するかどうかは、サロンが決めます</b><span>自動で投稿はしません。コピーして使うか、使わないかを選べます。</span></div></div>
-          <div class="it"><svg class="ico"><use href="#i-spark"/></svg><div><b>記録が増えるほど、次の案の材料が増えます</b><span>反応の良かった言葉と、お客様の声を組み合わせて、次の案を作ります。</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-spark"/></svg><div><b>原案は、AIが自動で作ります</b><span>声・写真・動画・カルテ・メモが届くと、AIが原案を作って、サロンのアプリに届けます。</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-chat"/></svg><div><b>仕上げるのは、オーナーです</b><span>スマホでAIと相談して、好みの言い回しに直せます。投稿するかどうかも、サロンが決めます。自動で投稿はしません。</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-heart"/></svg><div><b>相談した内容は、次の原案に生かします</b><span>壁打ちの記録からわかった好みと、お客様の声を組み合わせて、次の原案を作ります。</span></div></div>
         </div>
       </div>
     </section>
@@ -466,7 +693,7 @@ td b{font-weight:900}
     <!-- 8 DB -->
     <section class="step" data-s="8">
       <div class="ttl"><span class="n">8</span><h1>この記録は、GRANのデータベースにこう入ります<span class="tagm">見本</span></h1></div>
-      <p class="lede">1回の記録が1行になります。写真が何枚あっても、同じ1行にまとまります。マーケティングに使う情報だけを入れて、お店の顧客台帳やカルテとは分けて持ちます。</p>
+      <p class="lede">1回の記録が1行になります。写真が何枚あっても、同じ1行にまとまります。オーナーとAIの壁打ちと、そこからわかった好みも、同じ記録につながります。マーケティングに使う情報だけを入れて、お店の顧客台帳やカルテとは分けて持ちます。</p>
       <div class="db">
         <div class="card">
           <h3><svg class="ico"><use href="#i-db"/></svg>記録 1件分（見本）</h3>
@@ -484,28 +711,44 @@ td b{font-weight:900}
               <tr><td class="f">年代・来店</td><td>40代 ・ はじめて</td><td class="w"><span class="from ip">アプリ</span>タップ（おひとり分）</td></tr>
               <tr><td class="f">メニュー</td><td>フェイシャル（このサロンのメニュー一覧から1つ）</td><td class="w"><span class="from ip">アプリ</span>タップ。一覧はサロンごとに登録</td></tr>
               <tr><td class="f">文字起こし</td><td>「ひとりの時間って感じ」「仕事帰りに寄れるのがありがたくて」ほか</td><td class="w"><span class="from gr">GRAN</span>AIで文字起こし</td></tr>
-              <tr><td class="f">作った案</td><td>インスタ 2 ／ ホットペッパー 1 ／ 広告 3。媒体ごとの決まり（字数・ハッシュタグの数・写真と動画の数）に合わせて作る</td><td class="w"><span class="from gr">GRAN</span>AIが作成</td></tr>
-              <tr><td class="f">承認の状態</td><td id="dbSt">確認待ち</td><td class="w"><span class="from gr">GRAN</span>承認ボタン</td></tr>
+              <tr><td class="f">作った原案</td><td>インスタ 2 ／ ホットペッパー 1 ／ 広告 3。媒体ごとの決まり（字数・ハッシュタグの数・写真と動画の数）に合わせて作る</td><td class="w"><span class="from gr">GRAN</span>AIが自動で作成</td></tr>
+              <tr><td class="f">壁打ちの記録</td><td>3回（12/2 21:08「もっとやわらかく」→ 語尾をやわらかく ／ 21:10「写真の説明を増やして」→ 写真の説明を一文 ／ 21:11「これでOK」）。日時・どの原稿か・オーナーの指示・AIが直した要点を残す</td><td class="w"><span class="from ip">アプリ</span>オーナーがAIと相談したとき</td></tr>
+              <tr><td class="f">オーナーの好み</td><td>やわらかい語尾 ／ 絵文字は控えめ ／ 個室の静かさを推す ／ 写真の説明を一文そえる</td><td class="w"><span class="from gr">GRAN</span>壁打ちの記録からAIがまとめる</td></tr>
               <tr><td class="f">広告の数字</td><td>費用 42,000円 ／ 表示 38,400 ／ クリック 1,152 ／ 予約 21 ／ 来店 17 ／ 1人あたり 2,471円</td><td class="w"><span class="from gr">GRAN</span>広告の管理画面から週1回</td></tr>
+              <tr><td class="f">競合サロン</td><td>3件（HP 1 ／ ホットペッパー 1 ／ インスタ 1）。下の「競合サロン（キックオフで登録）」を参照</td><td class="w"><span class="from gr">GRAN</span>キックオフで聞いて登録<br><span class="from ip">アプリ</span>サロンの設定でも足せる</td></tr>
               <tr><td class="f">反応の良い言葉</td><td>ひとりの時間（3.8%） ／ 仕事帰り（3.2%）</td><td class="w"><span class="from gr">GRAN</span>数字から抽出</td></tr>
             </tbody>
           </table>
           <p class="fine">値はすべて見本（架空）です。</p>
+          <div class="comp">
+            <h3><svg class="ico"><use href="#i-shop"/></svg>競合サロン（キックオフで登録）<span class="tagm">見本・架空</span></h3>
+            <p class="swipe">表は、横にずらすと続きが見えます →</p>
+            <div class="tscroll"><table class="ctb">
+              <thead><tr><th>店名</th><th>種類</th><th>URL</th><th>登録日</th><th>メモ</th></tr></thead>
+              <tbody>
+                <tr><td class="n">サロン・ド・ミモザ（架空）</td><td><span class="kd">HP</span></td><td class="u">https://example.com/mimosa/</td><td class="d">2026-11-20</td><td class="m">駅から歩いて3分。フェイシャルのメニューが多い</td></tr>
+                <tr><td class="n">エステ ルーチェ 駅前店（架空）</td><td><span class="kd">ホットペッパー</span></td><td class="u">https://example.net/hotpepper/luce/</td><td class="d">2026-11-20</td><td class="m">夜21時まで営業。はじめての方向けのコースがある</td></tr>
+                <tr><td class="n">beauty_hinata（架空）</td><td><span class="kd">インスタ</span></td><td class="u">https://example.org/instagram/beauty_hinata</td><td class="d">2026-11-20</td><td class="m">スタッフ紹介と店内の写真をよく投稿している</td></tr>
+              </tbody>
+            </table></div>
+            <p class="fine">店名とURLは架空です（example のドメインだけを使っています）。キックオフのときにクライアントからお聞きして、GRANが登録します。使うのは公開されている情報だけです。AIは、ここから「このサロンの特徴が伝わる言い方」を選ぶ参考にします。競合の名前を原稿に出したり、悪く言ったりはしません。</p>
+          </div>
         </div>
         <div class="cards">
           <div class="card"><h3><svg class="ico"><use href="#i-lock"/></svg>入れないもの</h3>
-            <ul class="no"><li>お客様の本名</li><li>電話番号・メールアドレス</li><li>住所</li><li>カルテに書かれた診断や体の状態</li></ul>
-            <p class="fine">カルテの写真から使うのは、メニューと来店のきっかけだけです。</p></div>
+            <ul class="no"><li>お客様の本名</li><li>電話番号・メールアドレス</li><li>住所</li><li>カルテに書かれた診断や体の状態</li><li>競合サロンの非公開の情報</li></ul>
+            <p class="fine">カルテの写真から使うのは、メニューと来店のきっかけだけです。壁打ちの記録とオーナーの好みにも、これらは入れません。</p></div>
           <div class="card"><h3><svg class="ico"><use href="#i-shop"/></svg>お店の顧客台帳とは別です</h3>
             <p style="font-size:16px">予約や会計、カルテの管理は、今お使いの仕組みのままです。この記録は「どんな言葉や写真が、どんなお客様に届いたか」を残すためのものです。</p></div>
         </div>
       </div>
     </section>
+    <p class="foot2">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-12-01（v6）</p>
   </main>
 </div>
 
 <div class="pager"><button class="btn ghost" id="prev">← もどる</button><button class="btn primary" id="next">次へ →</button></div>
-<div class="making" id="making"><div><div class="ring"></div><b>AIが案をつくっています</b><small>見本の動きです</small></div></div>
+<div class="making" id="making"><div><div class="ring"></div><b>AIが原案をつくっています</b><small>見本の動きです</small></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -515,7 +758,6 @@ td b{font-weight:900}
   function $(s,r){return (r||document).querySelector(s)}
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
   var N=8, cur=1;
-  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
   var flowMap={1:0,2:0,3:1,4:2,5:3,6:4,7:5,8:5};
   function show(n){
     cur=Math.max(1,Math.min(N,n));
@@ -523,6 +765,8 @@ td b{font-weight:900}
     $$('#nav button').forEach(function(b){var k=+b.dataset.s;b.classList.toggle('on',k===cur);b.classList.toggle('done',k<cur)});
     $$('#flow span').forEach(function(s,i){s.classList.toggle('on',i===flowMap[cur])});
     $('#prev').disabled=cur===1; $('#next').textContent=cur===N?'最初へ ↺':'次へ →';
+    // 幅のせまい画面では、左のメニューが上の横スクロールのタブになる。今の画面のタブが見える位置まで動かす。
+    var nv=$('#nav'), nb=$('#nav button.on'); if(nv && nb && nv.scrollWidth>nv.clientWidth) nv.scrollLeft=(nb.offsetLeft-nv.offsetLeft)-(nv.clientWidth-nb.offsetWidth)/2;
     window.scrollTo(0,0);
     if(cur===4) drawCharts();
     if(cur===5) drawWords();
@@ -530,7 +774,7 @@ td b{font-weight:900}
   $$('#nav button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.s)})});
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
   $('#prev').addEventListener('click',function(){show(cur-1)});
-  $('#next').addEventListener('click',function(){ if(cur===N){resetAll();show(1)} else show(cur+1) });
+  $('#next').addEventListener('click',function(){ show(cur===N?1:cur+1) });
   document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') $('#next').click(); if(e.key==='ArrowLeft' && cur>1) show(cur-1) });
 
   // 波形（見本の飾り）
@@ -584,18 +828,6 @@ td b{font-weight:900}
     $('#words').innerHTML=WORDS.map(function(w,i){return '<div class="word'+(i===WORDS.length-1?' low':'')+'"><b>'+w[0]+'</b><div class="tr"><i style="width:0"></i></div><span>'+w[1].toFixed(1)+'%</span></div>'}).join('');
     setTimeout(function(){ $$('#words .tr i').forEach(function(e,i){e.style.width=(WORDS[i][1]/4*100)+'%'}) },60);
   }
-
-  // 承認（見本）
-  function apvCheck(){
-    var all=$$('#apv .idea'), done=all.filter(function(e){return e.classList.contains('ok')||e.classList.contains('fix')}).length, ok=all.filter(function(e){return e.classList.contains('ok')}).length;
-    $('#dbSt').textContent= ok===all.length ? '承認ずみ（サロンに返しました）' : (done? '確認中（'+ok+'/'+all.length+' 承認）':'確認待ち');
-    if(done===all.length) toast('サロンに返しました（見本）。次へ進むと、サロン側の画面です');
-  }
-  $$('#apv .idea').forEach(function(c){
-    $('.ap',c).addEventListener('click',function(){c.classList.add('ok');apvCheck()});
-    $('.fx',c).addEventListener('click',function(){c.classList.add('fix');$('.st span',c).textContent='直しの依頼を記録しました（見本）';apvCheck()});
-  });
-  function resetAll(){ $$('#apv .idea').forEach(function(c){c.classList.remove('ok','fix');$('.st span',c).textContent='返しました'}); $('#dbSt').textContent='確認待ち' }
 
   show(1);
   window.__gran={show:show};

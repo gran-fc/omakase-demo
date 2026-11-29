@@ -1,6 +1,6 @@
 // 画面の部品（ページ・絵・アイコン）だけを端末に置く。撮った写真や声は置かない・送らない。
 // 版を上げると、古い版の置き場は消える（activate で削除）。
-const V = 'omakase-demo-v5-20261201';
+const V = 'omakase-demo-v6-20261201';
 const FILES = ['./', 'index.html', 'gran.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
   'img/P06.jpg', 'img/P25.jpg', 'img/P30c.jpg', 'img/P33a.jpg', 'img/P36.jpg', 'img/sample.jpg', 'img/ba_before.jpg', 'img/ba_after.jpg', 'img/logo_sample.svg'];
 // 見本の動画（img/sample_reel.mp4）は置かない。動画は途中から読む取り方（Range）をするので、ここを通さずにそのまま取る。
