@@ -47,8 +47,10 @@ h1,h2,h3,p{margin:0}
 .view.on{display:block}
 
 .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.brand{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.3}
-.brand b{display:block;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--sub);line-height:1.1;min-width:0}
+.omk{display:inline-block;white-space:nowrap;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em;line-height:1.5;border-radius:99px;padding:2px 10px 2px 11px;box-shadow:0 3px 8px rgba(214,51,108,.22)}
+.omk sup{font-size:.72em;vertical-align:.35em;margin-left:1px;line-height:0}
+.brand.sub{flex-direction:row;align-items:center;gap:7px;margin:0 2px 8px}
 .sample{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--pink);background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:99px;padding:3px 11px;flex:none}
 .avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:60% 20%;border:2px solid #fff;box-shadow:var(--shadow-s)}
 .hello{font-size:25px;font-weight:900;line-height:1.4;margin:2px 0 12px}
@@ -71,20 +73,33 @@ h1,h2,h3,p{margin:0}
 .grid7 .d .h{font-size:9px;line-height:1;height:9px;color:var(--pink)}
 .grid7 .d.today .h{color:#fff}
 
+/* 今日の日付（小さなカード） */
+.daycard{display:flex;align-items:center;gap:10px;width:100%;background:var(--paper);border-radius:99px;box-shadow:var(--shadow-s);padding:6px 16px 6px 6px;border:1.5px solid var(--pink-line);text-align:left}
+.daycard .dd{display:flex;align-items:baseline;gap:3px;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;border-radius:99px;padding:3px 13px 3px 14px;box-shadow:0 5px 12px rgba(214,51,108,.24)}
+.daycard .dd b{font-size:18px;font-weight:900;letter-spacing:.01em;line-height:1.5}
+.daycard .dd small{font-size:13px;font-weight:700}
+.daycard .dd .hh{font-size:14px;margin-left:3px}
+.daycard .dl{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.daycard .dl .ico{width:15px;height:15px;color:var(--pink)}
+.daycard:active{transform:scale(.98)}
+#calSheet .cal{box-shadow:var(--shadow-s)}
+
 /* 今日の数字 */
-.nums{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;margin-top:10px}
-.nb{background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 8px 9px;text-align:center}
-.nb .k{font-size:12.5px;font-weight:900;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:4px}
-.nb .k .ico{width:16px;height:16px;color:var(--pink)}
-.nb .v{font-size:27px;font-weight:900;line-height:1.25;white-space:nowrap}
+.nums{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.86fr) minmax(0,1.32fr);gap:7px;margin-top:10px;align-items:stretch}
+.nb{background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 5px 9px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.nb .k{font-size:12px;font-weight:900;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;height:18px;line-height:18px;letter-spacing:-.01em;max-width:100%}
+.nb .k .ico{width:13px;height:13px;color:var(--pink);stroke-width:2.2}
+.nb .v{font-size:27px;font-weight:900;line-height:34px;height:34px;white-space:nowrap;margin-top:2px;max-width:100%}
+.nb .v.sm{font-size:21px}
 .nb .v small{font-size:13px;font-weight:700;margin-left:1px}
 .numnote{font-size:12px;color:var(--faint);text-align:right;margin:4px 4px 0}
 
 .today{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
-.today .ph{position:relative;height:120px}
-.today .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.today .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.94) 100%)}
-.tag{position:absolute;left:16px;top:14px;z-index:1;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;padding:5px 13px;border-radius:99px;box-shadow:var(--shadow-s)}
+.today{isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.today .ph{position:relative;height:120px;overflow:hidden;background:#F3E6DC url(img/P30c.jpg) 50% 28%/cover no-repeat}
+.today .ph img{position:absolute;left:0;top:0;z-index:0;display:block;width:100%;height:120px;max-width:none;object-fit:cover;object-position:50% 28%;opacity:1}
+.today .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.94) 100%)}
+.tag{position:absolute;left:16px;top:14px;z-index:2;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;padding:5px 13px;border-radius:99px;box-shadow:var(--shadow-s)}
 .today .body{padding:2px 20px 18px}
 .today h2{font-size:24px;font-weight:900;line-height:1.45}
 .today p{color:var(--sub);font-size:15.5px;margin:4px 0 14px}
@@ -102,11 +117,12 @@ h1,h2,h3,p{margin:0}
 .stock{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 16px}
 .stock .num{font-size:38px;font-weight:900;line-height:1;white-space:nowrap;flex:none}
 .stock .num small{font-size:14px;font-weight:700;margin-left:2px}
-.stock .lbl{font-size:13px;font-weight:700;color:var(--sub);line-height:1.5}
+.stock .lbl{font-size:13px;font-weight:700;color:var(--sub);line-height:1.5;min-width:0}
+@media (max-width:380px){.stock{gap:10px;padding:10px 12px}.stock .num{font-size:34px}.stock .lbl{font-size:12px;letter-spacing:-.01em}.stock .lbl b{font-size:14.5px}}
 .stock .lbl b{display:block;font-size:15.5px;color:var(--ink);font-weight:900}
 .rowx{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:8px 12px 8px 8px;margin-top:8px}
 .rowx img{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:none}
-.rowx .k{font-size:12px;font-weight:700;color:var(--sub);line-height:1.4}
+.rowx .k{font-size:12px;font-weight:700;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowx .v{font-size:15.5px;font-weight:700;line-height:1.45}
 .fine{font-size:12px;color:var(--faint);text-align:center;margin-top:16px;line-height:1.7}
 
@@ -120,6 +136,7 @@ h1,h2,h3,p{margin:0}
 .nophoto{font-size:14.5px;color:var(--sub);text-align:center;padding:4px 0 2px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .three .mini{font-size:14.5px;line-height:1.35;min-height:84px;padding:6px 4px}
+@media (max-width:380px){.three{gap:6px}.three .mini{font-size:13.5px;padding:6px 2px;white-space:nowrap}}
 .phhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
 .phhead b{font-size:16px;font-weight:900}
 .phhead span{font-size:14px;font-weight:700;color:var(--sub)}
@@ -214,6 +231,7 @@ h1,h2,h3,p{margin:0}
 .art .cap{position:absolute;left:18px;right:16px;bottom:16px;z-index:1;color:#fff}
 .art .cap b{display:block;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.25)}
 .art .cap small{font-size:12px;font-weight:700;letter-spacing:.08em}
+@media (max-width:380px){.art .cap b{font-size:23px}}
 .art .hint{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 12px}
 .hpph{display:flex;gap:12px;align-items:center;margin:14px 14px 0;background:var(--bg);border-radius:16px;padding:8px}
 .hpph img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none}
@@ -223,7 +241,7 @@ h1,h2,h3,p{margin:0}
 .txt h3{font-size:19px;font-weight:900;line-height:1.5}
 .txt p{font-size:16.5px;line-height:1.8}
 .txt p span{display:block;margin-bottom:8px}
-.txt .hash{color:var(--sub);font-size:14.5px}
+.txt .hash{color:var(--sub);font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}
 .mihon{display:inline-block;font-size:12px;font-weight:700;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:2px}
 .acts{display:grid;gap:10px;margin-top:14px}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--sub);line-height:1.65;margin-top:14px;padding:0 4px}
@@ -236,7 +254,7 @@ h1,h2,h3,p{margin:0}
 .making b{font-size:19px;font-weight:900}
 .nb{width:100%;font:inherit;color:inherit;cursor:pointer;border:1.5px solid transparent}
 .nb:active{transform:scale(.98)}
-.nb .pen{display:block;font-size:11px;font-weight:700;color:var(--pink);line-height:1.2;margin-top:1px}
+.nb .pen{display:block;font-size:11px;font-weight:700;color:var(--pink);line-height:1.2;margin-top:auto;padding-top:1px;white-space:nowrap}
 .nb.edited{border-color:var(--pink-line)}
 .slogo{width:22px;height:22px;border-radius:7px;object-fit:cover;display:inline-block;vertical-align:-5px;margin-right:6px;background:#fff;box-shadow:0 1px 4px rgba(120,84,60,.15)}
 .gear{width:42px;height:42px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-s);display:grid;place-items:center;flex:none;color:var(--sub)}
@@ -295,7 +313,8 @@ h1,h2,h3,p{margin:0}
 .art .cap img.lg,.reel .cap img.lg{width:26px;height:26px;border-radius:8px;object-fit:cover;display:inline-block;vertical-align:-8px;margin-right:6px;background:#fff}
 /* 媒体の決まり */
 .spec{margin:10px 14px 8px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
-.spec h4{margin:0;font-size:14px;font-weight:900;background:var(--beige);padding:7px 12px;display:flex;align-items:center;gap:6px}
+.spec h4{margin:0;font-size:14px;font-weight:900;background:var(--beige);padding:7px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.spec h4 .nw{display:inline-block}
 .spec h4 .ico{width:17px;height:17px;color:var(--pink)}
 .spec .r{display:grid;grid-template-columns:6.4em 1fr;gap:6px;padding:7px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .spec .r:first-of-type{border-top:0}
@@ -329,6 +348,62 @@ h1,h2,h3,p{margin:0}
 .memodone .k .ico{width:16px;height:16px;color:var(--pink)}
 .toast{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:15.5px;font-weight:700;padding:12px 20px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* 笑顔DB・下書きの見本一覧 */
+button.stock{width:100%;text-align:left;cursor:pointer}
+.stock .go,.morebtn .go{margin-left:auto;font-size:26px;font-weight:700;color:var(--pink);line-height:1;flex:none}
+.stock:active,.rowx:active,.morebtn:active,.srow:active{transform:scale(.98)}
+button.rowx{width:100%;text-align:left;cursor:pointer}
+.rowx .st2{display:inline-block;font-size:11px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:0 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.rowx>div{min-width:0;flex:1}
+.rowx .v{text-wrap:balance}
+.morebtn{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;padding:10px 16px;border-radius:18px;border:1.5px dashed var(--pink-line);background:rgba(255,255,255,.6);font-size:14.5px;font-weight:900;color:var(--ink);white-space:nowrap}
+.lead2{font-size:14px;color:var(--sub);font-weight:700;line-height:1.65;margin:0 2px 10px}
+.nw{white-space:nowrap}
+.srow{display:flex;gap:12px;width:100%;text-align:left;background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 12px 10px 10px;margin-top:8px;cursor:pointer;align-items:center}
+.srow .th{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:none;background:var(--pink-soft);display:grid;place-items:center;color:var(--pink)}
+.srow .th .ico{width:26px;height:26px}
+.srow .m{min-width:0;flex:1}
+.srow .d1{display:block;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .d1 b{color:var(--ink);font-weight:900}
+.srow .q2{font-size:15.5px;font-weight:900;line-height:1.45;margin:1px 0 4px;text-wrap:balance}
+.srow .go{font-size:24px;color:var(--pink);font-weight:700;flex:none}
+.kinds2{display:flex;flex-wrap:wrap;gap:4px}
+.kinds2 span{font-size:11px;font-weight:900;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.dcard{background:var(--paper);border-radius:24px;box-shadow:var(--shadow-s);padding:14px 16px;margin-top:10px}
+.dcard .k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--sub);margin-bottom:6px}
+.dcard .k .ico{width:17px;height:17px;color:var(--pink)}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.dmeta b{color:var(--ink);font-weight:900}
+.dquote{font-size:21px;font-weight:900;line-height:1.5;margin:8px 0 2px;text-wrap:balance!important}
+.fakeplay{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:8px 12px}
+.fakeplay i{width:38px;height:38px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;flex:none}
+.fakeplay i svg{width:16px;height:16px;fill:var(--pink);margin-left:2px}
+.fakeplay .bar2{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.fakeplay b{font-size:14px;font-weight:900;white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dgrid div{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--beige)}
+.dgrid img{width:100%;height:100%;object-fit:cover}
+.dgrid .vb{position:absolute;left:5px;bottom:5px;background:rgba(51,41,42,.8);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:0 7px;line-height:1.7}
+.ktab{width:100%;border-collapse:collapse;font-size:14px}
+.ktab th{width:7.4em;white-space:nowrap;text-align:left;color:var(--sub);font-size:12.5px;font-weight:900;padding:5px 0;vertical-align:top;border-top:1px solid var(--line)}
+.ktab td{padding:5px 0;line-height:1.55;border-top:1px solid var(--line)}
+.ktab tr:first-child th,.ktab tr:first-child td{border-top:0}
+.dmemo{font-size:15px;line-height:1.7}
+.reelph{position:relative;aspect-ratio:9/16;max-height:440px;width:calc(100% - 28px);max-width:260px;margin:14px auto 0;border-radius:20px;overflow:hidden;background:#2b2324}
+.reelph img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.reelph .hint{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.94);font-size:12px;font-weight:900;border-radius:99px;padding:3px 11px}
+.reelph .cap{position:absolute;left:14px;right:12px;bottom:16px;color:#fff}
+.reelph .cap b{display:block;font-size:20px;font-weight:900;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.reelph .cap small{font-size:11px;font-weight:700}
+.reelph .cap img.lg{width:22px;height:22px;border-radius:7px;object-fit:cover;display:inline-block;vertical-align:-6px;margin-right:5px;background:#fff}
+.reelph .pl{position:absolute;inset:0;display:grid;place-items:center}
+.reelph .pl i{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.reelph .pl svg{width:20px;height:20px;fill:var(--pink);margin-left:3px}
+.dstat{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--sub);margin:0 4px 8px}
+.dstat .st2{font-size:11.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:1px 9px;white-space:nowrap}
+/* 改行の整え（1〜2文字だけ次の行に落ちるのを防ぐ。Safari 17.5以降で balance、Safari 26以降で pretty が効く） */
+p,li,.lead2,.note span,.fine,.spec .r .v,.spec .r .v small,.ktab td,.dmemo,.dquote,.txt p span,.hpph div,.stock .lbl,.vtxt span{text-wrap:pretty}
+h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -375,17 +450,14 @@ h1,h2,h3,p{margin:0}
   <!-- ===== 画面1：ホーム ===== -->
   <section class="view on" id="v-home">
     <div class="top">
-      <div class="brand">GRAN<b>おまかせマーケティング®</b></div>
+      <div class="brand">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
       <span class="sample">見本</span>
       <button type="button" class="gear" id="openSet" aria-label="サロンの設定"><svg class="ico"><use href="#i-gear"/></svg></button>
       <img class="avatar" src="img/P36.jpg" alt="">
     </div>
     <h1 class="hello"><small><img class="slogo" src="img/logo_sample.svg" alt="ロゴ">プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
 
-    <div class="cal" aria-label="今月のカレンダー">
-      <div class="mh"><b id="calM">12月</b><span id="calY">2026</span><i><svg class="ico" style="width:14px;height:14px;color:#D6336C"><use href="#i-heart"/></svg>声や写真を残した日（見本）</i></div>
-      <div class="grid7" id="calG"></div>
-    </div>
+    <button type="button" class="daycard" id="openCal" aria-label="今月の記録カレンダーを開く"><span class="dd"><b id="todayMD">11/29</b><small id="todayW">(日)</small><span class="hh">♡</span></span><span class="dl">記録した日を見る<svg class="ico"><use href="#i-heart"/></svg></span></button>
 
     <div class="nums">
       <button type="button" class="nb" data-n="visit"><div class="k"><svg class="ico"><use href="#i-user"/></svg>今日の来店</div><div class="v"><span id="nv-visit">6</span><small>人</small></div><span class="pen">タップで入力</span></button>
@@ -395,7 +467,7 @@ h1,h2,h3,p{margin:0}
     <p class="numnote" id="numnote">数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。</p>
 
     <article class="today">
-      <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt=""></div>
+      <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt="" width="900" height="506" decoding="sync" fetchpriority="high"></div>
       <div class="body">
         <h2>今日のお客様の、<br>喜びの声を記録します</h2>
         <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。</p>
@@ -410,19 +482,21 @@ h1,h2,h3,p{margin:0}
     </article>
 
     <div class="sec">お客様の笑顔DB</div>
-    <div class="stock">
+    <button type="button" class="stock" id="openSmile" aria-label="お客様の笑顔DBの見本一覧を開く">
       <div class="num">24<small>こ</small></div>
       <div class="lbl"><b>あなたのサロンデータ（見本）</b>喜びの声・写真・動画・カルテ・メモ</div>
-    </div>
+      <span class="go">›</span>
+    </button>
     <div class="sec">最近できた下書き</div>
-    <div class="rowx"><img src="img/sample.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」をつくる90分</div></div></div>
-    <div class="rowx"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合うサロン</div></div></div>
+    <div id="draftHome"></div>
+    <button type="button" class="morebtn" id="openDrafts"><span>下書きをすべて見る（<span id="draftN">5</span>件・見本）</span><span class="go">›</span></button>
     <button type="button" class="setrow" id="openSet2"><svg class="ico"><use href="#i-gear"/></svg><span><b>サロンの設定（見本）</b><span>メニューとロゴを、サロンごとに登録できます</span></span></button>
-    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。保存もしません。<br>画面の版：2026-12-01（v4）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v5）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
   <section class="view" id="v-nokosu">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
     <div class="head">
       <button type="button" class="back" id="back1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>記録する</h1><span class="sample">見本</span>
@@ -431,7 +505,7 @@ h1,h2,h3,p{margin:0}
     <div class="reccard">
       <div class="voice">
         <button type="button" class="mic" id="mic" aria-label="録音する"><svg class="ico"><use href="#i-mic"/></svg><i class="sq"></i></button>
-        <div class="vtxt"><b id="micT">喜びの声を録音する</b><span id="micS">押すと録音が始まります。施術中の会話も、そのまま残せます（60分まで）。</span></div>
+        <div class="vtxt"><b id="micT">喜びの声を録音する</b><span id="micS">押すと録音が始まります。施術中の会話も、そのまま残せます<span class="nw">（60分まで）。</span></span></div>
       </div>
       <div class="timer" id="timer">
         <div class="t" id="tNow">0:00</div>
@@ -490,7 +564,7 @@ h1,h2,h3,p{margin:0}
       <div class="lead"><svg class="ico"><use href="#i-heart"/></svg><span>記録するほど、あなたのサロンに合うお客様に届く広告を、つくりやすくなります。<small>このお客様おひとり分だけです。お名前や連絡先は入れません。</small></span></div>
       <div class="k">年代</div>
       <div class="chips one" id="age"><button type="button" class="chip">20代</button><button type="button" class="chip">30代</button><button type="button" class="chip">40代</button><button type="button" class="chip">50代</button><button type="button" class="chip">60代〜</button></div>
-      <div class="k">メニュー<span style="font-weight:700;font-size:12px;margin-left:6px">このサロンのメニュー（サロンの設定で変えられます）</span></div>
+      <div class="k">メニュー<span style="font-weight:700;font-size:12px;margin-left:6px;white-space:nowrap">サロンの設定で変えられます</span></div>
       <div class="chips one" id="menu"></div>
       <div class="k">ご来店</div>
       <div class="chips one" id="visit"><button type="button" class="chip">はじめて</button><button type="button" class="chip">2回目以上</button></div>
@@ -506,6 +580,7 @@ h1,h2,h3,p{margin:0}
 
   <!-- ===== 画面3：できた ===== -->
   <section class="view" id="v-dekita">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
     <div class="head">
       <button type="button" class="back" id="back2" aria-label="記録にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>使う</h1><span class="sample">見本</span>
@@ -583,6 +658,7 @@ h1,h2,h3,p{margin:0}
 
   <!-- ===== 画面4：サロンの設定（見本） ===== -->
   <section class="view" id="v-settei">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
     <div class="head">
       <button type="button" class="back" id="back3" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>サロンの設定</h1><span class="sample">見本</span>
@@ -604,6 +680,51 @@ h1,h2,h3,p{margin:0}
     <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の設定です。ここで変えた内容は、保存も送信もしません。アプリを閉じると、見本のメニューとロゴにもどります。</span></div>
   </section>
 
+  <!-- ===== 画面5：お客様の笑顔DB（見本一覧） ===== -->
+  <section class="view" id="v-smile">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backS1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>お客様の笑顔DB</h1><span class="sample">見本</span>
+    </div>
+    <p class="lead2">残した記録の見本です（架空）。お名前や連絡先は入れません。ここでは<span class="nw">お客様A・B…</span>と表示しています。</p>
+    <div id="smileList"></div>
+    <p class="fine">一覧は見本の<span id="smileN">6</span>件です。ホームの「24こ」も見本の数字です。<br>保存も送信もしません。</p>
+  </section>
+
+  <!-- ===== 画面6：記録1件（見本） ===== -->
+  <section class="view" id="v-smiled">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backS2" aria-label="一覧にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>記録の中身</h1><span class="sample">見本</span>
+    </div>
+    <div id="smileDetail"></div>
+  </section>
+
+  <!-- ===== 画面7：最近できた下書き（見本一覧） ===== -->
+  <section class="view" id="v-drafts">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backD1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>最近できた下書き</h1><span class="sample">見本</span>
+    </div>
+    <p class="lead2">記録からできた下書きの見本です（架空）。インスタの投稿・リール・ホットペッパーのブログがあります。</p>
+    <div id="draftList"></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。</span></div>
+  </section>
+
+  <!-- ===== 画面8：下書き1件（見本） ===== -->
+  <section class="view" id="v-draft">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backD2" aria-label="もどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1 id="dTitle">下書き</h1><span class="sample">見本</span>
+    </div>
+    <div id="draftDetail"></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。文章は見本（架空）です。</span></div>
+  </section>
+
   <div class="sheet" id="numSheet" role="dialog" aria-modal="true">
     <div class="sheetbox">
       <div class="sh-h"><b id="nsT">今日の来店</b><span class="sample" style="margin-left:6px">見本</span></div>
@@ -611,6 +732,17 @@ h1,h2,h3,p{margin:0}
       <div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="sm" data-x="clr">0にする</button><button type="button">0</button><button type="button" class="sm" data-x="bs">1字けす</button></div>
       <div class="two"><button type="button" class="btn ghost" id="nsCancel">やめる</button><button type="button" class="btn primary" id="nsOk">これにする</button></div>
       <p class="fine" style="margin-top:10px">保存も送信もしません。アプリを閉じると、見本の数字にもどります。</p>
+    </div>
+  </div>
+
+  <div class="sheet" id="calSheet" role="dialog" aria-modal="true" aria-label="今月の記録カレンダー">
+    <div class="sheetbox">
+      <div class="cal">
+        <div class="mh"><b id="calM">12月</b><span id="calY">2026</span><i><svg class="ico" style="width:14px;height:14px;color:#D6336C"><use href="#i-heart"/></svg>声や写真を残した日（見本）</i></div>
+        <div class="grid7" id="calG"></div>
+      </div>
+      <p class="fine" style="margin-top:8px">印は見本（架空）です。保存も送信もしません。</p>
+      <button type="button" class="btn ghost" id="calClose" style="margin-top:8px">閉じる</button>
     </div>
   </div>
 
@@ -659,8 +791,13 @@ h1,h2,h3,p{margin:0}
       h+='<div class="d'+(d===td?' today':past?' past':'')+'">'+d+'<span class="h">'+(mark?'♥':'')+'</span></div>';
     }
     $('#calG').innerHTML=h;
+    $('#todayMD').textContent=(m+1)+'/'+td; $('#todayW').textContent='('+w[now.getDay()]+')';
   }
   drawCal();
+  function closeCal(){ $('#calSheet').classList.remove('on') }
+  on('#openCal',function(){ drawCal(); $('#calSheet').classList.add('on') });
+  on('#calClose',closeCal);
+  $('#calSheet').addEventListener('click',function(ev){ if(ev.target===this) closeCal() });
 
   /* ---------- 素材の種類 ---------- */
   function setKind(k,val){ var c=$('#kinds .chip[data-k="'+k+'"]'); if(c) c.classList.toggle('on',val!==false) }
@@ -851,7 +988,7 @@ h1,h2,h3,p{margin:0}
     $('#timer').classList.remove('on','warn');
     $('#alert').classList.remove('on');
     $('#micT').textContent= st.voiceUrl ? '声を記録しました' : '喜びの声を録音する';
-    $('#micS').textContent= st.voiceUrl ? '下の ▶ で、いま録った声を聞けます。' : '押すと録音が始まります。施術中の会話も、そのまま残せます（60分まで）。';
+    $('#micS').innerHTML= st.voiceUrl ? '下の ▶ で、いま録った声を聞けます。' : '押すと録音が始まります。施術中の会話も、そのまま残せます<span class="nw">（60分まで）。</span>';
     $('#memo').classList.toggle('hide',!st.voiceUrl);
   }
   function msg(t){ var e=$('#recMsg'); e.textContent=t||''; e.classList.toggle('on',!!t) }
@@ -1009,7 +1146,7 @@ h1,h2,h3,p{margin:0}
   function spans(id){ return [].map.call($(id).querySelectorAll('span'),function(s){return s.innerText}).join('\n\n') }
   function tagN(id){ return ($(id).textContent.match(/#[^\s#]+/g)||[]).length }
   var OK=['s-ok','上限の中'], NG=['s-ng','上限をこえています'], UN=['s-un','未確認'], OUT=['s-ng','おすすめの外'];
-  function row(k,v,note,s){ return '<div class="r"><div class="k">'+k+'</div><div class="v">'+v+(s?'<span class="st '+s[0]+'">'+s[1]+'</span>':'')+(note?'<small>'+note+'</small>':'')+'</div></div>' }
+  function row(k,v,note,s){ v=v.replace(/ ／ (.+)$/,' <span class="nw">／ $1</span>'); return '<div class="r"><div class="k">'+k+'</div><div class="v">'+v+(s?'<span class="st '+s[0]+'">'+s[1]+'</span>':'')+(note?'<small>'+note+'</small>':'')+'</div></div>' }
   function box(title,rows,src){ return '<h4><svg class="ico"><use href="#i-rule"/></svg>'+title+'</h4>'+rows.join('')+'<div class="src">'+src+'</div>' }
   function ratioName(w,h){ if(!w||!h) return '不明'; var r=w/h; return r<0.62?'縦長（9:16 に近い）':r<0.9?'縦（4:5〜3:4 に近い）':r<1.1?'正方形':'横長' }
   function drawSpecs(){
@@ -1037,7 +1174,7 @@ h1,h2,h3,p{margin:0}
     ],'出典：Instagramヘルプ「リール動画の長さ」（20分・3分）、Instagramヘルプ「リールのサイズとアスペクト比」（1.91:1〜9:16・30fps・720px）、Meta開発者資料「IG User Media」（3秒〜15分・300MB・9:16推奨）。2026-11-29 に確認。');
     // ホットペッパー ブログ
     var ti=$('#hpTitle').textContent, c3=cnt(ti), body=spans('#hpText'), c4=cnt(body), use=Math.min(n,4);
-    $('#specHp').innerHTML=box('ホットペッパービューティー（ブログ）の決まり',[
+    $('#specHp').innerHTML=box('<span class="nw">ホットペッパービューティー</span><span class="nw">（ブログ）の決まり</span>',[
       row('掲載先','<b>ブログ</b>（サロンボードから投稿）',''),
       row('タイトル','<b>'+c3+'字</b> ／ 25字まで？','実務の解説記事にある数字です。一般公開の公式ページでは確認できていません。',UN),
       row('本文','<b>'+c4.toLocaleString()+'字</b> ／ 1,000字まで？','実務の解説記事にある数字です。一般公開の公式ページでは確認できていません。',UN),
@@ -1064,7 +1201,7 @@ h1,h2,h3,p{margin:0}
   function yen(n){ return Number(n).toLocaleString('ja-JP') }
   function drawNums(){
     var any=false;
-    Object.keys(NUM0).forEach(function(k){ $('#nv-'+k).textContent=yen(st.nums[k]); var ed=st.nums[k]!==NUM0[k]; if(ed) any=true; $('.nb[data-n="'+k+'"]').classList.toggle('edited',ed) });
+    Object.keys(NUM0).forEach(function(k){ $('#nv-'+k).textContent=yen(st.nums[k]); $('#nv-'+k).parentNode.classList.toggle('sm',yen(st.nums[k]).length>6); var ed=st.nums[k]!==NUM0[k]; if(ed) any=true; $('.nb[data-n="'+k+'"]').classList.toggle('edited',ed) });
     $('#numnote').textContent= any ? '入れた数字は、この画面の中だけです。保存も送信もしません。閉じると見本の数字にもどります。' : '数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。';
   }
   function drawSheet(){ var d=NUMDEF[ns.k]; $('#nsT').textContent=d.t; $('#nsV').textContent=yen(ns.v); $('#nsU').textContent=d.u; $('#nsStepM').textContent=yen(d.step); $('#nsStepP').textContent=yen(d.step) }
@@ -1152,7 +1289,99 @@ h1,h2,h3,p{margin:0}
   if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){ try{r.update()}catch(e){} }).catch(function(){});
   }
-  window.__omakase={go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
+  /* ---------- お客様の笑顔DB・最近できた下書き（見本一覧。すべて架空。保存も送信もしない） ---------- */
+  var WD=['日','月','火','水','木','金','土'];
+  function ago(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')' }
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>';
+  var SMILE=[
+    {id:'A',ago:0,age:'30代',menu:'フェイシャル 90分',q:'「ひとりの時間って感じ」',voice:'2:14',photos:['img/sample.jpg','img/P30c.jpg','img/P06.jpg'],videos:[],
+     karte:[['肌のようす','乾燥しやすい（ご本人のお話）'],['好み','香りは弱め。お話は少なめ'],['次の希望','年内にもう一度']],memo:'お仕事帰りのご来店。個室が静かで落ち着くとのこと。',draft:'d1'},
+    {id:'B',ago:1,age:'40代',menu:'ヘッドスパ 60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',photos:['img/P06.jpg'],videos:['img/P06.jpg'],
+     karte:[['好み','お湯は少しぬるめ'],['気をつけること','首を長く傾けない']],memo:'',draft:'d2'},
+    {id:'C',ago:2,age:'20代',menu:'ブライダル 準備コース',q:'「式までに、あと3回来たいです」',voice:'',photos:['img/P33a.jpg','img/sample.jpg'],videos:[],
+     karte:[['日程','挙式は3月（ご本人のお話）'],['肌のようす','季節の変わり目に敏感になる']],memo:'次回の予約を一緒に決めた。式場の名前は書かない。',draft:'d4'},
+    {id:'D',ago:3,age:'50代',menu:'ボディ 90分',q:'「ここに来ると、ほっとします」',voice:'0:48',photos:[],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
+    {id:'E',ago:5,age:'30代',menu:'フェイシャル 60分',q:'「お部屋の香りが好きです」',voice:'',photos:['img/P36.jpg'],videos:['img/P36.jpg'],karte:[],memo:'',draft:''},
+    {id:'F',ago:7,age:'40代',menu:'フェイシャル 90分',q:'「お昼休みにも来やすいです」',voice:'1:32',photos:['img/P25.jpg','img/P30c.jpg'],videos:[],
+     karte:[['好み','60分で戻れる日を選びたい']],memo:'平日の昼の枠を気に入ってくださった。',draft:'d5'}
+  ];
+  var DRAFTS=[
+    {id:'d1',kind:'ig',from:'A',ago:0,img:'img/sample.jpg',head:'仕事帰りに、静かな個室で90分',capB:'「ひとりの時間」を、<br>つくりに来てください。',
+     body:['「ここ、すごく静かで落ち着きますね。ひとりの時間って感じ」\n施術のあと、そう言ってくださいました。','当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めています。','ご予約は、プロフィールのリンクからどうぞ。'],hash:'#プライベートエステ #フェイシャル #完全予約制'},
+    {id:'d2',kind:'reel',from:'B',ago:1,img:'img/P06.jpg',dur:'0:24',capB:'途中で、<br>寝てしまいそうな60分。',
+     plan:['はじめの3秒：個室とベッドのようす','まんなか：ヘッドスパの手元（お顔は写さないか、許可のある方だけ）','さいご：お客様の言葉を文字で「途中で寝てしまいそうでした」'],
+     body:['「途中で寝てしまいそうでした」\nヘッドスパのあと、お客様がそう話してくださいました。','お湯の温度や力かげんは、その日のご希望に合わせます。','ご予約は、プロフィールのリンクからどうぞ。'],hash:'#ヘッドスパ #個室サロン #完全予約制'},
+    {id:'d3',kind:'hp',from:'',ago:2,img:'img/P25.jpg',title:'一人ひとりと向き合う、完全予約制のサロン',
+     body:['「ひとりの時間って感じ」と、施術のあとに話してくださるお客様がいらっしゃいます。','当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。','はじめての方も、気になることをゆっくりお聞きします。']},
+    {id:'d4',kind:'ig',from:'C',ago:2,img:'img/P33a.jpg',head:'式の日までの通い方を、一緒に決めます',capB:'式の日まで、<br>一緒に準備します。',
+     body:['「式までに、あと3回来たいです」\nそう話してくださったお客様と、次のご予約を一緒に決めました。','ブライダルの準備コースでは、挙式の日から逆算して、通う日を相談しながら決めます。','ご相談は、プロフィールのリンクからどうぞ。'],hash:'#ブライダルエステ #プレ花嫁 #完全予約制'},
+    {id:'d5',kind:'hp',from:'F',ago:7,img:'img/P30c.jpg',title:'お昼休みにも寄れる、60分のフェイシャル',
+     body:['「お昼休みにも来やすいです」と話してくださったお客様がいらっしゃいます。','平日の昼には、60分のフェイシャルの枠を用意しています。お着替えの時間も含めて、ご案内します。','空いている枠は、ホットペッパービューティーのご予約ページでご確認ください。']}
+  ];
+  var KN={ig:'インスタの投稿',reel:'インスタのリール',hp:'ホットペッパーのブログ'}, KH={ig:'インスタの投稿',reel:'リール',hp:'ホットペッパー'};
+  function kindsOf(r){ var k=[]; if(r.voice) k.push('声 '+r.voice); if(r.photos.length) k.push('写真 '+r.photos.length+'枚'); if(r.videos.length) k.push('動画 '+r.videos.length+'本'); if(r.karte.length) k.push('カルテ'); if(r.memo) k.push('メモ'); return k }
+  function thumb(src,ico){ return src? '<img class="th" src="'+esc(src)+'" alt="">' : '<span class="th"><svg class="ico"><use href="#'+ico+'"/></svg></span>' }
+  function drawSmileList(){
+    $('#smileList').innerHTML=SMILE.map(function(r){
+      return '<button type="button" class="srow" data-s="'+r.id+'">'+thumb(r.photos[0],'i-mic')+'<span class="m"><span class="d1 nw"><b>お客様'+r.id+'</b>　'+ago(r.ago)+'　'+r.age+'</span><span class="d1 nw">'+esc(r.menu)+'</span><span class="q2" style="display:block">'+esc(r.q)+'</span><span class="kinds2">'+kindsOf(r).map(function(x){return '<span>'+x+'</span>'}).join('')+'</span></span><span class="go">›</span></button>';
+    }).join('');
+    $('#smileN').textContent=SMILE.length;
+    $$('#smileList .srow').forEach(function(b){ b.addEventListener('click',function(){ openSmile(b.getAttribute('data-s')) }) });
+  }
+  function openSmile(id){
+    var r=SMILE.filter(function(x){return x.id===id})[0]; if(!r) return;
+    var h='<div class="dcard"><div class="dmeta"><b>お客様'+r.id+'</b><span>'+ago(r.ago)+'</span><span>'+r.age+'</span><span>'+esc(r.menu)+'</span></div><div class="dquote">'+esc(r.q)+'</div><div class="kinds2">'+kindsOf(r).map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>';
+    if(r.voice) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-mic"/></svg>喜びの声</div><div class="fakeplay"><i>'+PLAY+'</i><span class="bar2"></span><b>'+r.voice+'</b></div><p class="fine" style="margin-top:6px;text-align:left">見本のため、音は入っていません。</p></div>';
+    if(r.photos.length||r.videos.length){
+      h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-photo"/></svg>写真・動画</div><div class="dgrid">';
+      r.photos.forEach(function(u){ h+='<div><img src="'+esc(u)+'" alt=""></div>' });
+      r.videos.forEach(function(u){ h+='<div><img src="'+esc(u)+'" alt=""><span class="vb">動画 0:12</span></div>' });
+      h+='</div></div>';
+    }
+    if(r.karte.length) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-karte"/></svg>カルテ（見本）</div><table class="ktab">'+r.karte.map(function(k){return '<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table></div>';
+    if(r.memo) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-memo"/></svg>メモ</div><p class="dmemo">'+esc(r.memo)+'</p></div>';
+    if(r.draft) h+='<button type="button" class="btn ghost" id="toDraft" style="margin-top:14px"><svg class="ico"><use href="#i-doc"/></svg>この記録からできた下書き</button>';
+    h+='<p class="fine">この記録は見本（架空）です。<br>お名前や連絡先は入れていません。保存も送信もしません。</p>';
+    $('#smileDetail').innerHTML=h; go('smiled');
+    if(r.draft) on('#toDraft',function(){ openDraft(r.draft,'smiled') });
+  }
+  function draftRow(d){ return '<button type="button" class="rowx" data-d="'+d.id+'"><img src="'+esc(d.img)+'" alt=""><div><div class="k">'+KN[d.kind]+'<span class="st2">下書き</span></div><div class="v">'+esc(d.head||d.title||d.capB.replace(/<br>/g,''))+'</div></div><span class="go" style="color:var(--pink);font-size:22px;font-weight:700">›</span></button>' }
+  function bindRows(sel,from){ $$(sel+' .rowx').forEach(function(b){ b.addEventListener('click',function(){ openDraft(b.getAttribute('data-d'),from) }) }) }
+  function drawDrafts(){
+    $('#draftHome').innerHTML=DRAFTS.slice(0,3).map(draftRow).join(''); bindRows('#draftHome','home');
+    $('#draftList').innerHTML=DRAFTS.map(function(d){ return '<div class="dstat"><span>'+ago(d.ago)+'</span>'+(d.from?'<span>お客様'+d.from+'の記録から</span>':'<span>サロンの記録から</span>')+'</div>'+draftRow(d) }).join('').replace(/<div class="dstat">/g,'<div class="dstat" style="margin-top:12px">');
+    bindRows('#draftList','drafts'); $('#draftN').textContent=DRAFTS.length;
+  }
+  var draftFrom='home';
+  function dspec(d,txt){
+    var c=cnt(txt), t=((d.hash||'').match(/#[^\s#]+/g)||[]).length;
+    if(d.kind==='ig') return box('インスタ（フィード投稿）の決まり',[row('本文','<b>'+c.toLocaleString()+'字</b> ／ 2,200字まで','ハッシュタグも字数に入ります。',c<=2200?OK:NG),row('ハッシュタグ','<b>'+t+'個</b> ／ 5個まで','アプリのヘルプは5個まで。',t<=5?OK:NG),row('写真','<b>1枚（見本）</b> ／ 20点まで','',OK)],'出典：Instagramヘルプセンター（<span class="nw">2026-11-29 に確認</span>）');
+    if(d.kind==='reel') return box('インスタ（リール）の決まり',[row('キャプション','<b>'+c.toLocaleString()+'字</b> ／ 2,200字まで','',c<=2200?OK:NG),row('ハッシュタグ','<b>'+t+'個</b> ／ 5個まで','',t<=5?OK:NG),row('動画の長さ','<b>'+d.dur+'（見本）</b> ／ 3分以内がおすすめ','',OK)],'出典：Instagramヘルプ「リール動画の長さ」（<span class="nw">2026-11-29 に確認</span>）');
+    var ct=cnt(d.title);
+    return box('<span class="nw">ホットペッパービューティー</span><span class="nw">（ブログ）の決まり</span>',[row('タイトル','<b>'+ct+'字</b> ／ 25字まで？','一般公開の公式ページでは確認できていません。',UN),row('本文','<b>'+c.toLocaleString()+'字</b> ／ 1,000字まで？','一般公開の公式ページでは確認できていません。',UN),row('掲載の決まり','<b>効果を言い切らない</b>','効果を言い切る表現や、<span class="nw">ビフォーアフター</span>は使いません。',['s-ok','確認済み'])],'字数は、サロンボードの投稿画面で確かめてください。');
+  }
+  function openDraft(id,from){
+    var d=DRAFTS.filter(function(x){return x.id===id})[0]; if(!d) return; draftFrom=from||'drafts';
+    var body=d.body.map(function(t){return '<span>'+esc(t).replace(/\n/g,'<br>')+'</span>'}).join(''), txt=d.body.join('\n\n')+(d.hash?'\n\n'+d.hash:'');
+    var src=d.from? 'お客様'+d.from+'の記録から（'+ago(d.ago)+'）' : 'サロンの記録から（'+ago(d.ago)+'）';
+    var h='<div class="dstat"><span class="st2">下書き・未投稿</span><span>'+src+'</span></div><article class="post">';
+    var lg='<small><img class="lg" src="'+esc(st.logoUrl||LOGO0)+'" alt="">プライベートエステ みほん</small>';
+    if(d.kind==='ig') h+='<div class="art"><span class="hint">画像の案</span><img src="'+esc(d.img)+'" alt=""><div class="cap"><b>'+d.capB+'</b>'+lg+'</div></div><div class="txt"><div class="k">見出し</div><h3>'+esc(d.head)+'<span class="mihon">見本</span></h3><div class="k">本文</div><p>'+body+'</p><p class="hash">'+esc(d.hash)+'</p></div>';
+    else if(d.kind==='reel') h+='<div class="reelph"><span class="hint">リールの案（静止画の見本）</span><img src="'+esc(d.img)+'" alt=""><div class="pl"><i>'+PLAY+'</i></div><div class="cap"><b>'+d.capB+'</b>'+lg+'</div></div><div class="txt"><div class="k">動画の流れ（案）</div><ol class="plan" style="padding-left:1.3em;margin:0">'+d.plan.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><div class="k">キャプション</div><p>'+body+'</p><p class="hash">'+esc(d.hash)+'</p></div>';
+    else h+='<div class="hpph"><img src="'+esc(d.img)+'" alt=""><div>残した写真を、<br>ブログにも使えます。</div></div><div class="txt"><div class="k">掲載先：ブログ（サロンボードから投稿）</div><div class="k">タイトル</div><h3>'+esc(d.title)+'</h3><span class="mihon" style="margin-left:0">見本</span><div class="k">本文</div><p>'+body+'</p></div>';
+    h+='<div class="spec">'+dspec(d,txt)+'</div></article>';
+    h+='<button type="button" class="btn primary" id="dCopy" style="margin-top:14px"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>';
+    $('#draftDetail').innerHTML=h; $('#dTitle').textContent=KH[d.kind]; go('draft');
+    on('#dCopy',function(){ var t=(d.title? d.title+'\n\n':'')+txt; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast('コピーしました（この端末の中だけです）')},function(){toast('コピーできませんでした')}) } else toast('コピーできませんでした') });
+  }
+  drawSmileList(); drawDrafts();
+  on('#openSmile',function(){ go('smile') });
+  on('#openDrafts',function(){ go('drafts') });
+  on('#backS1',function(){ go('home') });
+  on('#backS2',function(){ go('smile') });
+  on('#backD1',function(){ go('home') });
+  on('#backD2',function(){ go(draftFrom) });
+  window.__omakase={openSmile:openSmile,openDraft:openDraft,go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
 })();
 </script>
 </body>
