@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="おまかせ">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>おまかせマーケティング®アプリ（見本）</title>
+<style>
+/* 見本の画面です。店名・数字・文章は架空です。
+   撮った写真と録った声は、この端末のこの画面の中だけで使います。どこにも送りません。保存もしません。閉じると消えます。 */
+:root{
+  --bg:#FBF7F2; --paper:#FFFFFF; --beige:#F3EADF; --beige2:#E9DCCB; --line:#EADFD2;
+  --ink:#33292A; --sub:#6B5D5A; --faint:#8C7D78;
+  --pink:#D6336C; --pink2:#E65A88; --pink-soft:#FCE9EF; --pink-line:#F5C6D5;
+  --shadow:0 10px 30px rgba(120,84,60,.10), 0 2px 6px rgba(120,84,60,.06);
+  --shadow-s:0 4px 14px rgba(120,84,60,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  color:var(--ink); background:var(--bg); font-size:17px; line-height:1.7; font-weight:500;
+  -webkit-font-smoothing:antialiased; touch-action:manipulation; overscroll-behavior-y:none;
+}
+button,label.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+
+.app{position:relative;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;overflow:clip;
+  padding:calc(14px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.app::before,.app::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+.app::before{width:340px;height:340px;right:-150px;top:-130px;background:#F9DCE5;opacity:.8}
+.app::after{width:300px;height:300px;left:-160px;top:380px;background:#F1E3CF;opacity:.8}
+.view{display:none;position:relative;z-index:1}
+.view.on{display:block}
+
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brand{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.3}
+.brand b{display:block;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.sample{margin-left:auto;font-size:12px;font-weight:700;color:var(--sub);background:var(--beige);border-radius:99px;padding:3px 11px;flex:none}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:60% 20%;border:2px solid #fff;box-shadow:var(--shadow-s)}
+.hello{font-size:24px;font-weight:900;line-height:1.4;margin:2px 0 12px}
+.hello small{display:block;font-size:13.5px;font-weight:500;color:var(--sub);margin-bottom:2px}
+
+.today{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.today .ph{position:relative;height:128px}
+.today .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.today .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.94) 100%)}
+.tag{position:absolute;left:16px;top:14px;z-index:1;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;padding:5px 13px;border-radius:99px;box-shadow:var(--shadow-s)}
+.today .body{padding:2px 20px 20px}
+.today h2{font-size:25px;font-weight:900;line-height:1.45}
+.today p{color:var(--sub);font-size:15px;margin:4px 0 14px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:20px;font-weight:900;font-size:20px;letter-spacing:.03em;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--pink2),var(--pink));box-shadow:0 10px 22px rgba(214,51,108,.30), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow-s);font-size:17px;min-height:58px}
+.btn.plain{font-size:15.5px;min-height:50px;color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.btn[disabled]{opacity:.45}
+
+.sec{font-size:14px;font-weight:900;color:var(--sub);margin:16px 2px 7px}
+.stock{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 16px}
+.stock .num{font-size:38px;font-weight:900;line-height:1;white-space:nowrap;flex:none}
+.stock .num small{font-size:14px;font-weight:700;margin-left:2px}
+.stock .lbl{font-size:13px;font-weight:700;color:var(--sub);line-height:1.5}
+.stock .lbl b{display:block;font-size:15.5px;color:var(--ink);font-weight:900}
+.rowx{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:8px 12px 8px 8px;margin-top:8px}
+.rowx img{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:none}
+.rowx .k{font-size:12px;font-weight:700;color:var(--sub);line-height:1.4}
+.rowx .v{font-size:15.5px;font-weight:700;line-height:1.45}
+.fine{font-size:12px;color:var(--faint);text-align:center;margin-top:16px;line-height:1.7}
+
+.head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.back{width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-s);display:grid;place-items:center;flex:none}
+.head h1{font-size:24px;font-weight:900}
+.card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow-s);padding:14px}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:var(--beige);aspect-ratio:4/3}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;border-radius:99px;padding:4px 12px}
+.q{font-size:16px;font-weight:900;margin:16px 2px 8px}
+.q small{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:50px;padding:0 12px;border-radius:99px;white-space:nowrap;background:var(--paper);border:1.5px solid var(--line);font-size:15px;font-weight:700;box-shadow:var(--shadow-s)}
+.chip .ico{width:18px;height:18px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.voice{display:flex;align-items:center;gap:14px}
+.mic{width:68px;height:68px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow);position:relative}
+.mic .ico{width:28px;height:28px}
+.mic .sq{display:none;width:22px;height:22px;border-radius:6px;background:#fff}
+.mic.rec{background:var(--ink);border-color:var(--ink)}
+.mic.rec .ico{display:none}.mic.rec .sq{display:block}
+.mic.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--beige2);animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+.vtxt{font-size:14px;color:var(--sub);line-height:1.55}
+.vtxt b{display:block;font-size:17.5px;color:var(--ink);font-weight:900}
+.memo{margin-top:12px;background:var(--bg);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px}
+.play{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.play svg{width:22px;height:22px;fill:#fff}
+.memo .w{flex:1;font-size:14px;font-weight:700;color:var(--sub);line-height:1.5}
+.memo .w b{display:block;font-size:16px;color:var(--ink);font-weight:900}
+.redo{font-size:14px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:12px 4px}
+.ok{display:flex;align-items:flex-start;gap:12px;margin-top:14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:13px 14px;text-align:left;width:100%}
+.box{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--beige2);background:#fff;flex:none;display:grid;place-items:center;margin-top:1px}
+.ok.on .box{background:var(--ink);border-color:var(--ink)}
+.box svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ok.on .box svg{opacity:1}
+.ok b{display:block;font-size:16px;font-weight:900;line-height:1.5}
+.ok span span{font-size:13.5px;color:var(--sub);line-height:1.55;display:block}
+.go{margin-top:16px}
+
+.done{text-align:center;padding:0 0 12px;position:relative}
+.badge{width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink2),var(--pink));box-shadow:0 0 0 8px var(--pink-soft),0 12px 26px rgba(214,51,108,.28)}
+.badge svg{width:28px;height:28px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h1{font-size:23px;font-weight:900;line-height:1.45}
+.done p{font-size:14.5px;color:var(--sub);margin-top:3px}
+.seg{display:flex;gap:6px;background:var(--beige);border-radius:18px;padding:5px;margin-bottom:12px}
+.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;font-size:16px;font-weight:700;color:var(--sub);white-space:nowrap}
+.seg button .ico{width:18px;height:18px}
+.seg button.on{background:#fff;color:var(--ink);font-weight:900;box-shadow:var(--shadow-s)}
+.post{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;padding-bottom:6px}
+.art{position:relative;aspect-ratio:1/1;background:var(--beige);margin:14px 14px 0;border-radius:18px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,41,42,0) 45%,rgba(51,41,42,.62) 100%)}
+.art .cap{position:absolute;left:18px;right:16px;bottom:16px;z-index:1;color:#fff}
+.art .cap b{display:block;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.art .cap small{font-size:12px;font-weight:700;letter-spacing:.08em}
+.art .hint{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 12px}
+.hpph{display:flex;gap:12px;align-items:center;margin:14px 14px 0;background:var(--bg);border-radius:16px;padding:8px}
+.hpph img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none}
+.hpph div{font-size:13.5px;font-weight:700;color:var(--sub);line-height:1.55}
+.txt{padding:12px 18px 10px}
+.txt .k{font-size:12.5px;font-weight:900;color:var(--sub);margin-top:8px}
+.txt h3{font-size:19px;font-weight:900;line-height:1.5}
+.txt p{font-size:16.5px;line-height:1.8}
+.txt p span{display:block;margin-bottom:8px}
+.txt .hash{color:var(--sub);font-size:14.5px}
+.mihon{display:inline-block;font-size:12px;font-weight:700;color:var(--sub);background:var(--beige);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.acts{display:grid;gap:10px;margin-top:14px}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--sub);line-height:1.65;margin-top:14px;padding:0 4px}
+.note .ico{width:20px;height:20px;margin-top:1px}
+
+.making{position:fixed;inset:0;z-index:40;background:rgba(251,247,242,.96);display:none;place-items:center;text-align:center}
+.making.on{display:grid}
+.ring{width:68px;height:68px;border-radius:50%;border:5px solid var(--beige);border-top-color:var(--pink);animation:sp .9s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.making b{font-size:19px;font-weight:900}
+.toast{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:15.5px;font-weight:700;padding:12px 20px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500h3.200L8.800 6h6.400l1.600 2.500H20v10H4z"/><circle cx="12" cy="13.200" r="3.300"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M6 11.500a6 6 0 0 0 12 0"/><path d="M12 17.500V21"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14v10H10l-4 3.500V16H5z"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10l1.500-5h13L20 10"/><path d="M5.500 10v9h13v-9"/></symbol>
+    <symbol id="i-ba" viewBox="0 0 24 24"><rect x="3.500" y="6" width="7" height="12" rx="2"/><rect x="13.500" y="6" width="7" height="12" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.500h7l4 4V20.500H7z"/><path d="M10 12h5M10 15.500h5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v4.500"/><path d="M12 15.700v.2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9h11v-9"/></symbol>
+  </defs>
+</svg>
+
+<!-- カメラを開くための入力。写真はこの画面の中だけで使い、送りません。 -->
+<input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+
+<div class="app" id="app">
+
+  <!-- ===== 画面1：ホーム ===== -->
+  <section class="view on" id="v-home">
+    <div class="top">
+      <div class="brand">GRAN<b>おまかせマーケティング®</b></div>
+      <span class="sample">見本</span>
+      <img class="avatar" src="img/P36.jpg" alt="">
+    </div>
+    <h1 class="hello"><small>プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
+
+    <article class="today">
+      <div class="ph"><span class="tag">今日やること</span><img src="img/P06.jpg" alt=""></div>
+      <div class="body">
+        <h2>今日の施術のあと、<br>写真を1枚残す</h2>
+        <p>撮るだけで大丈夫です。30秒ほどで終わります。</p>
+        <label class="btn primary" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を残す</label>
+        <button type="button" class="btn plain" id="useSample">見本の写真で試す</button>
+      </div>
+    </article>
+
+    <div class="sec">たまった素材</div>
+    <div class="stock">
+      <div class="num">24<small>こ</small></div>
+      <div class="lbl"><b>あなたのサロンの素材</b>写真・会話・ビフォーアフター</div>
+    </div>
+    <div class="sec">最近できた下書き</div>
+    <div class="rowx"><img src="img/sample.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">鏡を見るのが、楽しみになる。</div></div></div>
+    <div class="rowx"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合うサロン</div></div></div>
+    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>撮った写真と声は、どこにも送りません。保存もしません。</p>
+  </section>
+
+  <!-- ===== 画面2：残す ===== -->
+  <section class="view" id="v-nokosu">
+    <div class="head">
+      <button type="button" class="back" id="back1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>残す</h1><span class="sample">見本</span>
+    </div>
+
+    <div class="card">
+      <div class="shot"><span>いま撮った写真</span><img class="myphoto" src="img/sample.jpg" alt=""></div>
+      <label class="btn plain" for="cam" role="button">撮りなおす</label>
+    </div>
+
+    <div class="q">これは、どの素材ですか？</div>
+    <div class="chips" id="kinds">
+      <button type="button" class="chip on"><svg class="ico"><use href="#i-ba"/></svg>ビフォーアフター</button>
+      <button type="button" class="chip"><svg class="ico"><use href="#i-chat"/></svg>会話</button>
+      <button type="button" class="chip"><svg class="ico"><use href="#i-shop"/></svg>お店</button>
+    </div>
+
+    <div class="q">声を残す<small>なくても大丈夫です</small></div>
+    <div class="card">
+      <div class="voice">
+        <button type="button" class="mic" id="mic" aria-label="声を残す"><svg class="ico"><use href="#i-mic"/></svg><i class="sq"></i></button>
+        <div class="vtxt"><b id="micT">声を残す</b><span id="micS">押して、お客様の様子をそのまま話してください。</span></div>
+      </div>
+      <div class="memo hide" id="memo">
+        <button type="button" class="play" id="play" aria-label="再生する"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5.500v13l11-6.500z"/></svg></button>
+        <div class="w"><b id="playT">再生する</b><span id="dur">0:00</span></div>
+        <button type="button" class="redo" id="redo">録りなおす</button>
+      </div>
+    </div>
+
+    <button type="button" class="ok on" id="ok">
+      <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった写真と会話だけを、残してください。</span></span>
+    </button>
+
+    <div class="go"><button type="button" class="btn primary" id="save">これで残す</button></div>
+  </section>
+
+  <!-- ===== 画面3：できた ===== -->
+  <section class="view" id="v-dekita">
+    <div class="head">
+      <button type="button" class="back" id="back2" aria-label="残すにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>使う</h1><span class="sample">見本</span>
+    </div>
+    <div class="done">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+      <h1>下書きができました</h1>
+      <p>写真は、いま撮ったものです。文章は見本です。</p>
+    </div>
+
+    <div class="seg">
+      <button type="button" class="on" id="tabIg"><svg class="ico"><use href="#i-insta"/></svg>インスタ</button>
+      <button type="button" id="tabHp"><svg class="ico"><use href="#i-doc"/></svg>ホットペッパー</button>
+    </div>
+
+    <article class="post" id="pIg">
+      <div class="art">
+        <span class="hint">画像の案</span>
+        <img class="myphoto" src="img/sample.jpg" alt="">
+        <div class="cap"><b>鏡を見るのが、<br>楽しみになる。</b><small>プライベートエステ みほん</small></div>
+      </div>
+      <div class="txt">
+        <div class="k">見出し</div>
+        <h3>鏡を見るのが、楽しみになるフェイシャル<span class="mihon">見本</span></h3>
+        <div class="k">本文</div>
+        <p id="igText"><span>「顔が明るくなった」<br>鏡の前で、そう言って笑ってくださいました。</span><span>施術のあと、いちばんうれしい瞬間です。お一人ずつ、今日のお肌を見ながら進めています。</span><span>ご予約は、プロフィールのリンクからどうぞ。</span></p>
+        <p class="hash">#プライベートエステ #フェイシャル #完全予約制</p>
+      </div>
+    </article>
+
+    <article class="post hide" id="pHp">
+      <div class="hpph"><img class="myphoto" src="img/sample.jpg" alt=""><div>いま撮った写真を、<br>掲載ページにも使えます。</div></div>
+      <div class="txt">
+        <div class="k">キャッチ</div>
+        <h3>一人ひとりと向き合う、完全予約制のサロン<span class="mihon">見本</span></h3>
+        <div class="k">紹介文</div>
+        <p id="hpText"><span>施術のあと、鏡を見て「顔が明るくなった」と笑ってくださるお客様がいらっしゃいます。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。</span><span>はじめての方も、気になることをゆっくりお聞きします。</span></p>
+      </div>
+    </article>
+
+    <div class="acts">
+      <button type="button" class="btn primary" id="copy"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>
+      <button type="button" class="btn ghost" id="again"><svg class="ico"><use href="#i-home"/></svg>最初にもどる</button>
+    </div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。</span></div>
+  </section>
+
+  <div class="making" id="making"><div><div class="ring"></div><b>下書きをつくっています</b></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* 見本用の動きだけ。通信はしない。保存もしない（localStorage なども使わない）。 */
+(function(){
+  'use strict';
+  function $(s){return document.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  var SAMPLE='img/sample.jpg';
+  var st={photoUrl:null, voiceUrl:null, rec:null, stream:null, chunks:[], t0:0, tick:null, secs:0, audio:null, limit:null};
+
+  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
+  function go(name){
+    $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+name)});
+    window.scrollTo(0,0);
+    document.body.setAttribute('data-view',name);
+  }
+  function on(sel,fn){var e=$(sel); if(e) e.addEventListener('click',function(ev){try{fn.call(e,ev)}catch(err){toast('うまく動きませんでした。もう一度押してください')}})}
+  function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+
+  /* ---------- 写真 ---------- */
+  function setPhoto(url){
+    if(st.photoUrl && st.photoUrl!==url){try{URL.revokeObjectURL(st.photoUrl)}catch(e){}}
+    st.photoUrl=(url===SAMPLE)?null:url;
+    $$('.myphoto').forEach(function(i){i.src=url});
+  }
+  $('#cam').addEventListener('change',function(){
+    var f=this.files&&this.files[0];
+    this.value='';
+    if(!f){return}
+    if(f.type && f.type.indexOf('image/')!==0){toast('写真を選んでください');return}
+    setPhoto(URL.createObjectURL(f));
+    go('nokosu');
+  });
+  on('#useSample',function(){setPhoto(SAMPLE);go('nokosu')});
+
+  /* ---------- 声 ---------- */
+  function voiceIdle(){
+    $('#mic').classList.remove('rec');
+    $('#micT').textContent= st.voiceUrl ? '声を残しました' : '声を残す';
+    $('#micS').textContent= st.voiceUrl ? '下の ▶ で、いま録った声を聞けます。' : '押して、お客様の様子をそのまま話してください。';
+    $('#memo').classList.toggle('hide',!st.voiceUrl);
+  }
+  function stopTracks(){ if(st.stream){st.stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}}); st.stream=null} }
+  function stopPlay(){ if(st.audio){try{st.audio.pause()}catch(e){}} $('#playT').textContent='再生する'; $('#playIco').innerHTML='<path d="M8 5.500v13l11-6.500z"/>' }
+  function clearVoice(){
+    stopPlay(); st.audio=null;
+    if(st.voiceUrl){try{URL.revokeObjectURL(st.voiceUrl)}catch(e){}} st.voiceUrl=null; st.secs=0;
+  }
+  function startRec(){
+    if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || typeof MediaRecorder==='undefined'){
+      toast('この開き方では、マイクが使えません'); return;
+    }
+    clearVoice(); voiceIdle();
+    $('#micT').textContent='マイクを準備しています…';
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      st.stream=stream; st.chunks=[];
+      var types=['audio/mp4','audio/webm;codecs=opus','audio/webm'], opt;
+      for(var i=0;i<types.length;i++){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])){opt={mimeType:types[i]};break} }
+      var rec; try{rec=opt?new MediaRecorder(stream,opt):new MediaRecorder(stream)}catch(e){rec=new MediaRecorder(stream)}
+      st.rec=rec;
+      rec.ondataavailable=function(e){ if(e.data && e.data.size) st.chunks.push(e.data) };
+      rec.onstop=function(){
+        clearInterval(st.tick); clearTimeout(st.limit);
+        st.secs=(Date.now()-st.t0)/1000;
+        stopTracks();
+        var blob=new Blob(st.chunks,{type:rec.mimeType||'audio/mp4'}); st.chunks=[]; st.rec=null;
+        if(blob.size>0){ st.voiceUrl=URL.createObjectURL(blob); $('#dur').textContent=fmt(st.secs) }
+        else{ toast('録音できませんでした。もう一度押してください') }
+        voiceIdle();
+      };
+      rec.start();
+      st.t0=Date.now();
+      $('#mic').classList.add('rec');
+      $('#micT').textContent='録音中 0:00';
+      $('#micS').textContent='もう一度押すと、止まります。';
+      st.tick=setInterval(function(){ $('#micT').textContent='録音中 '+fmt((Date.now()-st.t0)/1000) },250);
+      st.limit=setTimeout(stopRec,30000);
+    }).catch(function(){
+      stopTracks(); voiceIdle();
+      toast('マイクが使えませんでした。声なしでも進めます');
+    });
+  }
+  function stopRec(){ if(st.rec && st.rec.state!=='inactive'){ try{st.rec.stop()}catch(e){ stopTracks(); st.rec=null; voiceIdle() } } }
+  on('#mic',function(){ if(st.rec && st.rec.state==='recording'){stopRec()} else {startRec()} });
+  on('#redo',function(){ clearVoice(); voiceIdle(); startRec() });
+  on('#play',function(){
+    if(!st.voiceUrl) return;
+    if(st.audio && !st.audio.paused){ stopPlay(); return }
+    if(!st.audio){ st.audio=new Audio(st.voiceUrl); st.audio.onended=stopPlay; st.audio.onerror=function(){stopPlay();toast('再生できませんでした')} }
+    try{st.audio.currentTime=0}catch(e){}
+    var p=st.audio.play();
+    $('#playT').textContent='再生中…'; $('#playIco').innerHTML='<path d="M7 5.500h4v13H7zM13 5.500h4v13h-4z"/>';
+    if(p && p.catch) p.catch(function(){stopPlay();toast('再生できませんでした')});
+  });
+
+  /* ---------- 残す ---------- */
+  $$('#kinds .chip').forEach(function(c){c.addEventListener('click',function(){$$('#kinds .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on')})});
+  on('#ok',function(){this.classList.toggle('on')});
+  on('#save',function(){
+    if(!$('#ok').classList.contains('on')){toast('使う許可をもらったものだけ、残せます');return}
+    stopRec(); stopPlay();
+    showTab('ig');
+    $('#making').classList.add('on');
+    setTimeout(function(){$('#making').classList.remove('on');go('dekita')},1100);
+  });
+
+  /* ---------- できた ---------- */
+  var cur='ig';
+  function showTab(k){cur=k;
+    $('#tabIg').classList.toggle('on',k==='ig'); $('#tabHp').classList.toggle('on',k==='hp');
+    $('#pIg').classList.toggle('hide',k!=='ig'); $('#pHp').classList.toggle('hide',k!=='hp');
+  }
+  on('#tabIg',function(){showTab('ig')});
+  on('#tabHp',function(){showTab('hp')});
+  on('#copy',function(){
+    var sp=$(cur==='ig'?'#igText':'#hpText').querySelectorAll('span'), t=[].map.call(sp,function(s){return s.innerText}).join('\n\n');
+    function ok(){toast('コピーしました')}
+    function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+    if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,old)}else{old()}
+  });
+
+  /* ---------- もどる・最初にもどる ---------- */
+  function reset(){
+    stopRec(); stopTracks(); clearVoice(); voiceIdle();
+    setPhoto(SAMPLE);
+    $('#ok').classList.add('on');
+    $$('#kinds .chip').forEach(function(x,i){x.classList.toggle('on',i===0)});
+    showTab('ig'); $('#making').classList.remove('on');
+    go('home');
+  }
+  on('#back1',reset);
+  on('#back2',function(){go('nokosu')});
+  on('#again',reset);
+  // 閉じたら最初にもどる（もどるボタンで開き直したときも）
+  window.addEventListener('pagehide',reset);
+  window.addEventListener('pageshow',function(e){ if(e.persisted) reset() });
+
+  // 2回目からネットが弱くても開けるように、画面の部品だけを端末に置く（写真や声は置かない）
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost')){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  window.__omakase={go:go,reset:reset,state:st};
+})();
+</script>
+</body>
+</html>
