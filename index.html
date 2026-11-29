@@ -118,6 +118,26 @@ h1,h2,h3,p{margin:0}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot span{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;border-radius:99px;padding:4px 12px}
 .nophoto{font-size:14.5px;color:var(--sub);text-align:center;padding:4px 0 2px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.three .mini{font-size:14.5px;line-height:1.35;min-height:84px;padding:6px 4px}
+.phhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+.phhead b{font-size:16px;font-weight:900}
+.phhead span{font-size:14px;font-weight:700;color:var(--sub)}
+.phhead span.full{color:var(--pink)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.th{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--beige)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .no{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.94);font-size:12px;font-weight:900;border-radius:99px;padding:1px 8px;line-height:1.6}
+.th .del{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;background:rgba(51,41,42,.78);color:#fff;display:grid;place-items:center}
+.th .del svg{width:16px;height:16px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
+.phmsg{display:none;margin-top:8px;background:var(--pink-soft);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.55;color:var(--ink)}
+.phmsg.on{display:block}
+.art .count{position:absolute;right:10px;top:10px;z-index:1;background:rgba(51,41,42,.78);color:#fff;font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 12px}
+.strip{display:flex;gap:6px;overflow-x:auto;margin:8px 14px 0;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.strip button{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--beige)}
+.strip button.on{border-color:var(--pink)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.striphint{font-size:12.5px;color:var(--faint);margin:2px 16px 0;font-weight:700}
 .q{font-size:17px;font-weight:900;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
 .q .ico{color:var(--pink)}
 .q small{font-weight:500;color:var(--sub);font-size:13px}
@@ -214,6 +234,99 @@ h1,h2,h3,p{margin:0}
 .ring{width:68px;height:68px;border-radius:50%;border:5px solid var(--beige);border-top-color:var(--pink);animation:sp .9s linear infinite;margin:0 auto 14px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .making b{font-size:19px;font-weight:900}
+.nb{width:100%;font:inherit;color:inherit;cursor:pointer;border:1.5px solid transparent}
+.nb:active{transform:scale(.98)}
+.nb .pen{display:block;font-size:11px;font-weight:700;color:var(--pink);line-height:1.2;margin-top:1px}
+.nb.edited{border-color:var(--pink-line)}
+.slogo{width:22px;height:22px;border-radius:7px;object-fit:cover;display:inline-block;vertical-align:-5px;margin-right:6px;background:#fff;box-shadow:0 1px 4px rgba(120,84,60,.15)}
+.gear{width:42px;height:42px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-s);display:grid;place-items:center;flex:none;color:var(--sub)}
+.setrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:12px 14px;margin-top:8px;text-align:left}
+.setrow .ico{color:var(--pink)}
+.setrow b{display:block;font-size:15.5px;font-weight:900}
+.setrow span span{font-size:12.5px;color:var(--sub);font-weight:700}
+/* 数字を入れる */
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(51,41,42,.38);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheetbox{width:100%;max-width:480px;background:var(--bg);border-radius:28px 28px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.sh-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sh-h b{font-size:19px;font-weight:900}
+.nsv{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.nsv .pm{width:64px;height:64px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-s);font-size:30px;font-weight:900;color:var(--pink);flex:none;line-height:1}
+.nsv .pm small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.nsv .val{flex:1;text-align:center;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;background:var(--paper);border-radius:20px;padding:4px 6px;border:2px solid var(--pink-line);white-space:nowrap;overflow:hidden}
+.nsv .val small{font-size:17px;margin-left:2px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pad button{min-height:54px;border-radius:16px;background:var(--paper);box-shadow:var(--shadow-s);font-size:24px;font-weight:900}
+.pad button.sm{font-size:15px;color:var(--sub)}
+/* 動画 */
+.vth{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#2b2324}
+.vth video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vth .playb{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+.vth .playb i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vth .playb svg{width:18px;height:18px;fill:var(--pink);margin-left:3px}
+.vth .dur{position:absolute;left:6px;bottom:6px;background:rgba(51,41,42,.8);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:1px 8px;line-height:1.6}
+.vth .warnb{position:absolute;left:6px;top:6px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:1px 7px;line-height:1.6}
+.vth .del{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;background:rgba(51,41,42,.78);display:grid;place-items:center;z-index:2}
+.vth .del svg{width:16px;height:16px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
+.subk{font-size:13.5px;font-weight:900;color:var(--sub);margin:10px 2px 6px}
+.rules{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:8px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.minis{display:flex;gap:8px;margin-top:8px}
+.minis button{flex:1;min-height:46px;border-radius:16px;background:var(--bg);border:1.5px dashed var(--beige2);font-size:14px;font-weight:900;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px}
+.minis .ico{width:18px;height:18px;color:var(--pink)}
+.player{position:fixed;inset:0;z-index:48;background:rgba(20,14,15,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.player.on{display:flex}
+.player video{max-width:100%;max-height:72vh;border-radius:16px;background:#000}
+.player .pinfo{color:#fff;font-size:14px;font-weight:700;margin-top:10px;text-align:center}
+.player .btn{max-width:320px;margin-top:12px}
+/* インスタの中の切りかえ */
+.seg2{display:flex;gap:6px;margin:12px 14px 0}
+.seg2 button{flex:1;min-height:44px;border-radius:99px;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--sub);background:var(--bg)}
+.seg2 button.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink);font-weight:900}
+.reel{position:relative;aspect-ratio:9/16;max-height:520px;margin:12px auto 0;width:calc(100% - 28px);max-width:300px;border-radius:20px;overflow:hidden;background:#2b2324}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,41,42,0) 50%,rgba(51,41,42,.66) 100%);pointer-events:none}
+.reel .cap{position:absolute;left:14px;right:12px;bottom:14px;z-index:1;color:#fff;pointer-events:none}
+.reel .cap b{display:block;font-size:21px;font-weight:900;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.reel .cap small{font-size:11.5px;font-weight:700}
+.reel .hint{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.94);font-size:12px;font-weight:900;border-radius:99px;padding:3px 11px}
+.reel .tap{position:absolute;inset:0;z-index:2;width:100%}
+.plan{margin:10px 18px 0;font-size:14px;line-height:1.65;color:var(--ink)}
+.plan li{margin:2px 0}
+.art .cap img.lg,.reel .cap img.lg{width:26px;height:26px;border-radius:8px;object-fit:cover;display:inline-block;vertical-align:-8px;margin-right:6px;background:#fff}
+/* 媒体の決まり */
+.spec{margin:10px 14px 8px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.spec h4{margin:0;font-size:14px;font-weight:900;background:var(--beige);padding:7px 12px;display:flex;align-items:center;gap:6px}
+.spec h4 .ico{width:17px;height:17px;color:var(--pink)}
+.spec .r{display:grid;grid-template-columns:6.4em 1fr;gap:6px;padding:7px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.spec .r:first-of-type{border-top:0}
+.spec .r .k{font-weight:900;color:var(--sub);font-size:12.5px;word-break:keep-all}
+.spec .r .v b{font-size:15px;font-weight:900}
+.spec .r .v small{display:block;font-size:11.5px;color:var(--faint);font-weight:700}
+.st{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:0 7px;margin-left:4px;vertical-align:1px}
+.st.s-ok{background:#E7F3EA;color:#2F7A45}
+.st.s-ng{background:var(--pink-soft);color:var(--pink)}
+.st.s-un{background:#F3EADF;color:#8A5A2B}
+.spec .src{font-size:11px;color:var(--faint);padding:6px 12px 8px;border-top:1px solid var(--line);line-height:1.55;word-break:break-all}
+/* サロン設定 */
+.logobox{display:flex;align-items:center;gap:14px}
+.logobox img{width:84px;height:84px;border-radius:22px;object-fit:cover;background:#fff;box-shadow:var(--shadow-s);flex:none}
+.logobox p{font-size:14px;color:var(--sub);font-weight:700;line-height:1.6}
+.mlist{display:grid;gap:6px;margin-top:4px}
+.mrow{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:6px 6px 6px 14px;font-size:16px;font-weight:900}
+.mrow span{flex:1}
+.mrow button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--sub);border:1px solid var(--line)}
+.mrow button svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.madd{display:flex;gap:8px;margin-top:10px}
+.madd input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:#fff}
+.madd button{min-width:76px;border-radius:14px;background:var(--pink);color:#fff;font-weight:900;font-size:16px}
+.memo2 textarea{width:100%;min-height:96px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:10px 12px;font:inherit;font-size:16px;line-height:1.6;resize:vertical;color:var(--ink)}
+.memo2 textarea:focus{outline:none;border-color:var(--pink)}
+.memo2 .mc{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--faint);font-weight:700;margin-top:4px;padding:0 2px}
+.memo2 .mc b{color:var(--sub);white-space:nowrap}
+.memo2 .mc b.full{color:var(--pink)}
+.memodone{background:var(--paper);border:1.5px dashed var(--pink-line);border-radius:18px;padding:10px 14px;margin:0 0 12px;font-size:15px;line-height:1.65;text-align:left;white-space:pre-wrap;word-break:break-word}
+.memodone .k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--sub);margin-bottom:2px}
+.memodone .k .ico{width:16px;height:16px;color:var(--pink)}
 .toast{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:15.5px;font-weight:700;padding:12px 20px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -238,12 +351,24 @@ h1,h2,h3,p{margin:0}
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500a7 7 0 0 1 14 0"/></symbol>
     <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4l2.200 4.800 5.100.6-3.800 3.500 1 5.100L12 15.500 7.500 18l1-5.100L4.700 9.400l5.100-.6z"/></symbol>
     <symbol id="i-yen" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M12 12v8M8 13.500h8M8 17h8"/></symbol>
+    <symbol id="i-roll" viewBox="0 0 24 24"><rect x="3.500" y="7" width="13" height="12" rx="2.500"/><path d="M7.500 4h10.500a2.500 2.500 0 0 1 2.500 2.500V15"/><circle cx="8" cy="11" r="1.400"/><path d="M4.500 17.500l3.500-3 2.500 2 2.500-2.200 2.500 2.200"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.500" y="6.500" width="12.500" height="11" rx="2.500"/><path d="M16 10.500l4.500-2.500v8l-4.500-2.500"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v2.200M12 18.300v2.200M3.500 12h2.200M18.300 12h2.200M6 6l1.600 1.600M16.400 16.400 18 18M6 18l1.600-1.600M16.400 7.600 18 6"/></symbol>
+    <symbol id="i-rule" viewBox="0 0 24 24"><rect x="4.500" y="4" width="15" height="16.500" rx="2.500"/><path d="M8 9h8M8 12.500h8M8 16h5"/></symbol>
+    <symbol id="i-memo" viewBox="0 0 24 24"><path d="M5 4.500h14v11l-4.500 4.500H5z"/><path d="M14.500 20v-4.500H19"/><path d="M8.500 9h7M8.500 12.500h4.500"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
   </defs>
 </svg>
 
-<!-- カメラを開くための入力。写真はこの画面の中だけで使い、送りません。 -->
-<input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+<!-- 写真を入れるための入力。写真はこの画面の中だけで使い、送りません。保存もしません。
+     cam  = その場でカメラで撮る（capture あり・1枚ずつ）
+     camV = 動画をその場で撮る（iPhoneで写真と動画の両方を1つの入口で開けない場合に備えて、動画だけの入口も置く）
+     roll = カメラロールから選ぶ（capture なし・何枚でも一度に。写真は合計10枚、動画は3本まで） -->
+<input type="file" id="cam" accept="image/*,video/*" capture="environment" class="hide">
+<input type="file" id="camV" accept="video/*" capture="environment" class="hide">
+<input type="file" id="roll" accept="image/*,video/*" multiple class="hide">
+<!-- サロン設定のロゴ。選んだ画像はこの画面の中だけで表示します。保存も送信もしません。 -->
+<input type="file" id="logoIn" accept="image/*" class="hide">
 
 <div class="app" id="app">
 
@@ -252,9 +377,10 @@ h1,h2,h3,p{margin:0}
     <div class="top">
       <div class="brand">GRAN<b>おまかせマーケティング®</b></div>
       <span class="sample">見本</span>
+      <button type="button" class="gear" id="openSet" aria-label="サロンの設定"><svg class="ico"><use href="#i-gear"/></svg></button>
       <img class="avatar" src="img/P36.jpg" alt="">
     </div>
-    <h1 class="hello"><small>プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
+    <h1 class="hello"><small><img class="slogo" src="img/logo_sample.svg" alt="ロゴ">プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
 
     <div class="cal" aria-label="今月のカレンダー">
       <div class="mh"><b id="calM">12月</b><span id="calY">2026</span><i><svg class="ico" style="width:14px;height:14px;color:#D6336C"><use href="#i-heart"/></svg>声や写真を残した日（見本）</i></div>
@@ -262,35 +388,37 @@ h1,h2,h3,p{margin:0}
     </div>
 
     <div class="nums">
-      <div class="nb"><div class="k"><svg class="ico"><use href="#i-user"/></svg>今日の来店</div><div class="v">6<small>人</small></div></div>
-      <div class="nb"><div class="k"><svg class="ico"><use href="#i-new"/></svg>新規</div><div class="v">2<small>人</small></div></div>
-      <div class="nb"><div class="k"><svg class="ico"><use href="#i-yen"/></svg>今日の売上</div><div class="v">72,600<small>円</small></div></div>
+      <button type="button" class="nb" data-n="visit"><div class="k"><svg class="ico"><use href="#i-user"/></svg>今日の来店</div><div class="v"><span id="nv-visit">6</span><small>人</small></div><span class="pen">タップで入力</span></button>
+      <button type="button" class="nb" data-n="new"><div class="k"><svg class="ico"><use href="#i-new"/></svg>新規</div><div class="v"><span id="nv-new">2</span><small>人</small></div><span class="pen">タップで入力</span></button>
+      <button type="button" class="nb" data-n="sales"><div class="k"><svg class="ico"><use href="#i-yen"/></svg>今日の売上</div><div class="v"><span id="nv-sales">72,600</span><small>円</small></div><span class="pen">タップで入力</span></button>
     </div>
-    <p class="numnote">数字はすべて見本（架空）です。入力はいりません。</p>
+    <p class="numnote" id="numnote">数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。</p>
 
     <article class="today">
       <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt=""></div>
       <div class="body">
         <h2>今日のお客様の、<br>喜びの声を記録します</h2>
-        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真やカルテも一緒に残せます。</p>
+        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。</p>
         <button type="button" class="btn primary" id="startVoice"><svg class="ico"><use href="#i-mic"/></svg>声を記録する</button>
-        <div class="two">
-          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を撮る</label>
-          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを撮る</label>
+        <div class="three">
+          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで<br>撮る</label>
+          <label class="mini" for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
+          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを<br>撮る</label>
         </div>
         <button type="button" class="btn plain" id="useSample">見本の写真で試す</button>
       </div>
     </article>
 
-    <div class="sec">たまった素材</div>
+    <div class="sec">お客様の笑顔DB</div>
     <div class="stock">
       <div class="num">24<small>こ</small></div>
-      <div class="lbl"><b>あなたのサロンの素材（見本）</b>喜びの声・写真・ビフォーアフター・お店・カルテ</div>
+      <div class="lbl"><b>あなたのサロンデータ（見本）</b>喜びの声・写真・動画・カルテ・メモ</div>
     </div>
     <div class="sec">最近できた下書き</div>
     <div class="rowx"><img src="img/sample.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」をつくる90分</div></div></div>
     <div class="rowx"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合うサロン</div></div></div>
-    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>写真と声は、どこにも送りません。保存もしません。<br>画面の版：2026-12-01（v3）</p>
+    <button type="button" class="setrow" id="openSet2"><svg class="ico"><use href="#i-gear"/></svg><span><b>サロンの設定（見本）</b><span>メニューとロゴを、サロンごとに登録できます</span></span></button>
+    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。保存もしません。<br>画面の版：2026-12-01（v4）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -320,19 +448,30 @@ h1,h2,h3,p{margin:0}
       </div>
     </div>
 
-    <div class="q"><svg class="ico"><use href="#i-photo"/></svg>写真も残す<small>なくても大丈夫です</small></div>
+    <div class="q"><svg class="ico"><use href="#i-photo"/></svg>写真・動画も残す<small>なくても大丈夫です</small></div>
     <div class="card">
-      <div id="hasPhoto" class="hide">
-        <div class="shot"><span>いま撮った写真</span><img class="myphoto" src="img/sample.jpg" alt=""></div>
-        <label class="btn plain" for="cam" role="button">撮りなおす</label>
+      <div class="phhead"><b>このお客様の写真</b><span id="phCount">0 / 10枚</span></div>
+      <div class="thumbs hide" id="thumbs"></div>
+      <p class="nophoto" id="noPhoto">施術の写真、ビフォーアフター、お店、カルテの写真を、10枚まで残せます。</p>
+      <div class="phhead hide" id="vHead" style="margin-top:12px"><b>このお客様の動画</b><span id="vCount">0 / 3本</span></div>
+      <div class="thumbs hide" id="vthumbs"></div>
+      <div class="three">
+        <label class="mini" for="cam" id="shoot2" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで<br>撮る</label>
+        <label class="mini" for="roll" id="pickRoll2" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
+        <label class="mini" for="camV" id="shootV" role="button"><svg class="ico"><use href="#i-video"/></svg>動画を<br>撮る</label>
       </div>
-      <div id="noPhoto">
-        <p class="nophoto">施術の写真、ビフォーアフター、お店、カルテの写真を残せます。</p>
-        <div class="two">
-          <label class="mini" for="cam" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を撮る</label>
-          <button type="button" class="mini" id="useSample2"><svg class="ico"><use href="#i-photo"/></svg>見本の写真</button>
-        </div>
+      <div class="minis">
+        <button type="button" id="useSample2"><svg class="ico"><use href="#i-photo"/></svg>見本の写真</button>
+        <button type="button" id="useSampleV"><svg class="ico"><use href="#i-video"/></svg>見本の動画</button>
       </div>
+      <div class="phmsg" id="phMsg"></div>
+      <p class="rules" id="mediaRules">写真は10枚まで、動画は3本までです（おひとり分）。動画は3分までがおすすめです（3分を超えるリールは、新しい人にはおすすめされません）。15分を超える動画と、300MBを超える動画は、重くなるので入れません。カメラロールからは、写真と動画をまとめて選べます。</p>
+    </div>
+
+    <div class="q"><svg class="ico"><use href="#i-memo"/></svg>メモ<small>書かなくても大丈夫です</small></div>
+    <div class="card memo2">
+      <textarea id="memoIn" maxlength="200" placeholder="例：結婚式の前に、また来たいとのこと" aria-label="メモ（200字まで）"></textarea>
+      <div class="mc"><span>お名前・連絡先・体の状態は書かないでください。</span><b id="memoCount">0 / 200字</b></div>
     </div>
 
     <div class="q">残したものは、どれですか？<small>いくつでも</small></div>
@@ -342,6 +481,8 @@ h1,h2,h3,p{margin:0}
       <button type="button" class="chip" data-k="ba"><svg class="ico"><use href="#i-ba"/></svg>ビフォーアフター</button>
       <button type="button" class="chip" data-k="shop"><svg class="ico"><use href="#i-shop"/></svg>お店</button>
       <button type="button" class="chip" data-k="karte"><svg class="ico"><use href="#i-karte"/></svg>カルテの写真</button>
+      <button type="button" class="chip" data-k="video"><svg class="ico"><use href="#i-video"/></svg>動画（リール向け）</button>
+      <button type="button" class="chip" data-k="memo"><svg class="ico"><use href="#i-memo"/></svg>メモ</button>
     </div>
 
     <div class="q"><svg class="ico"><use href="#i-heart"/></svg>このお客様のこと<small>タップだけ</small></div>
@@ -349,15 +490,15 @@ h1,h2,h3,p{margin:0}
       <div class="lead"><svg class="ico"><use href="#i-heart"/></svg><span>記録するほど、あなたのサロンに合うお客様に届く広告を、つくりやすくなります。<small>このお客様おひとり分だけです。お名前や連絡先は入れません。</small></span></div>
       <div class="k">年代</div>
       <div class="chips one" id="age"><button type="button" class="chip">20代</button><button type="button" class="chip">30代</button><button type="button" class="chip">40代</button><button type="button" class="chip">50代</button><button type="button" class="chip">60代〜</button></div>
-      <div class="k">メニュー</div>
-      <div class="chips one" id="menu"><button type="button" class="chip">フェイシャル</button><button type="button" class="chip">ボディ</button><button type="button" class="chip">ヘッドスパ</button><button type="button" class="chip">ブライダル</button><button type="button" class="chip">そのほか</button></div>
+      <div class="k">メニュー<span style="font-weight:700;font-size:12px;margin-left:6px">このサロンのメニュー（サロンの設定で変えられます）</span></div>
+      <div class="chips one" id="menu"></div>
       <div class="k">ご来店</div>
       <div class="chips one" id="visit"><button type="button" class="chip">はじめて</button><button type="button" class="chip">2回目以上</button></div>
     </div>
 
     <button type="button" class="ok on" id="ok">
       <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
-      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった声・写真・カルテだけを、残してください。</span></span>
+      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった声・写真・動画・カルテだけを、残してください。メモにお名前や連絡先は書きません。</span></span>
     </button>
 
     <div class="go"><button type="button" class="btn primary" id="save">これで残す</button></div>
@@ -372,9 +513,10 @@ h1,h2,h3,p{margin:0}
     <div class="done">
       <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
       <h1>記録できました。<br>下書きもできています</h1>
-      <p>このデモでは、どこにも送っていません。文章は見本です。</p>
+      <p>声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。このデモでは、どこにも送っていません。文章は見本です。</p>
     </div>
     <div class="got" id="got"></div>
+    <div class="memodone hide" id="memoDone"><div class="k"><svg class="ico"><use href="#i-memo"/></svg>残したメモ（この画面の中だけ）</div><span id="memoDoneT"></span></div>
 
     <div class="seg">
       <button type="button" class="on" id="tabIg"><svg class="ico"><use href="#i-insta"/></svg>インスタ</button>
@@ -382,43 +524,109 @@ h1,h2,h3,p{margin:0}
     </div>
 
     <article class="post" id="pIg">
+      <div class="seg2"><button type="button" class="on" id="igFeedB">フィード投稿</button><button type="button" id="igReelB">リール（動画）</button></div>
+      <div id="igFeed">
       <div class="art">
         <span class="hint">画像の案</span>
-        <img class="myphoto" src="img/sample.jpg" alt="">
-        <div class="cap"><b>「ひとりの時間」を、<br>つくりに来てください。</b><small>プライベートエステ みほん</small></div>
+        <span class="count hide" id="igCount"></span>
+        <img class="myphoto" id="igMain" src="img/sample.jpg" alt="">
+        <div class="cap"><b>「ひとりの時間」を、<br>つくりに来てください。</b><small><img class="lg slogo2" src="img/logo_sample.svg" alt="">プライベートエステ みほん</small></div>
       </div>
+      <div class="strip hide" id="igStrip"></div>
+      <p class="striphint hide" id="igHint"></p>
       <div class="txt">
         <div class="k">見出し</div>
         <h3>仕事帰りに、静かな個室で90分<span class="mihon">見本</span></h3>
         <div class="k">本文</div>
         <p id="igText"><span>「ここ、すごく静かで落ち着きますね。ひとりの時間って感じ」<br>施術のあと、そう言ってくださいました。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めています。</span><span>ご予約は、プロフィールのリンクからどうぞ。</span></p>
-        <p class="hash">#プライベートエステ #フェイシャル #完全予約制</p>
+        <p class="hash" id="igHash">#プライベートエステ #フェイシャル #完全予約制</p>
+      </div>
+      <div class="spec" id="specIg"></div>
+      </div>
+      <div id="igReel" class="hide">
+        <div class="reel">
+          <span class="hint" id="reelHint">リールの案</span>
+          <video id="reelV" muted playsinline loop preload="none"></video>
+          <div class="cap"><b>静かな個室で、<br>ひとりの90分。</b><small><img class="lg slogo2" src="img/logo_sample.svg" alt="">プライベートエステ みほん</small></div>
+          <button type="button" class="tap" id="reelTap" aria-label="再生と停止"></button>
+        </div>
+        <div class="txt">
+          <div class="k">動画の流れ（案）</div>
+          <ol class="plan" style="padding-left:1.3em;margin-left:0"><li>はじめの3秒：お店の入口や個室</li><li>まんなか：施術のようす（お顔は写さないか、許可のある方だけ）</li><li>さいご：お客様の言葉を文字で「ひとりの時間って感じ」</li></ol>
+          <div class="k">キャプション</div>
+          <p id="reelText"><span>「ひとりの時間って感じ」<br>施術のあと、お客様がそう話してくださいました。</span><span>完全予約制の個室で、お一人ずつ進めています。仕事帰りにも寄っていただけます。</span><span>ご予約は、プロフィールのリンクからどうぞ。</span></p>
+          <p class="hash" id="reelHash">#プライベートエステ #個室サロン #完全予約制 #仕事帰り</p>
+        </div>
+        <div class="spec" id="specReel"></div>
       </div>
     </article>
 
     <article class="post hide" id="pHp">
-      <div class="hpph"><img class="myphoto" src="img/sample.jpg" alt=""><div>残した写真を、<br>掲載ページにも使えます。</div></div>
+      <div class="hpph"><img class="myphoto" id="hpMain" src="img/sample.jpg" alt=""><div id="hpLbl">残した写真を、<br>ブログにも使えます。</div></div>
+      <div class="strip hide" id="hpStrip"></div>
       <div class="txt">
-        <div class="k">キャッチ</div>
-        <h3>一人ひとりと向き合う、完全予約制のサロン<span class="mihon">見本</span></h3>
-        <div class="k">紹介文</div>
+        <div class="k">掲載先：ブログ（サロンボードから投稿）</div>
+        <div class="k">タイトル</div>
+        <h3 id="hpTitle">一人ひとりと向き合う、完全予約制のサロン</h3><span class="mihon" style="margin-left:0">見本</span>
+        <div class="k">本文</div>
         <p id="hpText"><span>「ひとりの時間って感じ」と、施術のあとに話してくださるお客様がいらっしゃいます。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。</span><span>はじめての方も、気になることをゆっくりお聞きします。</span></p>
       </div>
+      <div class="spec" id="specHp"></div>
     </article>
 
     <div class="acts">
       <button type="button" class="btn primary" id="copy"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>
       <button type="button" class="btn ghost" id="again"><svg class="ico"><use href="#i-home"/></svg>最初にもどる</button>
     </div>
-    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。最初にもどると、写真と声は消えます。</span></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。最初にもどると、写真・動画・声・メモは消えます。</span></div>
   </section>
+
+  <!-- ===== 画面4：サロンの設定（見本） ===== -->
+  <section class="view" id="v-settei">
+    <div class="head">
+      <button type="button" class="back" id="back3" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>サロンの設定</h1><span class="sample">見本</span>
+    </div>
+    <div class="q" style="margin-top:4px"><svg class="ico"><use href="#i-heart"/></svg>お店のロゴ</div>
+    <div class="card">
+      <div class="logobox"><img id="logoPrev" src="img/logo_sample.svg" alt="ロゴ"><p>ホームの店名の横と、インスタの画像の案に出ます。<br><span id="logoNote" style="font-size:12.5px;color:var(--faint)">いまは見本のロゴです（架空）。</span></p></div>
+      <div class="two">
+        <label class="mini" for="logoIn" id="pickLogo" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
+        <button type="button" class="mini" id="logoReset"><svg class="ico"><use href="#i-photo"/></svg>見本のロゴ<br>にもどす</button>
+      </div>
+    </div>
+    <div class="q"><svg class="ico"><use href="#i-karte"/></svg>メニュー<small>サロンごとに登録できます</small></div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--sub);font-weight:700;line-height:1.6;margin-bottom:8px">記録するときは、ここにあるメニューから選びます。メニューは、サロンごとに登録できます。</p>
+      <div class="mlist" id="mlist"></div>
+      <div class="madd"><input type="text" id="mname" maxlength="20" placeholder="メニューの名前（例：まつ毛パーマ）" enterkeyhint="done"><button type="button" id="madd">足す</button></div>
+    </div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の設定です。ここで変えた内容は、保存も送信もしません。アプリを閉じると、見本のメニューとロゴにもどります。</span></div>
+  </section>
+
+  <div class="sheet" id="numSheet" role="dialog" aria-modal="true">
+    <div class="sheetbox">
+      <div class="sh-h"><b id="nsT">今日の来店</b><span class="sample" style="margin-left:6px">見本</span></div>
+      <div class="nsv"><button type="button" class="pm" id="nsMinus">−<small id="nsStepM">1</small></button><div class="val"><span id="nsV">6</span><small id="nsU">人</small></div><button type="button" class="pm" id="nsPlus">＋<small id="nsStepP">1</small></button></div>
+      <div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="sm" data-x="clr">0にする</button><button type="button">0</button><button type="button" class="sm" data-x="bs">1字けす</button></div>
+      <div class="two"><button type="button" class="btn ghost" id="nsCancel">やめる</button><button type="button" class="btn primary" id="nsOk">これにする</button></div>
+      <p class="fine" style="margin-top:10px">保存も送信もしません。アプリを閉じると、見本の数字にもどります。</p>
+    </div>
+  </div>
+
+  <div class="player" id="player" role="dialog" aria-modal="true">
+    <video id="pv" controls playsinline></video>
+    <div class="pinfo" id="pinfo"></div>
+    <button type="button" class="btn ghost" id="pvClose">閉じる</button>
+  </div>
 
   <div class="making" id="making"><div><div class="ring"></div><b>下書きをつくっています</b></div></div>
   <div class="toast" id="toast"></div>
 </div>
 
 <script>
-/* 見本用の動きだけ。通信はしない。保存もしない（localStorage なども使わない）。 */
+/* 見本用の動きだけ。通信はしない。保存もしない（localStorage なども使わない）。
+   写真・動画・声・ロゴ・入れた数字・メニューは、この画面の中だけ。最初にもどる／閉じると消える。 */
 (function(){
   'use strict';
   function $(s){return document.querySelector(s)}
@@ -426,7 +634,7 @@ h1,h2,h3,p{margin:0}
   var SAMPLE='img/sample.jpg';
   var MAX_MS=60*60*1000;          // 録音の上限：60分
   var SLICE_MS=5000;              // 5秒ごとにデータを受け取る（長時間でも最後にまとめて失うことを防ぐ）
-  var st={photoUrl:null, hasPhoto:false, voiceUrl:null, rec:null, stream:null, chunks:[], t0:0, tick:null, secs:0, audio:null,
+  var st={photos:[], mainIdx:0, hasPhoto:false, voiceUrl:null, rec:null, stream:null, chunks:[], t0:0, tick:null, secs:0, audio:null,
           limit:null, warned:{}, lock:null, stopReason:'', nextKind:'photo'};
 
   function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},ms||2400)}
@@ -462,25 +670,179 @@ h1,h2,h3,p{margin:0}
     cs.forEach(function(c){c.addEventListener('click',function(){var was=c.classList.contains('on');cs.forEach(function(x){x.classList.remove('on')});if(!was)c.classList.add('on')})});
   });
 
-  /* ---------- 写真 ---------- */
-  function setPhoto(url){
-    if(st.photoUrl && st.photoUrl!==url){try{URL.revokeObjectURL(st.photoUrl)}catch(e){}}
-    st.photoUrl=(url===SAMPLE)?null:url;
-    $$('.myphoto').forEach(function(i){i.src=url});
+  /* ---------- 写真と動画（おひとりにつき写真10枚・動画3本まで・この画面の中だけ） ---------- */
+  var MAX_PHOTOS=10, MAX_VIDEOS=3;
+  var V_GOOD=180;          // 3分：これを超えるリールは、新しい人へのおすすめに出ない（Instagramヘルプ）
+  var V_MAX=15*60;         // 15分：これより長い動画は入れない（Meta開発者資料のリール上限。デモが重くならないように）
+  var V_MAX_MB=300, V_BIG_MB=100;
+  var SAMPLES=['img/sample.jpg','img/P06.jpg','img/ba_before.jpg','img/ba_after.jpg','img/P25.jpg'];
+  var SAMPLE_V='img/sample_reel.mp4', SAMPLE_V_DUR=7.8;
+  var sampleNext=0;
+  st.videos=[];
+  function phMsg(t){ var e=$('#phMsg'); e.textContent=t||''; e.classList.toggle('on',!!t) }
+  function esc(u){ return String(u).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+  function revoke(p){ if(p && !p.sample){ try{URL.revokeObjectURL(p.url)}catch(e){} } }
+  function isVideo(f){ var t=f.type||''; if(t.indexOf('video/')===0) return true; if(t) return false; return /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name||'') }
+  function isImage(f){ var t=f.type||''; if(t.indexOf('image/')===0) return true; if(t) return false; return /\.(jpe?g|png|heic|heif|gif|webp)$/i.test(f.name||'') }
+  function mbOf(n){ return Math.max(0.1,n/1048576) }
+  function uniq(a){ return a.filter(function(x,i){return a.indexOf(x)===i}) }
+
+  // 写真を足す。上限を超える分は足さずに、理由を msgs に入れる。
+  function addPhotos(list,msgs){
+    var room=MAX_PHOTOS-st.photos.length, add=list.slice(0,Math.max(0,room)), over=list.length-add.length;
+    list.slice(add.length).forEach(revoke);
+    add.forEach(function(p){ st.photos.push(p) });
+    if(over>0) msgs.push(add.length===0
+      ? '写真は、おひとりにつき10枚までです。もう10枚あるので、写真は足していません。足すときは、先にどれかを消してください。'
+      : '写真は、おひとりにつき10枚までです。写真は'+add.length+'枚だけ足しました。残りの'+over+'枚は足していません。');
+    return add.length;
   }
-  function showPhoto(has){ st.hasPhoto=has; $('#hasPhoto').classList.toggle('hide',!has); $('#noPhoto').classList.toggle('hide',has) }
-  $('#shoot').addEventListener('click',function(){st.nextKind='photo'});
-  $('#shootKarte').addEventListener('click',function(){st.nextKind='karte'});
-  $('#cam').addEventListener('change',function(){
-    var f=this.files&&this.files[0];
-    this.value='';
-    if(!f){return}
-    if(f.type && f.type.indexOf('image/')!==0){toast('写真を選んでください');return}
-    setPhoto(URL.createObjectURL(f)); showPhoto(true); setKind(st.nextKind); st.nextKind='photo';
-    go('nokosu');
+  // 動画の長さと縦横を、中身を全部読まずに調べる
+  function readMeta(url){
+    return new Promise(function(ok){
+      var v=document.createElement('video'), done=false, t;
+      function fin(r){ if(done) return; done=true; clearTimeout(t); v.onloadedmetadata=v.onerror=null; try{v.removeAttribute('src');v.load()}catch(e){} ok(r) }
+      t=setTimeout(function(){fin({dur:null})},8000);
+      v.preload='metadata'; v.muted=true; v.playsInline=true;
+      v.onloadedmetadata=function(){ fin({dur:isFinite(v.duration)?v.duration:null, w:v.videoWidth, h:v.videoHeight}) };
+      v.onerror=function(){ fin({dur:null}) };
+      v.src=url;
+    });
+  }
+  // 動画を足す。取り込む前に、本数・大きさ・長さを確かめる。
+  function addVideos(files,msgs){
+    var added=0, chain=Promise.resolve();
+    files.forEach(function(f){ chain=chain.then(function(){
+      var mb=mbOf(f.size||0);
+      if(st.videos.length>=MAX_VIDEOS){ msgs.push('動画は、おひとりにつき3本までです。入らなかった動画があります。足すときは、先にどれかを消してください。'); return }
+      if(mb>V_MAX_MB){ msgs.push('約'+Math.round(mb)+'MBの動画は大きすぎるので、入れていません（300MBまで）。短く切ってから選んでください。'); return }
+      var url=URL.createObjectURL(f);
+      return readMeta(url).then(function(m){
+        if(m.dur!=null && m.dur>V_MAX){ try{URL.revokeObjectURL(url)}catch(e){} msgs.push(fmt(m.dur)+'の動画は長すぎるので、入れていません（15分まで）。短く切ってから選んでください。'); return }
+        var warn='';
+        if(m.dur!=null && m.dur>V_GOOD){ warn='long'; msgs.push(fmt(m.dur)+'の動画を入れました。3分を超えるリールは、新しい人にはおすすめされません。リールにするなら、3分以内に切るのがおすすめです。') }
+        if(mb>V_BIG_MB) msgs.push('約'+Math.round(mb)+'MBの大きい動画です。再生や画面の動きが重くなることがあります。');
+        if(m.dur==null) msgs.push('この端末では、動画の長さを読めませんでした。動画は入れてあります。');
+        st.videos.push({url:url, sample:false, dur:m.dur, size:f.size||0, w:m.w||0, h:m.h||0, warn:warn}); added++;
+      });
+    })});
+    return chain.then(function(){ return added });
+  }
+  function removePhoto(i){ var p=st.photos[i]; if(!p) return; revoke(p); st.photos.splice(i,1); if(st.mainIdx>=st.photos.length) st.mainIdx=0; phMsg(''); drawPhotos() }
+  function removeVideo(i){ var v=st.videos[i]; if(!v) return; closePlayer(); stopReel(true); revoke(v); st.videos.splice(i,1); phMsg(''); drawPhotos() }
+  function clearPhotos(){
+    closePlayer(); stopReel(true);
+    st.photos.forEach(revoke); st.videos.forEach(revoke);
+    st.photos=[]; st.videos=[]; st.mainIdx=0; sampleNext=0; phMsg(''); drawPhotos();
+  }
+  var PLAY_SVG='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>', X_SVG='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function drawPhotos(){
+    var n=st.photos.length, m=st.videos.length;
+    st.hasPhoto=n>0;
+    var c=$('#phCount'); c.textContent=n+' / '+MAX_PHOTOS+'枚'; c.classList.toggle('full',n>=MAX_PHOTOS);
+    var vc=$('#vCount'); vc.textContent=m+' / '+MAX_VIDEOS+'本'; vc.classList.toggle('full',m>=MAX_VIDEOS);
+    $('#noPhoto').classList.toggle('hide',n>0||m>0);
+    var h='';
+    st.photos.forEach(function(p,i){
+      h+='<div class="th"><img src="'+esc(p.url)+'" alt="" decoding="async"><span class="no">'+(i+1)+(i===0?' 代表':'')+'</span>'+
+         '<button type="button" class="del" data-i="'+i+'" aria-label="'+(i+1)+'枚目の写真を消す">'+X_SVG+'</button></div>';
+    });
+    var t=$('#thumbs'); t.innerHTML=h; t.classList.toggle('hide',n===0);
+    var vh='';
+    st.videos.forEach(function(v,i){
+      vh+='<div class="vth"><video src="'+esc(v.url)+'#t=0.1" muted playsinline preload="metadata"></video>'+
+          '<button type="button" class="playb" data-p="'+i+'" aria-label="'+(i+1)+'本目の動画を再生する"><i>'+PLAY_SVG+'</i></button>'+
+          '<span class="dur">'+(v.dur!=null?fmt(v.dur):'--:--')+'</span>'+(v.warn?'<span class="warnb">3分こえ</span>':'')+
+          '<button type="button" class="del" data-v="'+i+'" aria-label="'+(i+1)+'本目の動画を消す">'+X_SVG+'</button></div>';
+    });
+    var vt=$('#vthumbs'); vt.innerHTML=vh; vt.classList.toggle('hide',m===0); $('#vHead').classList.toggle('hide',m===0);
+    drawDone();
+  }
+  $('#thumbs').addEventListener('click',function(ev){ var b=ev.target.closest('.del'); if(b) removePhoto(+b.getAttribute('data-i')) });
+  $('#vthumbs').addEventListener('click',function(ev){
+    var d=ev.target.closest('.del'); if(d){ removeVideo(+d.getAttribute('data-v')); return }
+    var p=ev.target.closest('.playb'); if(p) openPlayer(+p.getAttribute('data-p'));
   });
-  on('#useSample',function(){setPhoto(SAMPLE);showPhoto(true);setKind('photo');go('nokosu')});
-  on('#useSample2',function(){setPhoto(SAMPLE);showPhoto(true);setKind('photo')});
+
+  /* 動画の再生（この画面の中だけ） */
+  function openPlayer(i){
+    var v=st.videos[i]; if(!v) return;
+    var pv=$('#pv'); pv.src=v.url;
+    $('#pinfo').textContent=(i+1)+'本目の動画 ・ '+(v.dur!=null?fmt(v.dur):'長さ不明')+(v.size?' ・ 約'+mbOf(v.size).toFixed(1)+'MB':'')+' ・ この画面の中だけで再生しています';
+    $('#player').classList.add('on');
+    var pr=pv.play(); if(pr && pr.catch) pr.catch(function(){});
+  }
+  function closePlayer(){ var pv=$('#pv'); try{pv.pause()}catch(e){} pv.removeAttribute('src'); try{pv.load()}catch(e){} $('#player').classList.remove('on') }
+  on('#pvClose',closePlayer);
+
+  // 「できた」画面：代表の写真を大きく、ほかは下の小さな一覧に。リールは残した動画（なければ見本の動画）。
+  function drawDone(){
+    var n=st.photos.length, main=n? st.photos[Math.min(st.mainIdx,n-1)].url : SAMPLE;
+    $('#igMain').src=main; $('#hpMain').src=main;
+    var ic=$('#igCount'); ic.textContent='写真 '+n+'枚'; ic.classList.toggle('hide',n<2);
+    var sh='';
+    st.photos.forEach(function(p,i){ sh+='<button type="button" data-i="'+i+'" class="'+(i===st.mainIdx?'on':'')+'" aria-label="'+(i+1)+'枚目を大きく見る"><img src="'+esc(p.url)+'" alt="" decoding="async"></button>' });
+    var e1=$('#igStrip'); e1.innerHTML=sh; e1.classList.toggle('hide',n<2);
+    var hp4=st.photos.slice(0,4), sh4='';
+    hp4.forEach(function(p,i){ sh4+='<button type="button" data-i="'+i+'" class="'+(i===st.mainIdx?'on':'')+'" aria-label="'+(i+1)+'枚目を大きく見る"><img src="'+esc(p.url)+'" alt="" decoding="async"></button>' });
+    var e2=$('#hpStrip'); e2.innerHTML=sh4; e2.classList.toggle('hide',n<2);
+    var hint=$('#igHint'); hint.textContent='残した写真 '+n+'枚。押すと、その写真で画像の案を見られます。'; hint.classList.toggle('hide',n<2);
+    $('#hpLbl').innerHTML= n>4 ? '残した写真 '+n+'枚のうち、<br>はじめの4枚をブログに使う案です。' : n>1 ? '残した写真 '+n+'枚を、<br>ブログに使う案です。' : '残した写真を、<br>ブログにも使えます。';
+    var rv=reelVideo(), r=$('#reelV');
+    if(r.getAttribute('src')!==rv.url){ r.setAttribute('src',rv.url); try{r.load()}catch(e){} }
+    $('#reelHint').textContent= rv.sample ? 'リールの案（見本の動画）' : 'リールの案（残した動画）';
+    drawSpecs();
+  }
+  function reelVideo(){ return st.videos.length ? st.videos[0] : {url:SAMPLE_V, sample:true, dur:SAMPLE_V_DUR, w:720, h:1280} }
+  ['#igStrip','#hpStrip'].forEach(function(id){ $(id).addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(b){ st.mainIdx=+b.getAttribute('data-i'); drawDone() } }) });
+
+  // 満杯のときは、カメラやアルバムを開く前に止めて理由を出す
+  var FULL_P='写真は、おひとりにつき10枚までです。もう10枚あるので、足せません。足すときは、先にどれかを消してください。';
+  var FULL_V='動画は、おひとりにつき3本までです。もう3本あるので、足せません。足すときは、先にどれかを消してください。';
+  function stopOpen(ev,t){ ev.preventDefault(); phMsg(t); toast(t.slice(0,t.indexOf('。')+1),3200); go('nokosu') }
+  function guard(kind){ return function(ev){
+    var pf=st.photos.length>=MAX_PHOTOS, vf=st.videos.length>=MAX_VIDEOS;
+    if(kind==='photo' && pf){ stopOpen(ev,FULL_P); return }
+    if(kind==='video' && vf){ stopOpen(ev,FULL_V); return }
+    if(kind==='both' && pf && vf){ stopOpen(ev,'写真は10枚、動画は3本まで入っています。足すときは、先にどれかを消してください。'); return }
+    st.nextKind= kind==='karte' ? 'karte' : 'photo';
+  } }
+  ['#shoot','#shoot2','#pickRoll','#pickRoll2'].forEach(function(id){ $(id).addEventListener('click',guard('both')) });
+  $('#shootV').addEventListener('click',guard('video'));
+  $('#shootKarte').addEventListener('click',function(ev){ if(st.photos.length>=MAX_PHOTOS){ stopOpen(ev,FULL_P) } else { st.nextKind='karte' } });
+  function onFiles(){
+    var inp=this, fs=Array.prototype.slice.call(inp.files||[]);
+    inp.value='';
+    if(!fs.length) return;
+    go('nokosu');
+    var imgs=fs.filter(isImage), vids=fs.filter(isVideo), skip=fs.length-imgs.length-vids.length, msgs=[];
+    var kind=st.nextKind; st.nextKind='photo';
+    var np=addPhotos(imgs.map(function(f){ return {url:URL.createObjectURL(f), sample:false} }),msgs);
+    if(np>0) setKind(kind);
+    if(skip>0) msgs.push('写真でも動画でもないものが'+skip+'こあったので、入れていません。');
+    drawPhotos(); phMsg(uniq(msgs).join(' '));
+    if(!vids.length){ if(msgs.length) toast(msgs[0].slice(0,msgs[0].indexOf('。')+1),3200); return }
+    phMsg((msgs.length?uniq(msgs).join(' ')+' ':'')+'動画を読みこんでいます…');
+    addVideos(vids,msgs).then(function(nv){
+      if(nv>0) setKind('video');
+      drawPhotos(); var u=uniq(msgs); phMsg(u.join(' '));
+      if(u.length) toast(u[0].slice(0,u[0].indexOf('。')+1),3200);
+    });
+  }
+  $('#cam').addEventListener('change',onFiles);
+  $('#camV').addEventListener('change',onFiles);
+  $('#roll').addEventListener('change',onFiles);
+  function addSamples(k){
+    var l=[], msgs=[]; for(var i=0;i<k;i++){ l.push({url:SAMPLES[sampleNext%SAMPLES.length], sample:true}); sampleNext++ }
+    if(addPhotos(l,msgs)>0) setKind('photo');
+    drawPhotos(); phMsg(msgs.join(' ')); if(msgs.length) toast('写真は10枚までです',3200);
+  }
+  on('#useSample',function(){ go('nokosu'); addSamples(3) });
+  on('#useSample2',function(){ addSamples(1) });
+  on('#useSampleV',function(){
+    if(st.videos.length>=MAX_VIDEOS){ phMsg(FULL_V); toast('動画は3本までです',3200); return }
+    st.videos.push({url:SAMPLE_V, sample:true, dur:SAMPLE_V_DUR, size:335455, w:720, h:1280, warn:''}); setKind('video'); phMsg(''); drawPhotos();
+  });
   on('#startVoice',function(){setKind('voice');go('nokosu');startRec()});
 
   /* ---------- 声 ---------- */
@@ -587,48 +949,195 @@ h1,h2,h3,p{margin:0}
     }
   });
 
+  /* ---------- メモ（200字まで・任意・この画面の中だけ） ---------- */
+  var MEMO_MAX=200;
+  function memoText(){ return ($('#memoIn').value||'').trim() }
+  function onMemo(){
+    var e=$('#memoIn'), a=Array.from(e.value);
+    if(a.length>MEMO_MAX){ e.value=a.slice(0,MEMO_MAX).join(''); a=Array.from(e.value); toast('メモは200字までです') }
+    var c=$('#memoCount'); c.textContent=a.length+' / '+MEMO_MAX+'字'; c.classList.toggle('full',a.length>=MEMO_MAX);
+    setKind('memo',!!memoText());
+  }
+  $('#memoIn').addEventListener('input',onMemo);
+  function clearMemo(){ $('#memoIn').value=''; onMemo(); $('#memoDone').classList.add('hide'); $('#memoDoneT').textContent='' }
+
   /* ---------- 残す ---------- */
   on('#ok',function(){this.classList.toggle('on')});
   function picked(id){var c=$('#'+id+' .chip.on');return c?c.textContent:''}
   on('#save',function(){
     if(st.rec && st.rec.state==='recording'){ toast('先に録音を止めてください（マイクのボタン）'); return }
     var ks=$$('#kinds .chip.on').map(function(c){return c.textContent});
-    if(!st.voiceUrl && !st.hasPhoto){ toast('声か写真を、ひとつ残してください'); return }
+    var mt=memoText();
+    if(!st.voiceUrl && !st.hasPhoto && !st.videos.length && !mt){ toast('声・写真・動画・メモのどれかを、ひとつ残してください'); return }
     if(!$('#ok').classList.contains('on')){toast('使う許可をもらったものだけ、残せます');return}
-    stopPlay();
-    var g=[]; if(st.voiceUrl) g.push('声 '+fmt(st.secs)); if(st.hasPhoto) g.push('写真 1枚');
-    ks.forEach(function(k){ if(k!=='喜びの声' && k!=='施術の写真') g.push(k) });
+    stopPlay(); closePlayer(); st.mainIdx=0; drawDone();
+    var g=[]; if(st.voiceUrl) g.push('声 '+fmt(st.secs)); if(st.photos.length) g.push('写真 '+st.photos.length+'枚');
+    if(st.videos.length) g.push('動画 '+st.videos.length+'本');
+    if(mt) g.push('メモ '+Array.from(mt).length+'字');
+    ks.forEach(function(k){ if(k!=='喜びの声' && k!=='施術の写真' && !(k.indexOf('動画')===0 && st.videos.length) && !(k==='メモ' && mt)) g.push(k) });
+    $('#memoDoneT').textContent=mt; $('#memoDone').classList.toggle('hide',!mt);
     ['age','menu','visit'].forEach(function(id){var v=picked(id); if(v) g.push(v)});
-    $('#got').innerHTML=g.map(function(x){return '<span>'+x+'</span>'}).join('');
-    showTab('ig');
+    $('#got').innerHTML=g.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+    showTab('ig'); showIg('feed');
     $('#making').classList.add('on');
     setTimeout(function(){$('#making').classList.remove('on');go('dekita')},1100);
   });
 
   /* ---------- できた ---------- */
-  var cur='ig';
+  var cur='ig', igSub='feed';
   function showTab(k){cur=k;
     $('#tabIg').classList.toggle('on',k==='ig'); $('#tabHp').classList.toggle('on',k==='hp');
     $('#pIg').classList.toggle('hide',k!=='ig'); $('#pHp').classList.toggle('hide',k!=='hp');
+    if(k!=='ig') stopReel();
+    else if(igSub==='reel') playReel();
   }
+  function showIg(k){ igSub=k;
+    $('#igFeedB').classList.toggle('on',k==='feed'); $('#igReelB').classList.toggle('on',k==='reel');
+    $('#igFeed').classList.toggle('hide',k!=='feed'); $('#igReel').classList.toggle('hide',k!=='reel');
+    if(k==='reel') playReel(); else stopReel();
+  }
+  function playReel(){ var r=$('#reelV'); try{ var p=r.play(); if(p&&p.catch) p.catch(function(){}) }catch(e){} }
+  function stopReel(unload){ var r=$('#reelV'); try{r.pause()}catch(e){} if(unload){ r.removeAttribute('src'); try{r.load()}catch(e){} } }
   on('#tabIg',function(){showTab('ig')});
   on('#tabHp',function(){showTab('hp')});
+  on('#igFeedB',function(){showIg('feed')});
+  on('#igReelB',function(){showIg('reel')});
+  on('#reelTap',function(){ var r=$('#reelV'); if(r.paused) playReel(); else r.pause() });
+
+  /* 媒体の決まり（2026-11-29 に公式の資料で確認。確認できないものは「未確認」） */
+  function cnt(t){ return Array.from(t).length }
+  function spans(id){ return [].map.call($(id).querySelectorAll('span'),function(s){return s.innerText}).join('\n\n') }
+  function tagN(id){ return ($(id).textContent.match(/#[^\s#]+/g)||[]).length }
+  var OK=['s-ok','上限の中'], NG=['s-ng','上限をこえています'], UN=['s-un','未確認'], OUT=['s-ng','おすすめの外'];
+  function row(k,v,note,s){ return '<div class="r"><div class="k">'+k+'</div><div class="v">'+v+(s?'<span class="st '+s[0]+'">'+s[1]+'</span>':'')+(note?'<small>'+note+'</small>':'')+'</div></div>' }
+  function box(title,rows,src){ return '<h4><svg class="ico"><use href="#i-rule"/></svg>'+title+'</h4>'+rows.join('')+'<div class="src">'+src+'</div>' }
+  function ratioName(w,h){ if(!w||!h) return '不明'; var r=w/h; return r<0.62?'縦長（9:16 に近い）':r<0.9?'縦（4:5〜3:4 に近い）':r<1.1?'正方形':'横長' }
+  function drawSpecs(){
+    var n=st.photos.length, m=st.videos.length;
+    // インスタ フィード
+    var cap=spans('#igText')+'\n\n'+$('#igHash').textContent, c1=cnt(cap), t1=tagN('#igHash'), items=n+m;
+    $('#specIg').innerHTML=box('インスタ（フィード投稿）の決まり',[
+      row('掲載先','<b>フィード投稿</b>','写真と動画を、1つの投稿に最大20点まで入れられます（カルーセル）。'),
+      row('タイトル','<b>欄はありません</b>','「見出し」は画像に入れる文字の案です（'+cnt('仕事帰りに、静かな個室で90分')+'字）。'),
+      row('本文','<b>'+c1.toLocaleString()+'字</b> ／ 2,200字まで',' ハッシュタグも字数に入ります。',c1<=2200?OK:NG),
+      row('ハッシュタグ','<b>'+t1+'個</b> ／ 5個まで','アプリのヘルプは5個まで。開発者向けの資料（API）は30個までと書いています。下書きは少ない5個に合わせています。',t1<=5?OK:NG),
+      row('写真・動画','<b>'+(items? (n?'写真 '+n+'枚':'')+(n&&m?' ＋ ':'')+(m?'動画 '+m+'本':'') : '0点（見本の画像を表示）')+'</b> ／ 20点まで', '1つの投稿の中では、すべて同じ形（正方形・縦・横）に切りそろえられます。', items<=20?OK:NG),
+      row('画像の比率','<b>横 1.91:1 〜 縦 3:4</b>','幅は1080ピクセルが目安です。開発者向けの資料（API）では 4:5 〜 1.91:1 と書いてあり、縦の限度が少しちがいます。')
+    ],'出典：Instagramヘルプセンター「ハッシュタグを使う」「複数の写真または動画を含む投稿」「写真の画像解像度」、Meta開発者資料「IG User Media」（2,200字・30個・4:5〜1.91:1）。2026-11-29 に確認。');
+    // インスタ リール
+    var rv=reelVideo(), cap2=spans('#reelText')+'\n\n'+$('#reelHash').textContent, c2=cnt(cap2), t2=tagN('#reelHash');
+    var ds=rv.dur, dsS= ds==null?'<b>長さ不明</b>':'<b>'+fmt(ds)+'</b>'+(rv.sample?'（見本の動画）':'（残した動画の1本目）');
+    $('#specReel').innerHTML=box('インスタ（リール）の決まり',[
+      row('掲載先','<b>リール</b>','フィードの複数投稿に入れた動画は、リールとしては扱われません。リールは動画1本で作ります。'),
+      row('キャプション','<b>'+c2.toLocaleString()+'字</b> ／ 2,200字まで','',c2<=2200?OK:NG),
+      row('ハッシュタグ','<b>'+t2+'個</b> ／ 5個まで','APIの資料では30個まで。',t2<=5?OK:NG),
+      row('動画の長さ',dsS+' ／ 3分以内がおすすめ','アプリで撮るときは合計20分まで。APIで出すときは3秒〜15分です。3分を超えるリールは、新しい人にはおすすめされません。', ds==null?null:ds<=V_GOOD?OK:ds<=V_MAX?OUT:NG),
+      row('動画の比率','<b>この動画：'+ratioName(rv.w,rv.h)+'</b>','1.91:1 〜 9:16 が使えます。縦 9:16 がおすすめです（APIの資料）。30fps以上、720ピクセル以上。'),
+      row('動画の本数','<b>残した動画 '+m+'本</b> ／ このデモは3本まで','3本はアプリが重くならないための、デモの決まりです（インスタの決まりではありません）。')
+    ],'出典：Instagramヘルプ「リール動画の長さ」（20分・3分）、Instagramヘルプ「リールのサイズとアスペクト比」（1.91:1〜9:16・30fps・720px）、Meta開発者資料「IG User Media」（3秒〜15分・300MB・9:16推奨）。2026-11-29 に確認。');
+    // ホットペッパー ブログ
+    var ti=$('#hpTitle').textContent, c3=cnt(ti), body=spans('#hpText'), c4=cnt(body), use=Math.min(n,4);
+    $('#specHp').innerHTML=box('ホットペッパービューティー（ブログ）の決まり',[
+      row('掲載先','<b>ブログ</b>（サロンボードから投稿）',''),
+      row('タイトル','<b>'+c3+'字</b> ／ 25字まで？','実務の解説記事にある数字です。一般公開の公式ページでは確認できていません。',UN),
+      row('本文','<b>'+c4.toLocaleString()+'字</b> ／ 1,000字まで？','実務の解説記事にある数字です。一般公開の公式ページでは確認できていません。',UN),
+      row('写真','<b>'+use+'枚を使う案</b> ／ 4枚まで？', (n>4?'残した写真 '+n+'枚のうち、はじめの4枚を使います。':'')+'枚数の上限は、一般公開の公式ページでは確認できていません。',UN),
+      row('動画','<b>ブログには入れない案</b>','ブログに動画を載せられるかは確認できていません。動画はインスタのリールで使います。',UN),
+      row('掲載の決まり','<b>法律と表記ルールを守る</b>','医療法・美容師法・不当景品類及び不当表示防止法などを守ること（掲載基準 第4条）。リクルートが定める表記ルールに従うこと（第14条）。効果を言い切る表現は使いません。ビフォーアフターは広告に使いません。',['s-ok','確認済み'])
+    ],'ブログの字数と写真の枚数は、サロンボードの投稿画面で確かめてください。出典：ホットペッパービューティー 利用約款別紙（掲載基準・媒体ルール、2026-09-11 改訂・適用） https://cdn.p.recruit.co.jp/terms/slb-t-1003/index.html 。2026-11-29 に確認。');
+  }
+
   on('#copy',function(){
-    var sp=$(cur==='ig'?'#igText':'#hpText').querySelectorAll('span'), t=[].map.call(sp,function(s){return s.innerText}).join('\n\n');
+    var t= cur==='hp' ? $('#hpTitle').textContent+'\n\n'+spans('#hpText')
+         : igSub==='reel' ? spans('#reelText')+'\n\n'+$('#reelHash').textContent
+         : spans('#igText')+'\n\n'+$('#igHash').textContent;
     function ok(){toast('コピーしました')}
     function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
     if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,old)}else{old()}
   });
 
+  /* ---------- 今日の数字（タップで入れる・保存しない） ---------- */
+  var NUM0={visit:6,'new':2,sales:72600};
+  var NUMDEF={visit:{t:'今日の来店',u:'人',step:1,max:999},'new':{t:'新規',u:'人',step:1,max:999},sales:{t:'今日の売上',u:'円',step:1000,max:9999999}};
+  st.nums={visit:6,'new':2,sales:72600};
+  var ns={k:null,v:0,fresh:true};
+  function yen(n){ return Number(n).toLocaleString('ja-JP') }
+  function drawNums(){
+    var any=false;
+    Object.keys(NUM0).forEach(function(k){ $('#nv-'+k).textContent=yen(st.nums[k]); var ed=st.nums[k]!==NUM0[k]; if(ed) any=true; $('.nb[data-n="'+k+'"]').classList.toggle('edited',ed) });
+    $('#numnote').textContent= any ? '入れた数字は、この画面の中だけです。保存も送信もしません。閉じると見本の数字にもどります。' : '数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。';
+  }
+  function drawSheet(){ var d=NUMDEF[ns.k]; $('#nsT').textContent=d.t; $('#nsV').textContent=yen(ns.v); $('#nsU').textContent=d.u; $('#nsStepM').textContent=yen(d.step); $('#nsStepP').textContent=yen(d.step) }
+  function openNum(k){ ns.k=k; ns.v=st.nums[k]; ns.fresh=true; drawSheet(); $('#numSheet').classList.add('on') }
+  function closeNum(){ $('#numSheet').classList.remove('on'); ns.k=null }
+  $$('.nb').forEach(function(b){ b.addEventListener('click',function(){ openNum(b.getAttribute('data-n')) }) });
+  $('#pad').addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b||!ns.k) return; var d=NUMDEF[ns.k], x=b.getAttribute('data-x');
+    if(x==='clr'){ ns.v=0; ns.fresh=true }
+    else if(x==='bs'){ ns.v=Math.floor(ns.v/10); ns.fresh=false }
+    else { var dg=+b.textContent, nv=ns.fresh?dg:ns.v*10+dg; if(nv>d.max){ toast(yen(d.max)+d.u+'までです'); return } ns.v=nv; ns.fresh=false }
+    drawSheet();
+  });
+  on('#nsPlus',function(){ var d=NUMDEF[ns.k]; ns.v=Math.min(d.max,ns.v+d.step); ns.fresh=true; drawSheet() });
+  on('#nsMinus',function(){ var d=NUMDEF[ns.k]; ns.v=Math.max(0,ns.v-d.step); ns.fresh=true; drawSheet() });
+  on('#nsCancel',closeNum);
+  on('#nsOk',function(){ st.nums[ns.k]=ns.v; closeNum(); drawNums(); if(st.nums['new']>st.nums.visit) toast('新規が来店より多くなっています（このままでも進めます）',3200) });
+  $('#numSheet').addEventListener('click',function(ev){ if(ev.target===this) closeNum() });
+  function resetNums(){ closeNum(); st.nums={visit:NUM0.visit,'new':NUM0['new'],sales:NUM0.sales}; drawNums() }
+
+  /* ---------- サロンの設定（メニュー・ロゴ。保存しない） ---------- */
+  var MENU0=['フェイシャル','ボディ','ヘッドスパ','ブライダル','そのほか'], LOGO0='img/logo_sample.svg', MAX_MENU=12;
+  st.menus=MENU0.slice(); st.logoUrl=null;
+  function drawMenus(){
+    var sel=picked('menu');
+    $('#mlist').innerHTML=st.menus.map(function(m,i){ return '<div class="mrow"><span>'+esc(m)+'</span><button type="button" data-i="'+i+'" aria-label="'+esc(m)+'を消す">'+X_SVG+'</button></div>' }).join('');
+    $('#menu').innerHTML=st.menus.map(function(m){ return '<button type="button" class="chip'+(m===sel?' on':'')+'">'+esc(m)+'</button>' }).join('');
+  }
+  $('#menu').addEventListener('click',function(ev){ var c=ev.target.closest('.chip'); if(!c) return; var was=c.classList.contains('on'); $$('#menu .chip').forEach(function(x){x.classList.remove('on')}); if(!was) c.classList.add('on') });
+  $('#mlist').addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    if(st.menus.length<=1){ toast('メニューは1つ以上にしてください'); return }
+    st.menus.splice(+b.getAttribute('data-i'),1); drawMenus();
+  });
+  function addMenu(){
+    var i=$('#mname'), v=(i.value||'').replace(/\s+/g,' ').trim();
+    if(!v){ toast('メニューの名前を入れてください'); return }
+    if(st.menus.indexOf(v)>=0){ toast('同じメニューがあります'); return }
+    if(st.menus.length>=MAX_MENU){ toast('このデモでは、メニューは12こまでです'); return }
+    st.menus.push(v); i.value=''; drawMenus(); toast('「'+v+'」を足しました（保存はしません）');
+  }
+  on('#madd',addMenu);
+  $('#mname').addEventListener('keydown',function(ev){ if(ev.key==='Enter' && !ev.isComposing){ ev.preventDefault(); addMenu() } });
+  function setLogo(url){
+    if(st.logoUrl && st.logoUrl!==url){ try{URL.revokeObjectURL(st.logoUrl)}catch(e){} }
+    st.logoUrl= url===LOGO0 ? null : url;
+    $$('.slogo,.slogo2,#logoPrev').forEach(function(im){ im.src=url });
+    $('#logoNote').textContent= st.logoUrl ? '選んだロゴを、この画面の中だけで表示しています。保存も送信もしません。' : 'いまは見本のロゴです（架空）。';
+  }
+  $('#logoIn').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; this.value='';
+    if(!f) return;
+    if(!isImage(f)){ toast('画像を選んでください'); return }
+    setLogo(URL.createObjectURL(f)); toast('ロゴを変えました（保存はしません）');
+  });
+  on('#logoReset',function(){ setLogo(LOGO0) });
+  on('#openSet',function(){ go('settei') });
+  on('#openSet2',function(){ go('settei') });
+  on('#back3',function(){ go('home') });
+  function resetSettings(){ st.menus=MENU0.slice(); $('#mname').value=''; setLogo(LOGO0); drawMenus() }
+  drawMenus(); drawNums(); drawPhotos();
+
   /* ---------- もどる・最初にもどる ---------- */
   function reset(){
     st.stopReason=''; if(st.rec && st.rec.state!=='inactive') st.discard=true; stopRec(); stopTracks(); lockOff(); clearVoice(); voiceIdle(); msg('');
-    setPhoto(SAMPLE); showPhoto(false);
+    clearPhotos(); clearMemo();
     $('#ok').classList.add('on');
     $$('.chips .chip').forEach(function(x){x.classList.remove('on')});
-    showTab('ig'); $('#making').classList.remove('on');
+    showIg('feed'); showTab('ig'); $('#making').classList.remove('on'); closeNum();
     go('home');
   }
+  // 閉じたときは、数字とサロンの設定も見本にもどす
+  function resetAll(){ reset(); resetNums(); resetSettings() }
   on('#back1',function(){
     if(st.rec && st.rec.state==='recording' && !window.confirm('録音中です。もどると、録った声は消えます。もどりますか？')) return;
     reset();
@@ -636,14 +1145,14 @@ h1,h2,h3,p{margin:0}
   on('#back2',function(){go('nokosu')});
   on('#again',reset);
   // 閉じたら最初にもどる（もどるボタンで開き直したときも）
-  window.addEventListener('pagehide',reset);
-  window.addEventListener('pageshow',function(e){ if(e.persisted) reset() });
+  window.addEventListener('pagehide',resetAll);
+  window.addEventListener('pageshow',function(e){ if(e.persisted) resetAll() });
 
   // 2回目からネットが弱くても開けるように、画面の部品だけを端末に置く（写真や声は置かない）
   if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){ try{r.update()}catch(e){} }).catch(function(){});
   }
-  window.__omakase={go:go,reset:reset,state:st,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
+  window.__omakase={go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
 })();
 </script>
 </body>

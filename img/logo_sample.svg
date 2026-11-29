@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- 見本のロゴ（架空）。実在の店舗のロゴではありません。 -->
+<rect width="120" height="120" rx="30" fill="#FCE9EF"/>
+<g fill="#E65A88" opacity=".9"><ellipse cx="60" cy="36" rx="11" ry="17"/><ellipse cx="60" cy="36" rx="11" ry="17" transform="rotate(72 60 52)"/><ellipse cx="60" cy="36" rx="11" ry="17" transform="rotate(144 60 52)"/><ellipse cx="60" cy="36" rx="11" ry="17" transform="rotate(216 60 52)"/><ellipse cx="60" cy="36" rx="11" ry="17" transform="rotate(288 60 52)"/></g>
+<circle cx="60" cy="52" r="8" fill="#FFF"/>
+<text x="60" y="101" text-anchor="middle" font-family="Hiragino Maru Gothic ProN, sans-serif" font-size="17" font-weight="700" fill="#D6336C">みほん</text>
+</svg>
