@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon-180.png">
+<title>GRAN 運用ダッシュボード（見本）</title>
+<style>
+/* 見本の画面です。店名・人・数字・文章・写真はすべて架空です。
+   iPhone の画面とはつながっていません。来場者の写真や声は、ここには届きません。通信も保存もしません。 */
+:root{
+  --bg:#FBF7F2; --paper:#FFFFFF; --beige:#F3EADF; --beige2:#E9DCCB; --line:#EADFD2;
+  --ink:#33292A; --sub:#6B5D5A; --faint:#8C7D78;
+  --pink:#D6336C; --pink2:#E65A88; --pink-soft:#FCE9EF; --pink-line:#F5C6D5;
+  --shadow:0 10px 30px rgba(120,84,60,.10), 0 2px 6px rgba(120,84,60,.06);
+  --shadow-s:0 4px 14px rgba(120,84,60,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  color:var(--ink);background:var(--bg);font-size:18px;line-height:1.7;font-weight:500;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{display:none!important}
+
+.wrap{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+/* 左のメニュー */
+.side{background:var(--paper);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{padding:0 10px 16px}
+.logo small{display:block;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.08em}
+.logo b{font-size:22px;font-weight:900;letter-spacing:.04em}
+.logo .s{display:inline-block;margin-top:6px;font-size:13px;font-weight:900;color:var(--pink);background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:99px;padding:2px 12px}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:16px;font-size:16px;font-weight:700;color:var(--sub)}
+.nav button .n{width:28px;height:28px;border-radius:50%;background:var(--beige);display:grid;place-items:center;font-size:14px;font-weight:900;flex:none;color:var(--sub)}
+.nav button.on{background:var(--pink-soft);color:var(--ink);font-weight:900}
+.nav button.on .n{background:var(--pink);color:#fff}
+.nav button.done .n{background:var(--ink);color:#fff}
+.side .foot{margin-top:auto;font-size:12.5px;color:var(--faint);line-height:1.7;padding:12px 10px 0;border-top:1px solid var(--line)}
+
+/* 上の帯 */
+.main{position:relative;padding:22px 36px 120px;overflow:hidden}
+.main::before{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:#F9DCE5;filter:blur(70px);opacity:.7;pointer-events:none}
+.bar{display:flex;align-items:center;gap:14px;position:relative;margin-bottom:18px}
+.shop{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:99px;padding:6px 18px 6px 6px;box-shadow:var(--shadow-s)}
+.shop img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:60% 20%}
+.shop b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.shop small{font-size:12.5px;color:var(--sub);font-weight:700}
+.mihonbig{margin-left:auto;font-size:15px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:6px 18px;box-shadow:0 6px 16px rgba(214,51,108,.25)}
+.flow{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;color:var(--sub)}
+.flow span{background:var(--paper);border-radius:99px;padding:3px 11px;border:1px solid var(--line)}
+.flow span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.step{display:none;position:relative;animation:in .35s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ttl{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ttl .n{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.ttl h1{font-size:30px;font-weight:900;line-height:1.4}
+.lede{font-size:17px;color:var(--sub);margin:0 0 18px 52px}
+.tagm{display:inline-block;font-size:12.5px;font-weight:900;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:2px 10px;vertical-align:3px;margin-left:6px}
+
+.card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow-s);padding:20px}
+.card h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card h3 .ico{color:var(--pink)}
+.cards{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:20px;font-weight:900;font-size:19px}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--pink2),var(--pink));box-shadow:0 10px 22px rgba(214,51,108,.28)}
+.btn.ghost{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow-s);font-size:17px}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin:3px 4px 0 0}
+.pill.pk{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink);font-weight:900}
+.fine{font-size:13.5px;color:var(--faint);margin-top:12px;line-height:1.7}
+
+/* 1 届いた */
+.arrive{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.bell{position:relative;background:var(--paper);border-radius:30px;box-shadow:var(--shadow);padding:30px;overflow:hidden}
+.bell::after{content:"";position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;background:var(--pink-soft)}
+.bell .new{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:4px 14px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.6}}
+.bell h2{font-size:30px;font-weight:900;line-height:1.5;margin:14px 0 6px;position:relative;z-index:1}
+.bell p{color:var(--sub);position:relative;z-index:1}
+.bell .thumbs{display:flex;gap:10px;margin:18px 0 22px;position:relative;z-index:1}
+.bell .thumbs div{width:92px;height:92px;border-radius:20px;overflow:hidden;background:var(--beige);display:grid;place-items:center;box-shadow:var(--shadow-s)}
+.bell .thumbs img{width:100%;height:100%;object-fit:cover}
+.bell .thumbs .ico{width:36px;height:36px;color:var(--pink)}
+.how{display:grid;gap:10px}
+.how .it{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-s)}
+.how .it .ico{color:var(--pink);width:26px;height:26px;margin-top:2px}
+.how .it b{display:block;font-size:17px}
+.how .it span{font-size:14.5px;color:var(--sub)}
+
+/* 2 素材 */
+.mats{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:auto;gap:16px}
+.mat{background:var(--paper);border-radius:24px;box-shadow:var(--shadow-s);overflow:hidden;display:flex;flex-direction:column}
+.mat .ph{position:relative;aspect-ratio:4/3;background:var(--beige)}
+.mat .ph img{width:100%;height:100%;object-fit:cover}
+.mat .ph .lb{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;border-radius:99px;padding:3px 12px}
+.mat .bd{padding:12px 16px 14px;font-size:14.5px;color:var(--sub)}
+.mat .bd b{display:block;font-size:16.5px;color:var(--ink)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:4/3}
+.ba div{position:relative;overflow:hidden}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:900;border-radius:99px;padding:2px 10px}
+.karte{aspect-ratio:4/3;background:linear-gradient(135deg,#F7F0E6,#EFE3D3);display:grid;place-items:center;position:relative}
+.kp{width:62%;height:84%;background:#fff;border-radius:10px;box-shadow:0 8px 20px rgba(120,84,60,.15);transform:rotate(-4deg);padding:12px 14px;position:relative}
+.kp i{display:block;height:7px;border-radius:4px;background:#E7DED3;margin:8px 0}
+.kp i.s{width:55%}.kp i.m{width:78%}
+.kp .t{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:.1em}
+.kp .mask{position:absolute;left:12px;right:12px;top:30px;height:18px;border-radius:4px;background:#5c4f4c;opacity:.85}
+.kp .mask2{position:absolute;left:12px;right:30px;bottom:24px;height:30px;border-radius:4px;background:#5c4f4c;opacity:.85}
+.karte .lb{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;border-radius:99px;padding:3px 12px}
+.voicecard{grid-row:span 2;padding:18px}
+.wave{display:flex;align-items:center;gap:3px;height:46px;margin:10px 0 8px}
+.wave i{flex:1;background:var(--pink-line);border-radius:3px}
+.tx{font-size:15.5px;line-height:1.85;background:var(--bg);border-radius:18px;padding:12px 14px;max-height:360px;overflow:auto}
+.tx p{margin:0 0 6px}
+.tx .s{color:var(--sub)}
+.tx mark{background:linear-gradient(transparent 55%,#F9D2DF 55%);color:inherit;font-weight:900;padding:0 1px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+/* 3 案 */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;margin:0 4px 10px}
+.col h3 .ico{color:var(--pink)}
+.idea{background:var(--paper);border-radius:22px;box-shadow:var(--shadow-s);padding:16px;margin-bottom:12px}
+.idea .k{font-size:12.5px;font-weight:900;color:var(--sub)}
+.idea b{display:block;font-size:18.5px;line-height:1.5;margin:2px 0 6px}
+.idea p{font-size:15px;color:var(--ink);line-height:1.75}
+.idea .src{font-size:13px;color:var(--sub);margin-top:8px}
+.idea .chk{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#2E6B4F;background:#E8F3EC;border-radius:99px;padding:2px 10px;margin-top:8px}
+.igthumb{display:flex;gap:12px;align-items:center}
+.igthumb img{width:96px;height:96px;border-radius:16px;object-fit:cover;flex:none}
+.making{position:fixed;inset:0;z-index:40;background:rgba(251,247,242,.95);display:none;place-items:center;text-align:center}
+.making.on{display:grid}
+.ring{width:72px;height:72px;border-radius:50%;border:6px solid var(--beige);border-top-color:var(--pink);animation:sp .9s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.making b{font-size:22px;font-weight:900}
+.making small{display:block;font-size:15px;color:var(--sub);margin-top:4px}
+
+/* 4 数字 */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border-radius:22px;box-shadow:var(--shadow-s);padding:14px 16px}
+.kpi .k{font-size:14px;font-weight:900;color:var(--sub)}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:14px;font-weight:700;margin-left:2px}
+.kpi .d{font-size:12.5px;color:var(--faint);font-weight:700}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.ch{position:relative}
+.ch svg{width:100%;height:190px;display:block;overflow:visible}
+.ch .gl{stroke:#EFE7DD;stroke-width:1}
+.ch .ax{font-size:12px;fill:#8C7D78;font-family:inherit}
+.ch .ln{fill:none;stroke:var(--pink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ch .ar{fill:url(#gp);opacity:.9}
+.ch .dt{fill:var(--pink);stroke:#fff;stroke-width:2}
+.ch .cross{stroke:#B9AAA0;stroke-width:1;stroke-dasharray:3 3}
+.ch .end{font-size:13px;font-weight:900;fill:#33292A;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;font-weight:700;border-radius:12px;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15.5px}
+th{font-size:13.5px;color:var(--sub);font-weight:900;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 10px;border-bottom:1px solid #F3ECE3;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td b{font-weight:900}
+.ctr{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ctr i{display:block;height:10px;border-radius:0 5px 5px 0;background:var(--pink);min-width:4px}
+.ctr span{width:44px;text-align:right}
+.tbtn{font-size:14px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+
+/* 5 学ぶ */
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.word{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #F3ECE3}
+.word b{font-size:18px}
+.word .tr{height:16px;background:var(--beige);border-radius:0 8px 8px 0;overflow:hidden}
+.word .tr i{display:block;height:100%;background:var(--pink);border-radius:0 8px 8px 0;transition:width 1s ease}
+.word.low .tr i{background:#C9B8AA}
+.word span{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.next{position:relative;background:linear-gradient(160deg,#fff,#FFF6F9);border:2px solid var(--pink-line)}
+.next .tg{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:3px 14px}
+.next b.c{display:block;font-size:25px;line-height:1.55;margin:12px 0 8px}
+.loop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:15px;font-weight:900}
+.loop span{background:var(--paper);border-radius:99px;padding:6px 14px;box-shadow:var(--shadow-s)}
+.loop i{font-style:normal;color:var(--pink)}
+
+/* 6 承認 */
+.apv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.apv .idea{display:flex;flex-direction:column;margin:0}
+.apv .acts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
+.apv .acts .btn{width:100%;min-height:54px;font-size:17px}
+.apv .st{display:none;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;background:#E8F3EC;color:#2E6B4F;font-weight:900;font-size:17px}
+.apv .idea.ok .st{display:flex}.apv .idea.ok .acts{display:none}
+.apv .idea.ok{outline:2px solid #BFE0CC}
+.apv .idea.fix .st{display:flex;background:var(--beige);color:var(--sub)}.apv .idea.fix .acts{display:none}
+
+/* 7 サロンに届く */
+.deliver{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:center}
+.phone{width:360px;height:700px;border-radius:52px;background:#1f1a1b;padding:14px;box-shadow:0 30px 60px rgba(60,40,30,.25);margin:0 auto}
+.screen{width:100%;height:100%;border-radius:40px;background:var(--bg);overflow:hidden;position:relative;padding:54px 16px 16px}
+.screen::before{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#1f1a1b}
+.push{background:rgba(255,255,255,.96);border-radius:22px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:10px;animation:drop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.push img{width:38px;height:38px;border-radius:10px;flex:none}
+.push b{display:block;font-size:14px}
+.push span{font-size:13px;color:var(--sub);line-height:1.5}
+.screen .h{font-size:20px;font-weight:900;margin:18px 4px 8px}
+.screen .r{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;box-shadow:var(--shadow-s);padding:8px;margin-bottom:8px}
+.screen .r img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.screen .r .k{font-size:11.5px;color:var(--sub);font-weight:700;line-height:1.3}
+.screen .r .v{font-size:14.5px;font-weight:900;line-height:1.4}
+.screen .r .nw{margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:1px 8px}
+.screen .nt{font-size:12px;color:var(--sub);text-align:center;margin-top:12px;line-height:1.6}
+.pts{display:grid;gap:12px}
+.pts .it{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow-s)}
+.pts .it .ico{color:var(--pink);width:28px;height:28px}
+.pts b{display:block;font-size:19px}
+.pts span{color:var(--sub);font-size:15.5px}
+
+/* 8 DB */
+.db{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.rec th{text-align:left}
+.rec td{text-align:left;white-space:normal}
+.rec td.f{font-weight:900;width:190px}
+.rec td.w{font-size:13.5px;color:var(--sub);width:170px}
+.from{display:inline-block;font-size:12px;font-weight:900;border-radius:99px;padding:1px 9px;margin-right:4px}
+.from.ip{background:var(--pink-soft);color:var(--pink)}
+.from.gr{background:var(--beige);color:var(--sub)}
+.no li{margin:6px 0;font-weight:700}
+.no{padding-left:20px;margin:6px 0 0}
+
+.pager{position:fixed;right:36px;bottom:24px;display:flex;gap:10px;z-index:20}
+.pager .btn{min-height:56px}
+.toast{position:fixed;left:calc(50% + 140px);bottom:100px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:16px;font-weight:700;padding:12px 22px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.mats{grid-template-columns:1fr 1fr}.voicecard{grid-row:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6336C" stop-opacity=".18"/><stop offset="1" stop-color="#D6336C" stop-opacity="0"/></linearGradient>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M6 11.500a6 6 0 0 0 12 0"/><path d="M12 17.500V21"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="M5 17l4.500-4 3 2.500L16 12l3 3"/></symbol>
+    <symbol id="i-karte" viewBox="0 0 24 24"><rect x="5.500" y="4" width="13" height="16.500" rx="2.500"/><path d="M8.500 10h7M8.500 13.500h7M8.500 17h4"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.500h7l4 4V20.500H7z"/><path d="M10 12h5M10 15.500h5"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a7.500 7.500 0 0 1 0 11"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15z"/><path d="M10 20.500a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500s-7-4.300-7-9.300A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.200c0 5-7 9.300-7 9.300z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v4.500"/><path d="M12 15.700v.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.500l1.800 5 5 1.800-5 1.800-1.800 5-1.800-5-5-1.800 5-1.800z"/><path d="M18.500 15.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.700"/><path d="M5 6v12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700V6"/><path d="M5 12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10l1.500-5h13L20 10"/><path d="M5.500 10v9h13v-9"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="logo"><small>GRAN</small><b>運用ダッシュボード</b><br><span class="s">見本</span></div>
+    <nav class="nav" id="nav">
+      <button data-s="1"><span class="n">1</span>素材が届く</button>
+      <button data-s="2"><span class="n">2</span>届いた素材</button>
+      <button data-s="3"><span class="n">3</span>AIが作った案</button>
+      <button data-s="4"><span class="n">4</span>広告の数字</button>
+      <button data-s="5"><span class="n">5</span>反応の良い言葉</button>
+      <button data-s="6"><span class="n">6</span>GRANが確認して返す</button>
+      <button data-s="7"><span class="n">7</span>サロンに「できた」</button>
+      <button data-s="8"><span class="n">8</span>データベースへの入り方</button>
+    </nav>
+    <div class="foot">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-12-01（v3）</div>
+  </aside>
+
+  <main class="main">
+    <div class="bar">
+      <div class="shop"><img src="img/P36.jpg" alt=""><div><b>プライベートエステ みほん</b><small>担当：GRAN 運用チーム（見本）</small></div></div>
+      <div class="flow" id="flow"><span>素材</span>→<span>案</span>→<span>配信</span>→<span>学ぶ</span>→<span>確認</span>→<span>できた</span></div>
+      <span class="mihonbig">見本（架空）</span>
+    </div>
+
+    <!-- 1 届いた -->
+    <section class="step" data-s="1">
+      <div class="ttl"><span class="n">1</span><h1>サロンから、素材が届きました</h1></div>
+      <p class="lede">サロンは、アプリで声や写真を残すだけです。届いた素材から先は、GRANとAIが受け持ちます。</p>
+      <div class="arrive">
+        <div class="bell">
+          <span class="new"><svg class="ico" style="width:18px;height:18px"><use href="#i-bell"/></svg>新しい素材</span>
+          <h2>「プライベートエステ みほん」から<br>素材が届きました</h2>
+          <p>12月2日 14:32 ・ お客様A（見本）おひとり分 ・ 使う許可あり</p>
+          <div class="thumbs">
+            <div><svg class="ico"><use href="#i-mic"/></svg></div>
+            <div><img src="img/P06.jpg" alt=""></div>
+            <div><img src="img/ba_after.jpg" alt=""></div>
+            <div><img src="img/P25.jpg" alt=""></div>
+            <div><svg class="ico"><use href="#i-karte"/></svg></div>
+          </div>
+          <button class="btn primary" data-go="2">届いた素材を見る</button>
+        </div>
+        <div class="how">
+          <div class="it"><svg class="ico"><use href="#i-mic"/></svg><div><b>喜びの声（会話の録音）</b><span>施術中やお帰りの前の会話。12分40秒（見本）</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-photo"/></svg><div><b>写真</b><span>施術の写真・ビフォーアフター・お店</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-karte"/></svg><div><b>カルテの写真</b><span>名前と連絡先は写さない約束で、サロンが撮影（見本）</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-heart"/></svg><div><b>このお客様のこと（タップで選んだもの）</b><span>40代 ・ フェイシャル ・ はじめて</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 素材 -->
+    <section class="step" data-s="2">
+      <div class="ttl"><span class="n">2</span><h1>届いた素材<span class="tagm">見本データ</span></h1></div>
+      <p class="lede">お客様A（見本）おひとり分です。会話は文字に起こして、心に残る言葉に印をつけます。</p>
+      <div class="mats">
+        <div class="mat voicecard">
+          <h3 style="font-size:18px;font-weight:900;display:flex;gap:8px;align-items:center;margin:0"><svg class="ico" style="color:#D6336C"><use href="#i-mic"/></svg>喜びの声（会話の文字起こし）</h3>
+          <div class="wave" id="wave"></div>
+          <div style="font-size:13.5px;color:#6B5D5A;font-weight:700;margin-bottom:8px">録音 12:40 ・ 見本の文章です（実際の録音から作ったものではありません）</div>
+          <div class="tx">
+            <p class="s">スタッフ：おつかれさまでした。鏡、見てみてください。</p>
+            <p>お客様A：え、なんか<mark>顔が明るい</mark>。自分の顔なのに、ちょっとうれしいです。</p>
+            <p class="s">スタッフ：首まわり、かなり固まっていましたね。</p>
+            <p>お客様A：最近ずっとパソコンで……。ここ、すごく静かで落ち着きますね。<mark>ひとりの時間</mark>って感じ。</p>
+            <p class="s">スタッフ：お仕事帰りでしたもんね。</p>
+            <p>お客様A：そうなんです。<mark>仕事帰り</mark>に寄れるのがありがたくて。</p>
+            <p>お客様A：次は、友だちの結婚式の前にまた来たいです。</p>
+          </div>
+          <div class="who"><span class="pill pk">40代</span><span class="pill pk">フェイシャル</span><span class="pill pk">はじめて</span><span class="pill">使う許可：あり</span></div>
+        </div>
+        <div class="mat"><div class="ph"><span class="lb">施術の写真</span><img src="img/P06.jpg" alt=""></div><div class="bd"><b>施術中のようす</b>インスタと広告の画像に使えます</div></div>
+        <div class="mat"><div class="ba"><div><img src="img/ba_before.jpg" alt=""><span>前</span></div><div><img src="img/ba_after.jpg" alt=""><span>後</span></div></div><div class="bd"><b>ビフォーアフター</b>AIで作った架空の人物です。広告には使わず、効果を言い切らない使い方にとどめます</div></div>
+        <div class="mat"><div class="ph"><span class="lb">お店</span><img src="img/P25.jpg" alt=""></div><div class="bd"><b>お店の外観</b>はじめての方が場所を思い浮かべやすくなります</div></div>
+        <div class="mat"><div class="karte"><span class="lb">カルテの写真</span><div class="kp"><div class="t">カルテ（見本）</div><div class="mask"></div><i class="m" style="margin-top:34px"></i><i class="s"></i><i></i><i class="m"></i><div class="mask2"></div></div></div><div class="bd"><b>カルテ（黒い部分は隠してあります）</b>GRANが使うのは、メニューと来店のきっかけだけです</div></div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px;align-items:center"><button class="btn primary" id="makeIdeas"><svg class="ico"><use href="#i-spark"/></svg>この素材から、AIに案をつくらせる</button><span class="fine" style="margin:0">デモでは、あらかじめ用意した見本の案を表示します。</span></div>
+    </section>
+
+    <!-- 3 案 -->
+    <section class="step" data-s="3">
+      <div class="ttl"><span class="n">3</span><h1>AIが作った案<span class="tagm">見本</span></h1></div>
+      <p class="lede">お客様Aの言葉「ひとりの時間」「仕事帰り」をもとに、投稿・紹介文・広告の案をまとめて作りました。出す前に、GRANが一つずつ確認します。</p>
+      <div class="ideas">
+        <div class="col">
+          <h3><svg class="ico"><use href="#i-insta"/></svg>インスタの投稿</h3>
+          <div class="idea"><div class="igthumb"><img src="img/P06.jpg" alt=""><div><div class="k">案 1</div><b>「ひとりの時間」を、つくりに来てください。</b></div></div>
+            <p>「ここ、すごく静かで落ち着きますね」と、施術のあとに話してくださいました。完全予約制で、お一人ずつ、その日のお肌を見ながら進めています。</p>
+            <div class="src">使った素材：喜びの声・施術の写真</div><span class="chk">✓ 効果を言い切る表現なし</span></div>
+          <div class="idea"><div class="igthumb"><img src="img/P25.jpg" alt=""><div><div class="k">案 2</div><b>仕事帰りに寄れる、静かな個室サロン。</b></div></div>
+            <p>駅から歩いて来られる場所にあります（見本）。はじめての方は、気になることをゆっくりお聞きしてから始めます。</p>
+            <div class="src">使った素材：お店・喜びの声</div><span class="chk">✓ 効果を言い切る表現なし</span></div>
+        </div>
+        <div class="col">
+          <h3><svg class="ico"><use href="#i-doc"/></svg>ホットペッパーの紹介文</h3>
+          <div class="idea"><div class="k">キャッチ</div><b>一人ひとりと向き合う、完全予約制のサロン</b>
+            <div class="k" style="margin-top:6px">紹介文</div>
+            <p>「ひとりの時間って感じ」と、施術のあとに話してくださるお客様がいらっしゃいます。当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。はじめての方も、気になることをゆっくりお聞きします。</p>
+            <div class="src">使った素材：喜びの声・カルテ（メニューと来店のきっかけ）</div><span class="chk">✓ 効果を言い切る表現なし</span></div>
+        </div>
+        <div class="col">
+          <h3><svg class="ico"><use href="#i-ad"/></svg>広告の案（3つを試します）</h3>
+          <div class="idea"><div class="k">広告 A</div><b>「ひとりの時間」がほしい日に。</b><p>完全予約制のプライベートエステ。静かな個室で、お一人ずつ。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
+          <div class="idea"><div class="k">広告 B</div><b>仕事帰りに、静かな個室で90分。</b><p>はじめての方も、ゆっくりご相談ください。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
+          <div class="idea"><div class="k">広告 C</div><b>がんばる毎日に、リフレッシュを。</b><p>フェイシャルとボディのメニューがあります。</p><span class="chk">✓ 表現チェック済み（見本）</span></div>
+        </div>
+      </div>
+      <p class="fine">表現チェックの見本：「必ず」「〇%」「シミが消える」など、効果を約束したり言い切ったりする言葉は使いません。</p>
+    </section>
+
+    <!-- 4 数字 -->
+    <section class="step" data-s="4">
+      <div class="ttl"><span class="n">4</span><h1>配信中の広告と、反応の推移<span class="tagm">数字はすべて見本（架空）</span></h1></div>
+      <p class="lede">広告A・B・Cを同じ費用で配信したときの見本です。表示・クリック・予約・来店を毎週見て、次の手を決めます。</p>
+      <div class="kpis">
+        <div class="kpi"><div class="k">広告費</div><div class="v">42,000<small>円</small></div><div class="d">8週間の合計・見本</div></div>
+        <div class="kpi"><div class="k">表示回数</div><div class="v">38,400<small>回</small></div><div class="d">8週間の合計・見本</div></div>
+        <div class="kpi"><div class="k">クリック</div><div class="v">1,152<small>回</small></div><div class="d">クリック率 3.0%・見本</div></div>
+        <div class="kpi"><div class="k">予約</div><div class="v">21<small>件</small></div><div class="d">8週間の合計・見本</div></div>
+        <div class="kpi"><div class="k">来店</div><div class="v">17<small>人</small></div><div class="d">8週間の合計・見本</div></div>
+        <div class="kpi"><div class="k">1人あたり費用</div><div class="v">2,471<small>円</small></div><div class="d">広告費 ÷ 来店・見本</div></div>
+      </div>
+      <div class="charts">
+        <div class="card ch" id="c1"><h3>表示回数（週ごと）</h3><svg></svg><div class="tip"></div></div>
+        <div class="card ch" id="c2"><h3>クリック（週ごと）</h3><svg></svg><div class="tip"></div></div>
+        <div class="card ch" id="c3"><h3>予約（週ごと）</h3><svg></svg><div class="tip"></div></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ico"><use href="#i-ad"/></svg>広告ごとの数字（8週間・見本）<button class="tbtn" id="wkBtn">週ごとの表を見る</button></h3>
+        <table id="adTbl">
+          <thead><tr><th>広告</th><th>費用</th><th>表示回数</th><th>クリック</th><th>クリック率</th><th>予約</th><th>来店</th><th>1人あたり費用</th></tr></thead>
+          <tbody>
+            <tr><td><b>A</b> 「ひとりの時間」がほしい日に。</td><td>14,000円</td><td>12,000</td><td>456</td><td><div class="ctr"><i style="width:76px"></i><span>3.8%</span></div></td><td>10</td><td>8</td><td><b>1,750円</b></td></tr>
+            <tr><td><b>B</b> 仕事帰りに、静かな個室で90分。</td><td>14,000円</td><td>13,200</td><td>420</td><td><div class="ctr"><i style="width:64px"></i><span>3.2%</span></div></td><td>7</td><td>6</td><td>2,333円</td></tr>
+            <tr><td><b>C</b> がんばる毎日に、リフレッシュを。</td><td>14,000円</td><td>13,200</td><td>276</td><td><div class="ctr"><i style="width:42px"></i><span>2.1%</span></div></td><td>4</td><td>3</td><td>4,667円</td></tr>
+            <tr><td><b>合計</b></td><td><b>42,000円</b></td><td><b>38,400</b></td><td><b>1,152</b></td><td><div class="ctr"><span>3.0%</span></div></td><td><b>21</b></td><td><b>17</b></td><td><b>2,471円</b></td></tr>
+          </tbody>
+        </table>
+        <table id="wkTbl" class="hide">
+          <thead><tr><th>週</th><th>費用</th><th>表示回数</th><th>クリック</th><th>予約</th><th>来店</th></tr></thead>
+          <tbody id="wkBody"></tbody>
+        </table>
+        <p class="fine">数字はすべて見本（架空）です。実際の結果を示すものでも、結果を約束するものでもありません。</p>
+      </div>
+    </section>
+
+    <!-- 5 学ぶ -->
+    <section class="step" data-s="5">
+      <div class="ttl"><span class="n">5</span><h1>反応の良い言葉を、AIが学びます<span class="tagm">見本</span></h1></div>
+      <p class="lede">どの言葉のときにクリックされやすかったかを見て、次の案に生かします。もとになるのは、お客様が実際に話した言葉です。</p>
+      <div class="learn">
+        <div class="card">
+          <h3><svg class="ico"><use href="#i-spark"/></svg>言葉ごとのクリック率（見本）</h3>
+          <div id="words"></div>
+          <p class="fine">クリック率は見本（架空）の数字です。お店や時期によって変わります。</p>
+        </div>
+        <div class="card next">
+          <span class="tg"><svg class="ico" style="width:18px;height:18px"><use href="#i-spark"/></svg>次の案（AIが作成・見本）</span>
+          <b class="c">仕事帰りに、「ひとりの時間」を。<br>完全予約制の個室で90分。</b>
+          <div><span class="pill pk">学んだ言葉：ひとりの時間</span><span class="pill pk">学んだ言葉：仕事帰り</span><span class="pill">外した言葉：リフレッシュ</span></div>
+          <p style="margin-top:12px;font-size:15.5px;color:#6B5D5A">もとになった声：お客様A「ひとりの時間って感じ」「仕事帰りに寄れるのがありがたくて」</p>
+          <div class="loop"><span>素材</span><i>→</i><span>案</span><i>→</i><span>配信</span><i>→</i><span>数字</span><i>→</i><span>言葉を学ぶ</span><i>→</i><span>次の案</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 承認 -->
+    <section class="step" data-s="6">
+      <div class="ttl"><span class="n">6</span><h1>GRANが確認して、サロンに返します<span class="tagm">見本</span></h1></div>
+      <p class="lede">AIの案は、そのまま出しません。GRANが表現と事実を確かめてから、サロンに返します。</p>
+      <div class="apv" id="apv">
+        <div class="idea"><div class="k">インスタの投稿</div><b>「ひとりの時間」を、つくりに来てください。</b><p>施術の写真 ＋ お客様Aの声（許可あり）</p>
+          <div class="acts"><button class="btn primary ap">承認して返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>承認しました</span></div></div>
+        <div class="idea"><div class="k">ホットペッパーの紹介文</div><b>一人ひとりと向き合う、完全予約制のサロン</b><p>紹介文の差し替え案</p>
+          <div class="acts"><button class="btn primary ap">承認して返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>承認しました</span></div></div>
+        <div class="idea"><div class="k">次の広告の案</div><b>仕事帰りに、「ひとりの時間」を。</b><p>広告Cと入れ替えて配信する案</p>
+          <div class="acts"><button class="btn primary ap">承認して返す</button><button class="btn ghost fx">直してほしい</button></div><div class="st"><svg class="ico"><use href="#i-check"/></svg><span>承認しました</span></div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><svg class="ico"><use href="#i-check"/></svg>GRANが確認すること（見本）</h3>
+        <div><span class="pill">効果を約束していないか</span><span class="pill">「必ず」「〇%」を使っていないか</span><span class="pill">お客様の許可があるか</span><span class="pill">本名や個人が分かる情報がないか</span><span class="pill">お店の事実と合っているか</span></div>
+      </div>
+    </section>
+
+    <!-- 7 できた -->
+    <section class="step" data-s="7">
+      <div class="ttl"><span class="n">7</span><h1>サロンに「できた」が届きます<span class="tagm">見本</span></h1></div>
+      <p class="lede">サロンのアプリに、確認ずみの下書きが届きます。</p>
+      <div class="deliver">
+        <div class="phone"><div class="screen">
+          <div class="push"><img src="icon-180.png" alt=""><div><b>おまかせマーケティング®</b><span>GRANから「できた」が届きました。インスタ1件・ホットペッパー1件・広告の新しい案1件（見本）</span></div></div>
+          <div class="h">できた下書き</div>
+          <div class="r"><img src="img/P06.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」を、つくりに来てください。</div></div><span class="nw">NEW</span></div>
+          <div class="r"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合う、完全予約制のサロン</div></div><span class="nw">NEW</span></div>
+          <div class="r"><img src="img/P33a.jpg" alt=""><div><div class="k">広告の案</div><div class="v">GRANが配信を入れ替えます</div></div><span class="nw">NEW</span></div>
+          <p class="nt">この画面は見本です。<br>自動で投稿されることはありません。</p>
+        </div></div>
+        <div class="pts">
+          <div class="it"><svg class="ico"><use href="#i-heart"/></svg><div><b>サロンがやるのは、声や写真を残すことだけ</b><span>文章づくり・広告の配信・数字の確認は、GRANとAIが受け持ちます。</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-hand"/></svg><div><b>投稿するかどうかは、サロンが決めます</b><span>自動で投稿はしません。コピーして使うか、使わないかを選べます。</span></div></div>
+          <div class="it"><svg class="ico"><use href="#i-spark"/></svg><div><b>記録が増えるほど、次の案の材料が増えます</b><span>反応の良かった言葉と、お客様の声を組み合わせて、次の案を作ります。</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 DB -->
+    <section class="step" data-s="8">
+      <div class="ttl"><span class="n">8</span><h1>この記録は、GRANのデータベースにこう入ります<span class="tagm">見本</span></h1></div>
+      <p class="lede">1回の記録が1行になります。マーケティングに使う情報だけを入れて、お店の顧客台帳やカルテとは分けて持ちます。</p>
+      <div class="db">
+        <div class="card">
+          <h3><svg class="ico"><use href="#i-db"/></svg>記録 1件分（見本）</h3>
+          <table class="rec">
+            <thead><tr><th>項目</th><th>入る値（見本）</th><th>どこで入るか</th></tr></thead>
+            <tbody>
+              <tr><td class="f">店舗</td><td>プライベートエステ みほん</td><td class="w"><span class="from gr">GRAN</span>契約時に登録</td></tr>
+              <tr><td class="f">記録日時</td><td>2026-12-02 14:32</td><td class="w"><span class="from ip">アプリ</span>自動</td></tr>
+              <tr><td class="f">素材の種類</td><td>喜びの声 ／ 施術の写真 ／ ビフォーアフター ／ お店 ／ カルテの写真</td><td class="w"><span class="from ip">アプリ</span>タップ</td></tr>
+              <tr><td class="f">使う許可</td><td>あり</td><td class="w"><span class="from ip">アプリ</span>チェック</td></tr>
+              <tr><td class="f">年代・メニュー・来店</td><td>40代 ・ フェイシャル ・ はじめて</td><td class="w"><span class="from ip">アプリ</span>タップ（おひとり分）</td></tr>
+              <tr><td class="f">文字起こし</td><td>「ひとりの時間って感じ」「仕事帰りに寄れるのがありがたくて」ほか</td><td class="w"><span class="from gr">GRAN</span>AIで文字起こし</td></tr>
+              <tr><td class="f">作った案</td><td>インスタ 2 ／ ホットペッパー 1 ／ 広告 3</td><td class="w"><span class="from gr">GRAN</span>AIが作成</td></tr>
+              <tr><td class="f">承認の状態</td><td id="dbSt">確認待ち</td><td class="w"><span class="from gr">GRAN</span>承認ボタン</td></tr>
+              <tr><td class="f">広告の数字</td><td>費用 42,000円 ／ 表示 38,400 ／ クリック 1,152 ／ 予約 21 ／ 来店 17 ／ 1人あたり 2,471円</td><td class="w"><span class="from gr">GRAN</span>広告の管理画面から週1回</td></tr>
+              <tr><td class="f">反応の良い言葉</td><td>ひとりの時間（3.8%） ／ 仕事帰り（3.2%）</td><td class="w"><span class="from gr">GRAN</span>数字から抽出</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">値はすべて見本（架空）です。</p>
+        </div>
+        <div class="cards">
+          <div class="card"><h3><svg class="ico"><use href="#i-lock"/></svg>入れないもの</h3>
+            <ul class="no"><li>お客様の本名</li><li>電話番号・メールアドレス</li><li>住所</li><li>カルテに書かれた診断や体の状態</li></ul>
+            <p class="fine">カルテの写真から使うのは、メニューと来店のきっかけだけです。</p></div>
+          <div class="card"><h3><svg class="ico"><use href="#i-shop"/></svg>お店の顧客台帳とは別です</h3>
+            <p style="font-size:16px">予約や会計、カルテの管理は、今お使いの仕組みのままです。この記録は「どんな言葉や写真が、どんなお客様に届いたか」を残すためのものです。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="pager"><button class="btn ghost" id="prev">← もどる</button><button class="btn primary" id="next">次へ →</button></div>
+<div class="making" id="making"><div><div class="ring"></div><b>AIが案をつくっています</b><small>見本の動きです</small></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* 見本用の動きだけ。通信はしない。保存もしない。 */
+(function(){
+  'use strict';
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  var N=8, cur=1;
+  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
+  var flowMap={1:0,2:0,3:1,4:2,5:3,6:4,7:5,8:5};
+  function show(n){
+    cur=Math.max(1,Math.min(N,n));
+    $$('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.s===cur)});
+    $$('#nav button').forEach(function(b){var k=+b.dataset.s;b.classList.toggle('on',k===cur);b.classList.toggle('done',k<cur)});
+    $$('#flow span').forEach(function(s,i){s.classList.toggle('on',i===flowMap[cur])});
+    $('#prev').disabled=cur===1; $('#next').textContent=cur===N?'最初へ ↺':'次へ →';
+    window.scrollTo(0,0);
+    if(cur===4) drawCharts();
+    if(cur===5) drawWords();
+  }
+  $$('#nav button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.s)})});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
+  $('#prev').addEventListener('click',function(){show(cur-1)});
+  $('#next').addEventListener('click',function(){ if(cur===N){resetAll();show(1)} else show(cur+1) });
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') $('#next').click(); if(e.key==='ArrowLeft' && cur>1) show(cur-1) });
+
+  // 波形（見本の飾り）
+  var w='';for(var i=0;i<60;i++){var h=20+Math.round(70*Math.abs(Math.sin(i*0.7)*Math.cos(i*0.23)));w+='<i style="height:'+h+'%"></i>'}
+  $('#wave').innerHTML=w;
+
+  $('#makeIdeas').addEventListener('click',function(){ $('#making').classList.add('on'); setTimeout(function(){$('#making').classList.remove('on');show(3)},1400) });
+
+  /* 見本の数字（架空）：8週間 */
+  var WK=['1週','2週','3週','4週','5週','6週','7週','8週'];
+  var D={cost:[4000,4500,5000,5000,5500,5500,6000,6500],imp:[3200,3600,4100,4300,5000,5400,6100,6700],clk:[80,95,112,121,150,166,198,230],rsv:[1,1,2,2,3,3,4,5],vis:[1,1,1,2,2,3,3,4]};
+  function nf(n){return n.toLocaleString('ja-JP')}
+  $('#wkBody').innerHTML=WK.map(function(k,i){return '<tr><td>'+k+'</td><td>'+nf(D.cost[i])+'円</td><td>'+nf(D.imp[i])+'</td><td>'+nf(D.clk[i])+'</td><td>'+D.rsv[i]+'</td><td>'+D.vis[i]+'</td></tr>'}).join('');
+  $('#wkBtn').addEventListener('click',function(){var h=$('#wkTbl').classList.toggle('hide');$('#adTbl').classList.toggle('hide',!h);this.textContent=h?'週ごとの表を見る':'広告ごとの表にもどる'});
+
+  function line(id,vals,unit){
+    var box=$('#'+id), svg=$('svg',box), tip=$('.tip',box);
+    var W=svg.clientWidth||360, H=190, L=40, R=34, T=14, B=26;
+    var max=Math.max.apply(null,vals), rough=max/4, mag=Math.pow(10,Math.floor(Math.log10(rough))), step=[1,2,5,10].map(function(m){return m*mag}).filter(function(v){return v>=rough})[0], top=Math.ceil(max/step)*step;
+    var x=function(i){return L+(W-L-R)*i/(vals.length-1)}, y=function(v){return T+(H-T-B)*(1-v/top)};
+    var g='';
+    for(var v=0;v<=top+1e-9;v+=step){ g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+nf(Math.round(v))+'</text>' }
+    WK.forEach(function(k,i){ if(i%2===0||i===vals.length-1) g+='<text class="ax" x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+k+'</text>' });
+    var p=vals.map(function(v,i){return (i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)}).join('');
+    g+='<path class="ar" d="'+p+'L'+x(vals.length-1)+','+y(0)+'L'+x(0)+','+y(0)+'Z"/>';
+    g+='<path class="ln" d="'+p+'"/>';
+    g+='<line class="cross" id="'+id+'x" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" style="opacity:0"/>';
+    g+='<circle class="dt" r="5" cx="'+x(vals.length-1)+'" cy="'+y(vals[vals.length-1])+'"/>';
+    g+='<text class="end" x="'+(x(vals.length-1)+8)+'" y="'+(y(vals[vals.length-1])+4)+'">'+nf(vals[vals.length-1])+'</text>';
+    g+='<circle class="dt" id="'+id+'h" r="6" cx="0" cy="0" style="opacity:0"/>';
+    g+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent" id="'+id+'hit"/>';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=g;
+    var hit=$('#'+id+'hit'), cx=$('#'+id+'x'), hd=$('#'+id+'h');
+    function move(ev){
+      var r=svg.getBoundingClientRect(), mx=(ev.clientX-r.left)*W/r.width;
+      var i=Math.max(0,Math.min(vals.length-1,Math.round((mx-L)/((W-L-R)/(vals.length-1)))));
+      cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.style.opacity=1;
+      hd.setAttribute('cx',x(i));hd.setAttribute('cy',y(vals[i]));hd.style.opacity=1;
+      tip.innerHTML=WK[i]+'：'+nf(vals[i])+unit+'（見本）';
+      var br=box.getBoundingClientRect();
+      tip.style.left=(r.left-br.left+x(i)*r.width/W)+'px'; tip.style.top=(r.top-br.top+y(vals[i])*r.height/H-8)+'px'; tip.classList.add('on');
+    }
+    hit.addEventListener('mousemove',move);
+    hit.addEventListener('mouseleave',function(){cx.style.opacity=0;hd.style.opacity=0;tip.classList.remove('on')});
+  }
+  function drawCharts(){ line('c1',D.imp,'回'); line('c2',D.clk,'回'); line('c3',D.rsv,'件') }
+  window.addEventListener('resize',function(){ if(cur===4) drawCharts() });
+
+  var WORDS=[['ひとりの時間',3.8],['仕事帰り',3.2],['完全予約制',2.9],['静かな個室',2.7],['リフレッシュ',2.1]];
+  function drawWords(){
+    $('#words').innerHTML=WORDS.map(function(w,i){return '<div class="word'+(i===WORDS.length-1?' low':'')+'"><b>'+w[0]+'</b><div class="tr"><i style="width:0"></i></div><span>'+w[1].toFixed(1)+'%</span></div>'}).join('');
+    setTimeout(function(){ $$('#words .tr i').forEach(function(e,i){e.style.width=(WORDS[i][1]/4*100)+'%'}) },60);
+  }
+
+  // 承認（見本）
+  function apvCheck(){
+    var all=$$('#apv .idea'), done=all.filter(function(e){return e.classList.contains('ok')||e.classList.contains('fix')}).length, ok=all.filter(function(e){return e.classList.contains('ok')}).length;
+    $('#dbSt').textContent= ok===all.length ? '承認ずみ（サロンに返しました）' : (done? '確認中（'+ok+'/'+all.length+' 承認）':'確認待ち');
+    if(done===all.length) toast('サロンに返しました（見本）。次へ進むと、サロン側の画面です');
+  }
+  $$('#apv .idea').forEach(function(c){
+    $('.ap',c).addEventListener('click',function(){c.classList.add('ok');apvCheck()});
+    $('.fx',c).addEventListener('click',function(){c.classList.add('fix');$('.st span',c).textContent='直しの依頼を記録しました（見本）';apvCheck()});
+  });
+  function resetAll(){ $$('#apv .idea').forEach(function(c){c.classList.remove('ok','fix');$('.st span',c).textContent='承認しました'}); $('#dbSt').textContent='確認待ち' }
+
+  show(1);
+  window.__gran={show:show};
+})();
+</script>
+</body>
+</html>

@@ -28,11 +28,11 @@
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;min-height:100%}
 body{
-  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
   color:var(--ink); background:var(--bg); font-size:17px; line-height:1.7; font-weight:500;
   -webkit-font-smoothing:antialiased; touch-action:manipulation; overscroll-behavior-y:none;
 }
-button,label.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,label.btn,label.mini{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 img{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
 .ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -42,35 +42,63 @@ h1,h2,h3,p{margin:0}
   padding:calc(14px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
 .app::before,.app::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
 .app::before{width:340px;height:340px;right:-150px;top:-130px;background:#F9DCE5;opacity:.8}
-.app::after{width:300px;height:300px;left:-160px;top:380px;background:#F1E3CF;opacity:.8}
+.app::after{width:300px;height:300px;left:-160px;top:420px;background:#F1E3CF;opacity:.8}
 .view{display:none;position:relative;z-index:1}
 .view.on{display:block}
 
 .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .brand{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--sub);line-height:1.3}
 .brand b{display:block;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:.01em}
-.sample{margin-left:auto;font-size:12px;font-weight:700;color:var(--sub);background:var(--beige);border-radius:99px;padding:3px 11px;flex:none}
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:60% 20%;border:2px solid #fff;box-shadow:var(--shadow-s)}
-.hello{font-size:24px;font-weight:900;line-height:1.4;margin:2px 0 12px}
-.hello small{display:block;font-size:13.5px;font-weight:500;color:var(--sub);margin-bottom:2px}
+.sample{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--pink);background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:99px;padding:3px 11px;flex:none}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:60% 20%;border:2px solid #fff;box-shadow:var(--shadow-s)}
+.hello{font-size:25px;font-weight:900;line-height:1.4;margin:2px 0 12px}
+.hello small{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:2px}
 
-.today{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
-.today .ph{position:relative;height:128px}
-.today .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+/* カレンダー */
+.cal{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:14px 14px 12px;position:relative;overflow:hidden}
+.cal::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--pink-soft)}
+.cal .mh{display:flex;align-items:baseline;gap:8px;position:relative;margin:0 4px 8px}
+.cal .mh b{font-size:21px;font-weight:900}
+.cal .mh span{font-size:13px;color:var(--sub);font-weight:700}
+.cal .mh i{margin-left:auto;font-style:normal;font-size:12px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:4px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;position:relative;text-align:center}
+.grid7 .w{font-size:11.5px;font-weight:900;color:var(--faint);padding-bottom:2px}
+.grid7 .w.su{color:#D6336C}.grid7 .w.sa{color:#5A7FB0}
+.grid7 .d{height:36px;border-radius:12px;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:var(--ink)}
+.grid7 .d.x{color:transparent}
+.grid7 .d.past{color:var(--faint)}
+.grid7 .d.today{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 6px 14px rgba(214,51,108,.30)}
+.grid7 .d .h{font-size:9px;line-height:1;height:9px;color:var(--pink)}
+.grid7 .d.today .h{color:#fff}
+
+/* 今日の数字 */
+.nums{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;margin-top:10px}
+.nb{background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 8px 9px;text-align:center}
+.nb .k{font-size:12.5px;font-weight:900;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:4px}
+.nb .k .ico{width:16px;height:16px;color:var(--pink)}
+.nb .v{font-size:27px;font-weight:900;line-height:1.25;white-space:nowrap}
+.nb .v small{font-size:13px;font-weight:700;margin-left:1px}
+.numnote{font-size:12px;color:var(--faint);text-align:right;margin:4px 4px 0}
+
+.today{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.today .ph{position:relative;height:120px}
+.today .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .today .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.94) 100%)}
 .tag{position:absolute;left:16px;top:14px;z-index:1;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;padding:5px 13px;border-radius:99px;box-shadow:var(--shadow-s)}
-.today .body{padding:2px 20px 20px}
-.today h2{font-size:25px;font-weight:900;line-height:1.45}
-.today p{color:var(--sub);font-size:15px;margin:4px 0 14px}
+.today .body{padding:2px 20px 18px}
+.today h2{font-size:24px;font-weight:900;line-height:1.45}
+.today p{color:var(--sub);font-size:15.5px;margin:4px 0 14px}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:20px;font-weight:900;font-size:20px;letter-spacing:.03em;text-align:center}
-.btn:active{transform:scale(.98)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:22px;font-weight:900;font-size:20px;letter-spacing:.03em;text-align:center}
+.btn:active,.mini:active,.chip:active{transform:scale(.98)}
 .btn.primary{color:#fff;background:linear-gradient(135deg,var(--pink2),var(--pink));box-shadow:0 10px 22px rgba(214,51,108,.30), inset 0 1px 0 rgba(255,255,255,.35)}
 .btn.ghost{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow-s);font-size:17px;min-height:58px}
-.btn.plain{font-size:15.5px;min-height:50px;color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.btn[disabled]{opacity:.45}
+.btn.plain{font-size:15.5px;min-height:48px;color:var(--sub);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mini,label.mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:70px;border-radius:20px;background:var(--bg);border:1.5px solid var(--line);font-size:15.5px;font-weight:900;text-align:center}
+.mini .ico,label.mini .ico{width:24px;height:24px;color:var(--pink)}
 
-.sec{font-size:14px;font-weight:900;color:var(--sub);margin:16px 2px 7px}
+.sec{font-size:14.5px;font-weight:900;color:var(--sub);margin:18px 2px 7px}
 .stock{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:20px;box-shadow:var(--shadow-s);padding:10px 16px}
 .stock .num{font-size:38px;font-weight:900;line-height:1;white-space:nowrap;flex:none}
 .stock .num small{font-size:14px;font-weight:700;margin-left:2px}
@@ -85,48 +113,76 @@ h1,h2,h3,p{margin:0}
 .head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
 .back{width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-s);display:grid;place-items:center;flex:none}
 .head h1{font-size:24px;font-weight:900}
-.card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow-s);padding:14px}
+.card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow-s);padding:14px}
 .shot{position:relative;border-radius:16px;overflow:hidden;background:var(--beige);aspect-ratio:4/3}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot span{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);font-size:13px;font-weight:900;border-radius:99px;padding:4px 12px}
-.q{font-size:16px;font-weight:900;margin:16px 2px 8px}
-.q small{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:5px;min-height:50px;padding:0 12px;border-radius:99px;white-space:nowrap;background:var(--paper);border:1.5px solid var(--line);font-size:15px;font-weight:700;box-shadow:var(--shadow-s)}
+.nophoto{font-size:14.5px;color:var(--sub);text-align:center;padding:4px 0 2px}
+.q{font-size:17px;font-weight:900;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+.q .ico{color:var(--pink)}
+.q small{font-weight:500;color:var(--sub);font-size:13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:50px;padding:0 14px;border-radius:99px;white-space:nowrap;background:var(--paper);border:1.5px solid var(--line);font-size:15.5px;font-weight:700;box-shadow:var(--shadow-s)}
 .chip .ico{width:18px;height:18px}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink);font-weight:900}
 
+/* 録音 */
+.reccard{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:16px 16px 14px}
 .voice{display:flex;align-items:center;gap:14px}
-.mic{width:68px;height:68px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow);position:relative}
-.mic .ico{width:28px;height:28px}
-.mic .sq{display:none;width:22px;height:22px;border-radius:6px;background:#fff}
-.mic.rec{background:var(--ink);border-color:var(--ink)}
+.mic{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 10px 22px rgba(214,51,108,.30);position:relative}
+.mic .ico{width:32px;height:32px}
+.mic .sq{display:none;width:24px;height:24px;border-radius:7px;background:#fff}
+.mic.rec{background:var(--ink)}
 .mic.rec .ico{display:none}.mic.rec .sq{display:block}
-.mic.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--beige2);animation:pulse 1.2s ease-out infinite}
+.mic.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--pink-line);animation:pulse 1.2s ease-out infinite}
 @keyframes pulse{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
 .vtxt{font-size:14px;color:var(--sub);line-height:1.55}
-.vtxt b{display:block;font-size:17.5px;color:var(--ink);font-weight:900}
+.vtxt b{display:block;font-size:18px;color:var(--ink);font-weight:900}
+.timer{display:none;margin-top:12px;text-align:center}
+.timer.on{display:block}
+.timer .t{font-size:56px;font-weight:900;line-height:1.05;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.timer .lim{font-size:13.5px;font-weight:700;color:var(--sub)}
+.bar{height:10px;border-radius:99px;background:var(--beige);overflow:hidden;margin:8px 4px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink2),var(--pink));border-radius:99px;transition:width .3s}
+.timer.warn .t{color:var(--pink)}
+.keep{display:flex;gap:8px;align-items:flex-start;background:var(--pink-soft);border-radius:16px;padding:10px 12px;margin-top:12px;font-size:14px;font-weight:700;line-height:1.55;text-align:left}
+.keep .ico{color:var(--pink);width:20px;height:20px;margin-top:1px}
+.alert{display:none;margin-top:10px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 12px;font-size:15px;font-weight:900;text-align:center}
+.alert.on{display:block}
+.recmsg{display:none;margin-top:10px;background:var(--beige);border-radius:16px;padding:10px 12px;font-size:14.5px;font-weight:700;line-height:1.6}
+.recmsg.on{display:block}
 .memo{margin-top:12px;background:var(--bg);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px}
 .play{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
 .play svg{width:22px;height:22px;fill:#fff}
 .memo .w{flex:1;font-size:14px;font-weight:700;color:var(--sub);line-height:1.5}
 .memo .w b{display:block;font-size:16px;color:var(--ink);font-weight:900}
 .redo{font-size:14px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:12px 4px}
-.ok{display:flex;align-items:flex-start;gap:12px;margin-top:14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:13px 14px;text-align:left;width:100%}
+
+/* このお客様のこと */
+.who{background:var(--paper);border-radius:24px;box-shadow:var(--shadow-s);padding:14px 14px 16px;border:1.5px dashed var(--pink-line)}
+.who .lead{font-size:14.5px;font-weight:700;line-height:1.6;color:var(--ink);display:flex;gap:8px}
+.who .lead .ico{color:var(--pink);margin-top:2px}
+.who .lead small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
+.who .k{font-size:13.5px;font-weight:900;color:var(--sub);margin:12px 2px 6px}
+.who .chip{min-height:46px;font-size:15px;padding:0 13px;box-shadow:none}
+
+.ok{display:flex;align-items:flex-start;gap:12px;margin-top:16px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:13px 14px;text-align:left;width:100%}
 .box{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--beige2);background:#fff;flex:none;display:grid;place-items:center;margin-top:1px}
-.ok.on .box{background:var(--ink);border-color:var(--ink)}
+.ok.on .box{background:var(--pink);border-color:var(--pink)}
 .box svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .ok.on .box svg{opacity:1}
 .ok b{display:block;font-size:16px;font-weight:900;line-height:1.5}
 .ok span span{font-size:13.5px;color:var(--sub);line-height:1.55;display:block}
 .go{margin-top:16px}
 
-.done{text-align:center;padding:0 0 12px;position:relative}
+.done{text-align:center;padding:0 0 10px;position:relative}
 .badge{width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--pink2),var(--pink));box-shadow:0 0 0 8px var(--pink-soft),0 12px 26px rgba(214,51,108,.28)}
 .badge svg{width:28px;height:28px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .done h1{font-size:23px;font-weight:900;line-height:1.45}
 .done p{font-size:14.5px;color:var(--sub);margin-top:3px}
+.got{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 14px}
+.got span{font-size:13.5px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
 .seg{display:flex;gap:6px;background:var(--beige);border-radius:18px;padding:5px;margin-bottom:12px}
 .seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;font-size:16px;font-weight:700;color:var(--sub);white-space:nowrap}
 .seg button .ico{width:18px;height:18px}
@@ -148,7 +204,7 @@ h1,h2,h3,p{margin:0}
 .txt p{font-size:16.5px;line-height:1.8}
 .txt p span{display:block;margin-bottom:8px}
 .txt .hash{color:var(--sub);font-size:14.5px}
-.mihon{display:inline-block;font-size:12px;font-weight:700;color:var(--sub);background:var(--beige);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.mihon{display:inline-block;font-size:12px;font-weight:700;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:2px}
 .acts{display:grid;gap:10px;margin-top:14px}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--sub);line-height:1.65;margin-top:14px;padding:0 4px}
 .note .ico{width:20px;height:20px;margin-top:1px}
@@ -171,11 +227,18 @@ h1,h2,h3,p{margin:0}
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6h14v10H10l-4 3.500V16H5z"/></symbol>
     <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10l1.500-5h13L20 10"/><path d="M5.500 10v9h13v-9"/></symbol>
     <symbol id="i-ba" viewBox="0 0 24 24"><rect x="3.500" y="6" width="7" height="12" rx="2"/><rect x="13.500" y="6" width="7" height="12" rx="2"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="M5 17l4.500-4 3 2.500L16 12l3 3"/></symbol>
+    <symbol id="i-karte" viewBox="0 0 24 24"><rect x="5.500" y="4" width="13" height="16.500" rx="2.500"/><path d="M9 4v-.5h6V4"/><path d="M8.500 10h7M8.500 13.500h7M8.500 17h4"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.500h7l4 4V20.500H7z"/><path d="M10 12h5M10 15.500h5"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v4.500"/><path d="M12 15.700v.2"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7"/><path d="M6.500 10v9h11v-9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500s-7-4.300-7-9.300A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.200c0 5-7 9.300-7 9.300z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 19.500a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4l2.200 4.800 5.100.6-3.800 3.500 1 5.100L12 15.500 7.500 18l1-5.100L4.700 9.400l5.100-.6z"/></symbol>
+    <symbol id="i-yen" viewBox="0 0 24 24"><path d="M7 5l5 7 5-7M12 12v8M8 13.500h8M8 17h8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
   </defs>
 </svg>
 
@@ -193,12 +256,28 @@ h1,h2,h3,p{margin:0}
     </div>
     <h1 class="hello"><small>プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
 
+    <div class="cal" aria-label="今月のカレンダー">
+      <div class="mh"><b id="calM">12月</b><span id="calY">2026</span><i><svg class="ico" style="width:14px;height:14px;color:#D6336C"><use href="#i-heart"/></svg>声や写真を残した日（見本）</i></div>
+      <div class="grid7" id="calG"></div>
+    </div>
+
+    <div class="nums">
+      <div class="nb"><div class="k"><svg class="ico"><use href="#i-user"/></svg>今日の来店</div><div class="v">6<small>人</small></div></div>
+      <div class="nb"><div class="k"><svg class="ico"><use href="#i-new"/></svg>新規</div><div class="v">2<small>人</small></div></div>
+      <div class="nb"><div class="k"><svg class="ico"><use href="#i-yen"/></svg>今日の売上</div><div class="v">72,600<small>円</small></div></div>
+    </div>
+    <p class="numnote">数字はすべて見本（架空）です。入力はいりません。</p>
+
     <article class="today">
-      <div class="ph"><span class="tag">今日やること</span><img src="img/P06.jpg" alt=""></div>
+      <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt=""></div>
       <div class="body">
-        <h2>今日の施術のあと、<br>写真を1枚残す</h2>
-        <p>撮るだけで大丈夫です。30秒ほどで終わります。</p>
-        <label class="btn primary" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を残す</label>
+        <h2>今日のお客様の、<br>喜びの声を記録します</h2>
+        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真やカルテも一緒に残せます。</p>
+        <button type="button" class="btn primary" id="startVoice"><svg class="ico"><use href="#i-mic"/></svg>声を記録する</button>
+        <div class="two">
+          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を撮る</label>
+          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを撮る</label>
+        </div>
         <button type="button" class="btn plain" id="useSample">見本の写真で試す</button>
       </div>
     </article>
@@ -206,39 +285,34 @@ h1,h2,h3,p{margin:0}
     <div class="sec">たまった素材</div>
     <div class="stock">
       <div class="num">24<small>こ</small></div>
-      <div class="lbl"><b>あなたのサロンの素材</b>写真・会話・ビフォーアフター</div>
+      <div class="lbl"><b>あなたのサロンの素材（見本）</b>喜びの声・写真・ビフォーアフター・お店・カルテ</div>
     </div>
     <div class="sec">最近できた下書き</div>
-    <div class="rowx"><img src="img/sample.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">鏡を見るのが、楽しみになる。</div></div></div>
+    <div class="rowx"><img src="img/sample.jpg" alt=""><div><div class="k">インスタの投稿</div><div class="v">「ひとりの時間」をつくる90分</div></div></div>
     <div class="rowx"><img src="img/P25.jpg" alt=""><div><div class="k">ホットペッパーの文章</div><div class="v">一人ひとりと向き合うサロン</div></div></div>
-    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>撮った写真と声は、どこにも送りません。保存もしません。</p>
+    <p class="fine">この画面は見本です。店名・数字・文章は、すべて架空のものです。<br>写真と声は、どこにも送りません。保存もしません。<br>画面の版：2026-12-01（v3）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
   <section class="view" id="v-nokosu">
     <div class="head">
       <button type="button" class="back" id="back1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
-      <h1>残す</h1><span class="sample">見本</span>
+      <h1>記録する</h1><span class="sample">見本</span>
     </div>
 
-    <div class="card">
-      <div class="shot"><span>いま撮った写真</span><img class="myphoto" src="img/sample.jpg" alt=""></div>
-      <label class="btn plain" for="cam" role="button">撮りなおす</label>
-    </div>
-
-    <div class="q">これは、どの素材ですか？</div>
-    <div class="chips" id="kinds">
-      <button type="button" class="chip on"><svg class="ico"><use href="#i-ba"/></svg>ビフォーアフター</button>
-      <button type="button" class="chip"><svg class="ico"><use href="#i-chat"/></svg>会話</button>
-      <button type="button" class="chip"><svg class="ico"><use href="#i-shop"/></svg>お店</button>
-    </div>
-
-    <div class="q">声を残す<small>なくても大丈夫です</small></div>
-    <div class="card">
+    <div class="reccard">
       <div class="voice">
-        <button type="button" class="mic" id="mic" aria-label="声を残す"><svg class="ico"><use href="#i-mic"/></svg><i class="sq"></i></button>
-        <div class="vtxt"><b id="micT">声を残す</b><span id="micS">押して、お客様の様子をそのまま話してください。</span></div>
+        <button type="button" class="mic" id="mic" aria-label="録音する"><svg class="ico"><use href="#i-mic"/></svg><i class="sq"></i></button>
+        <div class="vtxt"><b id="micT">喜びの声を録音する</b><span id="micS">押すと録音が始まります。施術中の会話も、そのまま残せます（60分まで）。</span></div>
       </div>
+      <div class="timer" id="timer">
+        <div class="t" id="tNow">0:00</div>
+        <div class="lim">録音できるのは 60:00 まで</div>
+        <div class="bar"><i id="tBar"></i></div>
+        <div class="keep" id="keep"><svg class="ico"><use href="#i-sun"/></svg><span id="keepT">録音中は、画面を消さないでください。ほかのアプリに切り替えると、録音は止まります。</span></div>
+        <div class="alert" id="alert"></div>
+      </div>
+      <div class="recmsg" id="recMsg"></div>
       <div class="memo hide" id="memo">
         <button type="button" class="play" id="play" aria-label="再生する"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5.500v13l11-6.500z"/></svg></button>
         <div class="w"><b id="playT">再生する</b><span id="dur">0:00</span></div>
@@ -246,9 +320,44 @@ h1,h2,h3,p{margin:0}
       </div>
     </div>
 
+    <div class="q"><svg class="ico"><use href="#i-photo"/></svg>写真も残す<small>なくても大丈夫です</small></div>
+    <div class="card">
+      <div id="hasPhoto" class="hide">
+        <div class="shot"><span>いま撮った写真</span><img class="myphoto" src="img/sample.jpg" alt=""></div>
+        <label class="btn plain" for="cam" role="button">撮りなおす</label>
+      </div>
+      <div id="noPhoto">
+        <p class="nophoto">施術の写真、ビフォーアフター、お店、カルテの写真を残せます。</p>
+        <div class="two">
+          <label class="mini" for="cam" role="button"><svg class="ico"><use href="#i-cam"/></svg>写真を撮る</label>
+          <button type="button" class="mini" id="useSample2"><svg class="ico"><use href="#i-photo"/></svg>見本の写真</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">残したものは、どれですか？<small>いくつでも</small></div>
+    <div class="chips" id="kinds">
+      <button type="button" class="chip" data-k="voice"><svg class="ico"><use href="#i-chat"/></svg>喜びの声</button>
+      <button type="button" class="chip" data-k="photo"><svg class="ico"><use href="#i-photo"/></svg>施術の写真</button>
+      <button type="button" class="chip" data-k="ba"><svg class="ico"><use href="#i-ba"/></svg>ビフォーアフター</button>
+      <button type="button" class="chip" data-k="shop"><svg class="ico"><use href="#i-shop"/></svg>お店</button>
+      <button type="button" class="chip" data-k="karte"><svg class="ico"><use href="#i-karte"/></svg>カルテの写真</button>
+    </div>
+
+    <div class="q"><svg class="ico"><use href="#i-heart"/></svg>このお客様のこと<small>タップだけ</small></div>
+    <div class="who">
+      <div class="lead"><svg class="ico"><use href="#i-heart"/></svg><span>記録するほど、あなたのサロンに合うお客様に届く広告を、つくりやすくなります。<small>このお客様おひとり分だけです。お名前や連絡先は入れません。</small></span></div>
+      <div class="k">年代</div>
+      <div class="chips one" id="age"><button type="button" class="chip">20代</button><button type="button" class="chip">30代</button><button type="button" class="chip">40代</button><button type="button" class="chip">50代</button><button type="button" class="chip">60代〜</button></div>
+      <div class="k">メニュー</div>
+      <div class="chips one" id="menu"><button type="button" class="chip">フェイシャル</button><button type="button" class="chip">ボディ</button><button type="button" class="chip">ヘッドスパ</button><button type="button" class="chip">ブライダル</button><button type="button" class="chip">そのほか</button></div>
+      <div class="k">ご来店</div>
+      <div class="chips one" id="visit"><button type="button" class="chip">はじめて</button><button type="button" class="chip">2回目以上</button></div>
+    </div>
+
     <button type="button" class="ok on" id="ok">
       <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
-      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった写真と会話だけを、残してください。</span></span>
+      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった声・写真・カルテだけを、残してください。</span></span>
     </button>
 
     <div class="go"><button type="button" class="btn primary" id="save">これで残す</button></div>
@@ -257,14 +366,15 @@ h1,h2,h3,p{margin:0}
   <!-- ===== 画面3：できた ===== -->
   <section class="view" id="v-dekita">
     <div class="head">
-      <button type="button" class="back" id="back2" aria-label="残すにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <button type="button" class="back" id="back2" aria-label="記録にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>使う</h1><span class="sample">見本</span>
     </div>
     <div class="done">
       <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-      <h1>下書きができました</h1>
-      <p>写真は、いま撮ったものです。文章は見本です。</p>
+      <h1>記録できました。<br>下書きもできています</h1>
+      <p>このデモでは、どこにも送っていません。文章は見本です。</p>
     </div>
+    <div class="got" id="got"></div>
 
     <div class="seg">
       <button type="button" class="on" id="tabIg"><svg class="ico"><use href="#i-insta"/></svg>インスタ</button>
@@ -275,24 +385,24 @@ h1,h2,h3,p{margin:0}
       <div class="art">
         <span class="hint">画像の案</span>
         <img class="myphoto" src="img/sample.jpg" alt="">
-        <div class="cap"><b>鏡を見るのが、<br>楽しみになる。</b><small>プライベートエステ みほん</small></div>
+        <div class="cap"><b>「ひとりの時間」を、<br>つくりに来てください。</b><small>プライベートエステ みほん</small></div>
       </div>
       <div class="txt">
         <div class="k">見出し</div>
-        <h3>鏡を見るのが、楽しみになるフェイシャル<span class="mihon">見本</span></h3>
+        <h3>仕事帰りに、静かな個室で90分<span class="mihon">見本</span></h3>
         <div class="k">本文</div>
-        <p id="igText"><span>「顔が明るくなった」<br>鏡の前で、そう言って笑ってくださいました。</span><span>施術のあと、いちばんうれしい瞬間です。お一人ずつ、今日のお肌を見ながら進めています。</span><span>ご予約は、プロフィールのリンクからどうぞ。</span></p>
+        <p id="igText"><span>「ここ、すごく静かで落ち着きますね。ひとりの時間って感じ」<br>施術のあと、そう言ってくださいました。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めています。</span><span>ご予約は、プロフィールのリンクからどうぞ。</span></p>
         <p class="hash">#プライベートエステ #フェイシャル #完全予約制</p>
       </div>
     </article>
 
     <article class="post hide" id="pHp">
-      <div class="hpph"><img class="myphoto" src="img/sample.jpg" alt=""><div>いま撮った写真を、<br>掲載ページにも使えます。</div></div>
+      <div class="hpph"><img class="myphoto" src="img/sample.jpg" alt=""><div>残した写真を、<br>掲載ページにも使えます。</div></div>
       <div class="txt">
         <div class="k">キャッチ</div>
         <h3>一人ひとりと向き合う、完全予約制のサロン<span class="mihon">見本</span></h3>
         <div class="k">紹介文</div>
-        <p id="hpText"><span>施術のあと、鏡を見て「顔が明るくなった」と笑ってくださるお客様がいらっしゃいます。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。</span><span>はじめての方も、気になることをゆっくりお聞きします。</span></p>
+        <p id="hpText"><span>「ひとりの時間って感じ」と、施術のあとに話してくださるお客様がいらっしゃいます。</span><span>当サロンは完全予約制です。お一人ずつ、その日のお肌を見ながら進めます。</span><span>はじめての方も、気になることをゆっくりお聞きします。</span></p>
       </div>
     </article>
 
@@ -300,7 +410,7 @@ h1,h2,h3,p{margin:0}
       <button type="button" class="btn primary" id="copy"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>
       <button type="button" class="btn ghost" id="again"><svg class="ico"><use href="#i-home"/></svg>最初にもどる</button>
     </div>
-    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。</span></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。最初にもどると、写真と声は消えます。</span></div>
   </section>
 
   <div class="making" id="making"><div><div class="ring"></div><b>下書きをつくっています</b></div></div>
@@ -314,16 +424,43 @@ h1,h2,h3,p{margin:0}
   function $(s){return document.querySelector(s)}
   function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
   var SAMPLE='img/sample.jpg';
-  var st={photoUrl:null, voiceUrl:null, rec:null, stream:null, chunks:[], t0:0, tick:null, secs:0, audio:null, limit:null};
+  var MAX_MS=60*60*1000;          // 録音の上限：60分
+  var SLICE_MS=5000;              // 5秒ごとにデータを受け取る（長時間でも最後にまとめて失うことを防ぐ）
+  var st={photoUrl:null, hasPhoto:false, voiceUrl:null, rec:null, stream:null, chunks:[], t0:0, tick:null, secs:0, audio:null,
+          limit:null, warned:{}, lock:null, stopReason:'', nextKind:'photo'};
 
-  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
+  function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},ms||2400)}
   function go(name){
     $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+name)});
     window.scrollTo(0,0);
     document.body.setAttribute('data-view',name);
   }
   function on(sel,fn){var e=$(sel); if(e) e.addEventListener('click',function(ev){try{fn.call(e,ev)}catch(err){toast('うまく動きませんでした。もう一度押してください')}})}
-  function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+  function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+
+  /* ---------- カレンダー（見本） ---------- */
+  function drawCal(){
+    var now=new Date(), y=now.getFullYear(), m=now.getMonth(), td=now.getDate();
+    var first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+    $('#calM').textContent=(m+1)+'月'; $('#calY').textContent=y;
+    var h='', w=['日','月','火','水','木','金','土'];
+    w.forEach(function(x,i){h+='<div class="w'+(i===0?' su':i===6?' sa':'')+'">'+x+'</div>'});
+    for(var i=0;i<first;i++) h+='<div class="d x">.</div>';
+    for(var d=1;d<=last;d++){
+      var past=d<td, mark=(past && (d*7)%3!==0) || d===td;   // 見本の印（架空）
+      h+='<div class="d'+(d===td?' today':past?' past':'')+'">'+d+'<span class="h">'+(mark?'♥':'')+'</span></div>';
+    }
+    $('#calG').innerHTML=h;
+  }
+  drawCal();
+
+  /* ---------- 素材の種類 ---------- */
+  function setKind(k,val){ var c=$('#kinds .chip[data-k="'+k+'"]'); if(c) c.classList.toggle('on',val!==false) }
+  $$('#kinds .chip').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
+  $$('.chips.one').forEach(function(g){
+    var cs=Array.prototype.slice.call(g.querySelectorAll('.chip'));
+    cs.forEach(function(c){c.addEventListener('click',function(){var was=c.classList.contains('on');cs.forEach(function(x){x.classList.remove('on')});if(!was)c.classList.add('on')})});
+  });
 
   /* ---------- 写真 ---------- */
   function setPhoto(url){
@@ -331,64 +468,107 @@ h1,h2,h3,p{margin:0}
     st.photoUrl=(url===SAMPLE)?null:url;
     $$('.myphoto').forEach(function(i){i.src=url});
   }
+  function showPhoto(has){ st.hasPhoto=has; $('#hasPhoto').classList.toggle('hide',!has); $('#noPhoto').classList.toggle('hide',has) }
+  $('#shoot').addEventListener('click',function(){st.nextKind='photo'});
+  $('#shootKarte').addEventListener('click',function(){st.nextKind='karte'});
   $('#cam').addEventListener('change',function(){
     var f=this.files&&this.files[0];
     this.value='';
     if(!f){return}
     if(f.type && f.type.indexOf('image/')!==0){toast('写真を選んでください');return}
-    setPhoto(URL.createObjectURL(f));
+    setPhoto(URL.createObjectURL(f)); showPhoto(true); setKind(st.nextKind); st.nextKind='photo';
     go('nokosu');
   });
-  on('#useSample',function(){setPhoto(SAMPLE);go('nokosu')});
+  on('#useSample',function(){setPhoto(SAMPLE);showPhoto(true);setKind('photo');go('nokosu')});
+  on('#useSample2',function(){setPhoto(SAMPLE);showPhoto(true);setKind('photo')});
+  on('#startVoice',function(){setKind('voice');go('nokosu');startRec()});
 
   /* ---------- 声 ---------- */
   function voiceIdle(){
     $('#mic').classList.remove('rec');
-    $('#micT').textContent= st.voiceUrl ? '声を残しました' : '声を残す';
-    $('#micS').textContent= st.voiceUrl ? '下の ▶ で、いま録った声を聞けます。' : '押して、お客様の様子をそのまま話してください。';
+    $('#timer').classList.remove('on','warn');
+    $('#alert').classList.remove('on');
+    $('#micT').textContent= st.voiceUrl ? '声を記録しました' : '喜びの声を録音する';
+    $('#micS').textContent= st.voiceUrl ? '下の ▶ で、いま録った声を聞けます。' : '押すと録音が始まります。施術中の会話も、そのまま残せます（60分まで）。';
     $('#memo').classList.toggle('hide',!st.voiceUrl);
   }
-  function stopTracks(){ if(st.stream){st.stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}}); st.stream=null} }
+  function msg(t){ var e=$('#recMsg'); e.textContent=t||''; e.classList.toggle('on',!!t) }
+  function stopTracks(){ if(st.stream){st.stream.getTracks().forEach(function(t){try{t.onended=null;t.stop()}catch(e){}}); st.stream=null} }
   function stopPlay(){ if(st.audio){try{st.audio.pause()}catch(e){}} $('#playT').textContent='再生する'; $('#playIco').innerHTML='<path d="M8 5.500v13l11-6.500z"/>' }
   function clearVoice(){
     stopPlay(); st.audio=null;
     if(st.voiceUrl){try{URL.revokeObjectURL(st.voiceUrl)}catch(e){}} st.voiceUrl=null; st.secs=0;
   }
+  // 画面が消えないようにする（対応している端末だけ）
+  function lockOn(){
+    try{
+      if(navigator.wakeLock && navigator.wakeLock.request){
+        navigator.wakeLock.request('screen').then(function(l){ st.lock=l; $('#keepT').textContent='画面が消えないようにしています。ほかのアプリに切り替えると、録音は止まります。' })
+          .catch(function(){ $('#keepT').textContent='録音中は、画面を消さないでください。ときどき画面にふれてください。ほかのアプリに切り替えると、録音は止まります。' });
+      }else{ $('#keepT').textContent='録音中は、画面を消さないでください。ときどき画面にふれてください。ほかのアプリに切り替えると、録音は止まります。' }
+    }catch(e){}
+  }
+  function lockOff(){ if(st.lock){ try{st.lock.release()}catch(e){} st.lock=null } }
+  function onTick(){
+    var ms=Date.now()-st.t0, left=MAX_MS-ms;
+    $('#tNow').textContent=fmt(ms/1000);
+    $('#tBar').style.width=Math.min(100,ms/MAX_MS*100)+'%';
+    var a=$('#alert');
+    if(left<=10000){ $('#timer').classList.add('warn'); a.textContent='あと'+Math.max(0,Math.ceil(left/1000))+'秒で、録音が止まります'; a.classList.add('on'); if(!st.warned.s10){st.warned.s10=1;toast('あと10秒で、録音が止まります')} }
+    else if(left<=60000){ $('#timer').classList.add('warn'); a.textContent='あと1分で、録音が止まります（上限60分）'; a.classList.add('on'); if(!st.warned.m1){st.warned.m1=1;toast('あと1分で、録音が止まります')} }
+    else if(left<=300000){ if(!st.warned.m5){st.warned.m5=1;toast('あと5分で、録音が止まります')} }
+    if(ms>=MAX_MS) stopRec('60分になったので、録音を止めました。ここまでの声は残っています。');
+  }
   function startRec(){
+    msg('');
     if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || typeof MediaRecorder==='undefined'){
       toast('この開き方では、マイクが使えません'); return;
     }
+    if(st.rec) return;
     clearVoice(); voiceIdle();
     $('#micT').textContent='マイクを準備しています…';
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      st.stream=stream; st.chunks=[];
-      var types=['audio/mp4','audio/webm;codecs=opus','audio/webm'], opt;
-      for(var i=0;i<types.length;i++){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])){opt={mimeType:types[i]};break} }
-      var rec; try{rec=opt?new MediaRecorder(stream,opt):new MediaRecorder(stream)}catch(e){rec=new MediaRecorder(stream)}
+      st.stream=stream; st.chunks=[]; st.warned={}; st.stopReason=''; st.discard=false;
+      var types=['audio/mp4','audio/webm;codecs=opus','audio/webm'], mt=null;
+      for(var i=0;i<types.length;i++){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])){mt=types[i];break} }
+      var rec, opt={audioBitsPerSecond:64000}; if(mt) opt.mimeType=mt;   // 64kbps：60分で約29MB
+      try{rec=new MediaRecorder(stream,opt)}catch(e){ try{rec=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream)}catch(e2){rec=new MediaRecorder(stream)} }
       st.rec=rec;
       rec.ondataavailable=function(e){ if(e.data && e.data.size) st.chunks.push(e.data) };
+      rec.onerror=function(){ stopRec('録音中に問題が起きたので、止めました。ここまでの声は残っています。') };
       rec.onstop=function(){
-        clearInterval(st.tick); clearTimeout(st.limit);
+        clearInterval(st.tick); lockOff();
         st.secs=(Date.now()-st.t0)/1000;
         stopTracks();
-        var blob=new Blob(st.chunks,{type:rec.mimeType||'audio/mp4'}); st.chunks=[]; st.rec=null;
-        if(blob.size>0){ st.voiceUrl=URL.createObjectURL(blob); $('#dur').textContent=fmt(st.secs) }
+        var blob=new Blob(st.chunks,{type:rec.mimeType||mt||'audio/mp4'}); st.chunks=[]; st.rec=null;
+        if(st.discard){ st.discard=false; voiceIdle(); return }   // 最初にもどる・閉じたときは捨てる
+        if(blob.size>0){ st.voiceUrl=URL.createObjectURL(blob); $('#dur').textContent=fmt(st.secs)+'（約'+Math.max(0.1,blob.size/1048576).toFixed(1)+'MB・この画面の中だけ）'; setKind('voice') }
         else{ toast('録音できませんでした。もう一度押してください') }
         voiceIdle();
+        if(st.stopReason){ msg(st.stopReason); toast('録音を止めました') }
       };
-      rec.start();
+      // マイクが外から止められたとき（電話・ほかのアプリなど）
+      stream.getAudioTracks().forEach(function(t){ t.onended=function(){ stopRec('マイクが止まったので、録音を止めました。ここまでの声は残っています。') } });
+      rec.start(SLICE_MS);
       st.t0=Date.now();
       $('#mic').classList.add('rec');
-      $('#micT').textContent='録音中 0:00';
+      $('#micT').textContent='録音しています';
       $('#micS').textContent='もう一度押すと、止まります。';
-      st.tick=setInterval(function(){ $('#micT').textContent='録音中 '+fmt((Date.now()-st.t0)/1000) },250);
-      st.limit=setTimeout(function(){stopRec();toast('10分たったので、録音を止めました')},600000);
+      $('#timer').classList.add('on'); $('#tBar').style.width='0%'; $('#tNow').textContent='0:00';
+      lockOn();
+      st.tick=setInterval(onTick,250);
     }).catch(function(){
       stopTracks(); voiceIdle();
       toast('マイクが使えませんでした。声なしでも進めます');
     });
   }
-  function stopRec(){ if(st.rec && st.rec.state!=='inactive'){ try{st.rec.stop()}catch(e){ stopTracks(); st.rec=null; voiceIdle() } } }
+  function stopRec(reason){
+    if(st.rec && st.rec.state!=='inactive'){
+      st.stopReason=reason||'';
+      clearInterval(st.tick);
+      try{st.rec.stop()}catch(e){ stopTracks(); st.rec=null; lockOff(); voiceIdle() }
+    }
+  }
   on('#mic',function(){ if(st.rec && st.rec.state==='recording'){stopRec()} else {startRec()} });
   on('#redo',function(){ clearVoice(); voiceIdle(); startRec() });
   on('#play',function(){
@@ -400,13 +580,26 @@ h1,h2,h3,p{margin:0}
     $('#playT').textContent='再生中…'; $('#playIco').innerHTML='<path d="M7 5.500h4v13H7zM13 5.500h4v13h-4z"/>';
     if(p && p.catch) p.catch(function(){stopPlay();toast('再生できませんでした')});
   });
+  // 画面が消えた・ほかのアプリに切り替えたときは、そこで止めて、それまでの声を残す
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden' && st.rec && st.rec.state==='recording'){
+      stopRec('画面が消えた（またはほかのアプリに切り替えた）ので、録音を止めました。ここまでの声は残っています。');
+    }
+  });
 
   /* ---------- 残す ---------- */
-  $$('#kinds .chip').forEach(function(c){c.addEventListener('click',function(){$$('#kinds .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on')})});
   on('#ok',function(){this.classList.toggle('on')});
+  function picked(id){var c=$('#'+id+' .chip.on');return c?c.textContent:''}
   on('#save',function(){
+    if(st.rec && st.rec.state==='recording'){ toast('先に録音を止めてください（マイクのボタン）'); return }
+    var ks=$$('#kinds .chip.on').map(function(c){return c.textContent});
+    if(!st.voiceUrl && !st.hasPhoto){ toast('声か写真を、ひとつ残してください'); return }
     if(!$('#ok').classList.contains('on')){toast('使う許可をもらったものだけ、残せます');return}
-    stopRec(); stopPlay();
+    stopPlay();
+    var g=[]; if(st.voiceUrl) g.push('声 '+fmt(st.secs)); if(st.hasPhoto) g.push('写真 1枚');
+    ks.forEach(function(k){ if(k!=='喜びの声' && k!=='施術の写真') g.push(k) });
+    ['age','menu','visit'].forEach(function(id){var v=picked(id); if(v) g.push(v)});
+    $('#got').innerHTML=g.map(function(x){return '<span>'+x+'</span>'}).join('');
     showTab('ig');
     $('#making').classList.add('on');
     setTimeout(function(){$('#making').classList.remove('on');go('dekita')},1100);
@@ -429,14 +622,17 @@ h1,h2,h3,p{margin:0}
 
   /* ---------- もどる・最初にもどる ---------- */
   function reset(){
-    stopRec(); stopTracks(); clearVoice(); voiceIdle();
-    setPhoto(SAMPLE);
+    st.stopReason=''; if(st.rec && st.rec.state!=='inactive') st.discard=true; stopRec(); stopTracks(); lockOff(); clearVoice(); voiceIdle(); msg('');
+    setPhoto(SAMPLE); showPhoto(false);
     $('#ok').classList.add('on');
-    $$('#kinds .chip').forEach(function(x,i){x.classList.toggle('on',i===0)});
+    $$('.chips .chip').forEach(function(x){x.classList.remove('on')});
     showTab('ig'); $('#making').classList.remove('on');
     go('home');
   }
-  on('#back1',reset);
+  on('#back1',function(){
+    if(st.rec && st.rec.state==='recording' && !window.confirm('録音中です。もどると、録った声は消えます。もどりますか？')) return;
+    reset();
+  });
   on('#back2',function(){go('nokosu')});
   on('#again',reset);
   // 閉じたら最初にもどる（もどるボタンで開き直したときも）
@@ -445,9 +641,9 @@ h1,h2,h3,p{margin:0}
 
   // 2回目からネットが弱くても開けるように、画面の部品だけを端末に置く（写真や声は置かない）
   if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost')){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){ try{r.update()}catch(e){} }).catch(function(){});
   }
-  window.__omakase={go:go,reset:reset,state:st};
+  window.__omakase={go:go,reset:reset,state:st,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
 })();
 </script>
 </body>
