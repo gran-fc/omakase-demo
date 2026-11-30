@@ -774,7 +774,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 .adx-gal{margin:0 0 16px;font-size:14px;line-height:1.7}
 .adx-gal a{color:var(--pink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--pink-line)}
 
-/* v7h：サンプルとの差分（写真・文字の太さ）を寄せる */
+/* v7i（写真を元画像から）／v7h：サンプルとの差分（写真・文字の太さ）を寄せる */
 .ico{stroke-width:1.55;color:var(--ink)}
 .app::before,.app::after{display:none!important}
 .app{background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-x:clip;overflow-y:visible}
@@ -972,9 +972,9 @@ body[data-view="settei"] .tabbar{display:flex}
     <div class="top">
       <div class="brand">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
       <span class="sample">見本</span>
-      <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/r_avatar_top.webp" alt=""></button>
+      <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/rec_avatar_top.webp" alt=""></button>
     </div>
-    <div class="shop-row"><img class="shop-av" src="img/r_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
+    <div class="shop-row"><img class="shop-av" src="img/rec_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
     <hr class="rule">
     <h1 class="hello">今日も、<br>お疲れ様です。</h1>
 
@@ -1012,7 +1012,7 @@ body[data-view="settei"] .tabbar{display:flex}
     </div>
     <div id="draftHome" class="hide" hidden></div>
     <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-11-30（v7h）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v7i）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -1220,7 +1220,7 @@ body[data-view="settei"] .tabbar{display:flex}
         <svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5L20 19H4z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
       </button>
     </div>
-    <div class="shop-row"><img class="shop-av" src="img/r_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
+    <div class="shop-row"><img class="shop-av" src="img/rec_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
     <div class="reclist-h"><h1>記録</h1><span class="n">24件</span></div>
     <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -2386,15 +2386,15 @@ VIO光脱毛 5回プラン。</span><span class="rest">
   function dayLong(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
   var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>';
   var SMILE=[
-    {id:'A',ago:0,age:'30代',menu:'フェイシャル90分',q:'「ひとりの時間って感じ」',voice:'2:14',listThumb:'img/r_list_a.webp',homeThumb:'img/r_home1.webp',photos:['img/r_detail_1.webp','img/r_detail_2.webp','img/r_detail_3.webp'],videos:[],
+    {id:'A',ago:0,age:'30代',menu:'フェイシャル90分',q:'「ひとりの時間って感じ」',voice:'2:14',listThumb:'img/rec_list_a.webp',homeThumb:'img/rec_home1.webp',photos:['img/rec_detail_1.webp','img/rec_detail_2.webp','img/rec_detail_3.webp'],videos:[],
      karte:[['肌のようす','乾燥しやすい'],['好み','香りは弱め'],['次の希望','年内にもう一度']],memo:'お仕事帰り。静かな個室がお気に入り。',draft:'d1'},
-    {id:'B',ago:1,age:'40代',menu:'ボディ60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',listThumb:'img/r_list_b.webp',homeThumb:'img/r_home2.webp',photos:['img/r_list_b.webp'],videos:[],
+    {id:'B',ago:1,age:'40代',menu:'ボディ60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',listThumb:'img/rec_list_b.webp',homeThumb:'img/rec_home2.webp',photos:['img/rec_list_b.webp'],videos:[],
      karte:[['好み','お湯は少しぬるめ'],['気をつけること','首を長く傾けない']],memo:'',draft:'d2'},
-    {id:'C',ago:2,age:'20代',menu:'ブライダル',q:'「式までに、あと3回来たいです」',voice:'',listThumb:'img/r_list_c.webp',homeThumb:'img/r_list_c.webp',photos:['img/r_list_c.webp','img/r_detail_2.webp'],videos:[],
+    {id:'C',ago:2,age:'20代',menu:'ブライダル',q:'「式までに、あと3回来たいです」',voice:'',listThumb:'img/rec_list_c.webp',homeThumb:'img/rec_list_c.webp',photos:['img/rec_list_c.webp','img/rec_detail_2.webp'],videos:[],
      karte:[['日程','挙式は3月（ご本人のお話）'],['肌のようす','季節の変わり目に敏感になる']],memo:'次回の予約を一緒に決めた。式場の名前は書かない。',draft:'d4'},
-    {id:'D',ago:3,age:'50代',menu:'ボディ90分',q:'「ここに来ると、ほっとします」',voice:'0:48',listThumb:'img/r_list_d.webp',homeThumb:'img/r_list_d.webp',photos:['img/r_list_d.webp'],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
-    {id:'E',ago:5,age:'30代',menu:'フェイシャル60分',q:'「お部屋の香りが好きです」',voice:'',listThumb:'img/r_list_e.webp',homeThumb:'img/r_list_e.webp',photos:['img/r_list_e.webp'],videos:['img/r_home2.webp'],karte:[],memo:'',draft:''},
-    {id:'F',ago:7,age:'40代',menu:'フェイシャル90分',q:'「お昼休みにも来やすいです」',voice:'1:32',listThumb:'img/r_list_f.webp',homeThumb:'img/r_list_f.webp',photos:['img/r_list_f.webp','img/r_home1.webp'],videos:[],
+    {id:'D',ago:3,age:'50代',menu:'ボディ90分',q:'「ここに来ると、ほっとします」',voice:'0:48',listThumb:'img/rec_list_d.webp',homeThumb:'img/rec_list_d.webp',photos:['img/rec_list_d.webp'],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
+    {id:'E',ago:5,age:'30代',menu:'フェイシャル60分',q:'「お部屋の香りが好きです」',voice:'',listThumb:'img/rec_list_e.webp',homeThumb:'img/rec_list_e.webp',photos:['img/rec_list_e.webp'],videos:['img/rec_home2.webp'],karte:[],memo:'',draft:''},
+    {id:'F',ago:7,age:'40代',menu:'フェイシャル90分',q:'「お昼休みにも来やすいです」',voice:'1:32',listThumb:'img/rec_list_f.webp',homeThumb:'img/rec_list_f.webp',photos:['img/rec_list_f.webp','img/rec_home1.webp'],videos:[],
      karte:[['好み','60分で戻れる日を選びたい']],memo:'平日の昼の枠を気に入ってくださった。',draft:'d5'}
   ];
   var DRAFTS=[
