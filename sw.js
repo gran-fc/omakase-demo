@@ -1,8 +1,44 @@
 // 画面の部品（ページ・絵・アイコン）だけを端末に置く。撮った写真や声は置かない・送らない。
 // 版を上げると、古い版の置き場は消える（activate で削除）。
-const V = 'omakase-demo-v6-20261201';
-const FILES = ['./', 'index.html', 'gran.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
-  'img/P06.jpg', 'img/P25.jpg', 'img/P30c.jpg', 'img/P33a.jpg', 'img/P36.jpg', 'img/sample.jpg', 'img/ba_before.jpg', 'img/ba_after.jpg', 'img/logo_sample.svg'];
+const V = 'omakase-demo-v7-20261130f';
+const FILES = ['./',
+  'index.html',
+  'gran.html',
+  'gallery.html',
+  'manifest.webmanifest',
+  'icon-180.png',
+  'icon-512.png',
+  'fonts/ShipporiMincho-Regular.woff2',
+  'fonts/ShipporiMincho-Medium.woff2',
+  'fonts/NotoSansJP-Regular.woff2',
+  'fonts/NotoSansJP-Medium.woff2',
+  'img/P06.jpg',
+  'img/P25.jpg',
+  'img/P30c.jpg',
+  'img/P33a.jpg',
+  'img/P36.jpg',
+  'img/sample.jpg',
+  'img/ba_before.jpg',
+  'img/ba_after.jpg',
+  'img/logo_sample.svg',
+  'img/d01_nemu_fv.webp',
+  'img/d01_nemu_sq.webp',
+  'img/d02_miel_fv.webp',
+  'img/d02_miel_sq.webp',
+  'img/d03_suiface_fv.webp',
+  'img/d03_suiface_sq.webp',
+  'img/d04_nagi_fv.webp',
+  'img/d04_nagi_sq.webp',
+  'img/d05_lilas_fv.webp',
+  'img/d05_lilas_sq.webp',
+  'img/d07_irolash_fv.webp',
+  'img/d07_irolash_sq.webp',
+  'img/d08_ecru_fv.webp',
+  'img/d08_ecru_sq.webp',
+  'img/d09_etoile_fv.webp',
+  'img/d09_etoile_sq.webp',
+  'img/d10_hadanote_fv.webp',
+  'img/d10_hadanote_sq.webp'];
 // 見本の動画（img/sample_reel.mp4）は置かない。動画は途中から読む取り方（Range）をするので、ここを通さずにそのまま取る。
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

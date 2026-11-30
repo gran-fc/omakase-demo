@@ -475,6 +475,300 @@ label.btn.pickmain,.btn.pickmain{margin-top:10px;min-height:58px;font-size:18px;
 /* 改行の整え（1〜2文字だけ次の行に落ちるのを防ぐ。Safari 17.5以降で balance、Safari 26以降で pretty が効く） */
 p,li,.lead2,.note span,.fine,.spec .r .v,.spec .r .v small,.ktab td,.dmemo,.dquote,.txt p span,.hpph div,.stock .lbl,.vtxt span{text-wrap:pretty}
 h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
+/* v7c 広告・LP見本。店名・文章・料金は架空。（例）は見本の料金。配信・投稿はしない。 */
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ShipporiMincho-Regular.woff2") format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ShipporiMincho-Medium.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/NotoSansJP-Regular.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/NotoSansJP-Medium.woff2") format("woff2")}
+
+.adx-fontboot{position:absolute;width:0;height:0;overflow:hidden;clip:rect(0,0,0,0);font-family:"Shippori Mincho";font-weight:500}
+.adx-wrap{margin:0 0 8px;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Hiragino Mincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo",sans-serif;--ink2:#3a322c;--cream:#f6f1eb;--accent:#c48a5a}
+.adx-lead{font-size:14.5px;color:var(--sub);line-height:1.7;margin:0 0 14px}
+.adx-lead b{color:var(--ink);font-weight:600}
+.adx-note{font-size:12.5px;color:var(--faint);line-height:1.65;margin:16px 0 0}
+.adx-tabs{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;flex-wrap:nowrap;box-shadow:0 10px 12px var(--bg)}
+.adx-tab{flex:1;min-width:0;text-align:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 8px;font-size:13.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.adx-tab.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.adx-pane{display:none}
+.adx-pane.on{display:block}
+.adx-shop{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.adx-shop img{width:36px;height:36px;border-radius:10px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.adx-shop b{display:block;font-size:15px;line-height:1.3}
+.adx-shop small{display:block;font-size:12px;color:var(--faint)}
+.adx-h{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--sub);margin:22px 0 10px}
+.adx-h span{font-weight:500;color:var(--faint);letter-spacing:0;margin-left:6px}
+
+/* Meta feed chrome */
+.adx-ig{background:#fff;border:1px solid #ece7e1;border-radius:14px;overflow:hidden;max-width:400px;width:100%;box-shadow:var(--shadow-s);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;color:#1c1e21;font-weight:400}
+.adx-ig-hd{display:flex;align-items:center;gap:8px;padding:10px 12px 8px}
+.adx-av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#f3eadf;border:1px solid #eee}
+.adx-ig-hd .nm{flex:1;min-width:0;line-height:1.25}
+.adx-ig-hd .nm b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adx-ig-hd .nm small{display:block;font-size:11.5px;color:#8e8e8e}
+.adx-more{color:#262626;font-weight:700;letter-spacing:1px;padding:0 4px;font-size:16px}
+.adx-pri{padding:0 12px 8px;font-size:13.5px;line-height:1.65;color:#262626;white-space:pre-wrap}
+.adx-pri .rest{display:none}
+.adx-pri.open .rest{display:inline}
+.adx-morelink{display:inline;margin-left:2px;color:#8e8e8e;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.adx-hash{padding:0 12px 6px;font-size:13px;color:#00376b;line-height:1.5;overflow-wrap:break-word}
+.adx-media{position:relative;background:#efe8de;overflow:hidden;container-type:inline-size}
+.adx-media.r11{aspect-ratio:1/1}
+.adx-media.r45{aspect-ratio:4/5}
+.adx-media>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.adx-media>img.pos-fac{object-position:78% 20%}
+.adx-media>img.pos-skin{object-position:22% center}
+.adx-media>img.pos-treat{object-position:center 46%}
+.adx-acts{display:flex;align-items:center;gap:14px;padding:8px 12px 4px;color:#262626}
+.adx-acts svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.adx-acts .sp{margin-left:auto}
+.adx-cta{display:flex;align-items:center;gap:8px;padding:8px 12px 12px;border-top:1px solid #f2f2f2;margin-top:4px}
+.adx-cta .tx{flex:1;min-width:0}
+.adx-cta .tx b{display:block;font-size:13.5px;line-height:1.35;font-weight:600}
+.adx-cta .tx small{display:block;font-size:12px;color:#8e8e8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adx-btn{flex:none;background:#0095f6;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+
+.ov{position:absolute;inset:0;pointer-events:none}
+
+/* ===== フェイシャル：右下余白、チャコール、バッジは価格の横 ===== */
+.ov-fac .fac-veil{display:none}
+.ov-fac .fac-blk{
+  position:absolute;right:5%;bottom:4.2%;width:42%;
+  text-align:left;color:#3a3330;
+}
+.ov-fac .fac-h{
+  margin:0 0 5px;
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(12.5px,4.15cqw,16.5px);
+  letter-spacing:.06em;line-height:1.4;
+  color:#3a3330;
+  text-shadow:none;
+}
+.ov-fac .fac-row{
+  display:flex;align-items:center;gap:7px;
+}
+.ov-fac .fac-badge{
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+  width:8.6cqw;height:8.6cqw;min-width:26px;min-height:26px;
+  margin:0;
+  border-radius:50%;background:#c48a5a;color:#fff;
+  font-family:var(--sans);font-weight:500;
+  font-size:clamp(8px,2.55cqw,10.5px);letter-spacing:.04em;line-height:1;
+}
+.ov-fac .fac-p{
+  margin:0;
+  display:flex;flex-direction:column;align-items:flex-start;
+  font-family:var(--sans);font-weight:500;
+  color:#3a3330;letter-spacing:.02em;line-height:1.2;
+  text-shadow:none;
+}
+.ov-fac .fac-p .lab{display:block;font-size:clamp(8.5px,2.45cqw,10.5px);font-weight:500;margin:0 0 1px;letter-spacing:.04em}
+.ov-fac .fac-p .yen{display:block;font-size:clamp(13px,4.3cqw,17.5px);font-weight:500;letter-spacing:.01em}
+.ov-fac .fac-shop{
+  position:static;margin:7px 0 0;width:auto;left:auto;right:auto;bottom:auto;
+  text-align:left;color:#3a3330;
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(8px,2.35cqw,10px);
+  letter-spacing:.12em;
+  text-shadow:none;
+}
+
+/* ===== 脱毛 型A：左・細明朝見出し＋罫線＋料金 ===== */
+.ov-ea .ea-blk{
+  position:absolute;left:6.5%;top:32%;width:48%;
+  color:#2f2a27;
+}
+.ov-ea .ea-h{
+  margin:0 0 8px;
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(17px,5.6cqw,24px);
+  letter-spacing:.06em;line-height:1.45;
+  color:#2f2a27;
+}
+.ov-ea .ea-rule{
+  display:block;width:42px;height:1px;background:#2f2a27;opacity:.7;margin:0 0 10px;border:0;
+}
+.ov-ea .ea-p{list-style:none;margin:0;padding:0}
+.ov-ea .ea-p li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(11px,3.55cqw,14.5px);
+  letter-spacing:.06em;line-height:1.9;color:#3a322c;
+}
+.ov-ea .ea-p li span:last-child{white-space:nowrap;letter-spacing:.04em}
+
+/* ===== 脱毛 型B：黒ベール、左上枠店名、中央見出し、注記 ===== */
+.ov-eb .eb-veil{position:absolute;inset:0;background:rgba(18,14,12,.42)}
+.ov-eb .eb-name{
+  position:absolute;top:5.5%;left:5.5%;
+  border:1px solid rgba(255,255,255,.72);
+  color:#fff;padding:4px 9px 3px;
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(9px,2.7cqw,11px);
+  letter-spacing:.18em;line-height:1.3;
+}
+.ov-eb .eb-mid{
+  position:absolute;left:8%;right:8%;top:13%;
+  text-align:center;color:#fff;
+}
+.ov-eb .eb-h{
+  margin:0;
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(18px,6.4cqw,28px);
+  letter-spacing:.08em;line-height:1.5;
+}
+.ov-eb .eb-h b{font-weight:500}
+.ov-eb .eb-rule{
+  display:block;width:36px;height:1px;background:rgba(255,255,255,.8);margin:12px auto 0;
+}
+.ov-eb .eb-notes{
+  position:absolute;left:8%;right:8%;bottom:7%;
+  text-align:center;color:rgba(255,255,255,.92);
+  font-family:var(--sans);font-weight:400;
+  font-size:clamp(10px,3.15cqw,12.5px);
+  letter-spacing:.10em;line-height:1.85;
+}
+
+/* Stories */
+.adx-st{position:relative;width:min(100%,280px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1412;box-shadow:var(--shadow);color:#fff;margin:0 auto 0 0;container-type:inline-size}
+.adx-st>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adx-st>img.pos-fac{object-position:78% 20%}
+.adx-st>img.pos-treat{object-position:center 46%}
+.adx-st-bars{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px;z-index:3}
+.adx-st-bars i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px}
+.adx-st-bars i.on{background:#fff}
+.adx-st-top{position:absolute;top:16px;left:10px;right:10px;display:flex;align-items:center;gap:8px;z-index:3}
+.adx-st-top img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.5);object-fit:cover;background:#fff}
+.adx-st-top b{font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 4px #000}
+.adx-st-top small{margin-left:4px;font-size:11px;background:rgba(255,255,255,.18);padding:1px 6px;border-radius:4px;color:#fff}
+.adx-st .ov{z-index:2}
+.adx-st-cta{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;text-align:center;background:rgba(255,255,255,.95);color:#1c1e21;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700}
+.adx-st-cta small{display:block;font-weight:500;font-size:11px;color:#8e8e8e;margin-top:2px}
+/* ストーリーズ：ハンドルとCTAを避ける */
+.adx-st .ov-fac .fac-blk{bottom:19.5%;width:46%;right:5.5%}
+.adx-st .ov-fac .fac-shop{display:none}
+.adx-st .ov-eb .eb-name{top:11.5%}
+.adx-st .ov-eb .eb-mid{top:19%}
+.adx-st .ov-eb .eb-notes{bottom:20%}
+.lp-fv .ov-eb .eb-mid{top:14%}
+.lp-fv .ov-fac .fac-blk{bottom:5%}
+
+/* Carousel */
+.adx-car-wrap{max-width:400px}
+.adx-car{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;border-radius:14px 14px 0 0;border:1px solid #ece7e1;border-bottom:0;background:#fff;max-width:400px}
+.adx-car::-webkit-scrollbar{height:0}
+.adx-car .adx-media{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+.adx-ig.car{border-radius:0 0 14px 14px}
+.adx-dots{display:flex;justify-content:center;gap:5px;padding:2px 0 0}
+.adx-dots i{width:6px;height:6px;border-radius:50%;background:#dbdbdb}
+.adx-dots i.on{background:#0095f6}
+
+/* LP */
+.adx-phone{width:min(100%,320px);background:#1a1412;border-radius:32px;padding:12px 10px 16px;box-shadow:var(--shadow);margin:0 auto 0 0}
+.adx-notch{width:108px;height:18px;background:#1a1412;border-radius:0 0 12px 12px;margin:-12px auto 8px;position:relative;z-index:2}
+.adx-lp{background:#f6f1eb;border-radius:22px;overflow:hidden;height:640px;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#3a322c;position:relative;padding-bottom:8px;font-family:var(--sans)}
+.adx-lp::-webkit-scrollbar{width:0}
+.lp-fv{position:relative;aspect-ratio:4/5;min-height:0;color:#fff;container-type:inline-size}
+.lp-fv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-fv>img.pos-fac{object-position:78% 20%}
+.lp-fv>img.pos-treat{object-position:center 46%}
+.lp-fv .in{position:absolute;inset:0;z-index:1}
+.lp-fv .ov{position:absolute;inset:0}
+.lp-sec{padding:26px 18px 4px}
+.lp-sec h3{font-family:var(--serif);font-weight:400;font-size:17.5px;margin:0 0 14px;letter-spacing:.10em;color:#3a322c}
+.lp-sec h3:after{content:"";display:block;width:22px;height:1px;background:#c48a5a;margin:10px 0 0;opacity:.85}
+.lp-sec p{font-size:13.5px;line-height:1.85;color:#4a413c;margin:0 0 8px;font-weight:400}
+.lp-worries{list-style:none;margin:0;padding:0}
+.lp-worries li{position:relative;padding:0 0 10px 14px;font-size:13.5px;line-height:1.75;color:#4a413c}
+.lp-worries li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#c48a5a}
+.lp-menu{width:100%;border-collapse:collapse;font-size:13.5px}
+.lp-menu th{font-size:11px;color:#8a7e76;font-weight:500;background:transparent;border-bottom:1px solid #e4d9cf;text-align:left;padding:0 0 8px;letter-spacing:.08em}
+.lp-menu td{padding:11px 0;border-bottom:1px solid #eee4da;vertical-align:top;color:#3a322c}
+.lp-menu tr:last-child td{border-bottom:0}
+.lp-menu .yen{white-space:nowrap;font-weight:500;text-align:right;letter-spacing:.02em}
+.lp-menu td span{display:block;color:#8a7e76;font-size:11px;margin-top:3px;font-weight:400}
+.lp-voice{background:transparent;border:0;border-top:1px solid #e4d9cf;border-bottom:1px solid #e4d9cf;padding:16px 2px;border-radius:0}
+.lp-voice q{display:block;font-family:var(--serif);font-size:15px;line-height:1.85;quotes:none;font-weight:400;letter-spacing:.04em}
+.lp-voice small{display:block;margin-top:10px;font-size:11px;color:#8a7e76;letter-spacing:.06em}
+.lp-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lp-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#efe8de}
+.lp-photos img.wide{grid-column:1/-1;aspect-ratio:4/5}
+.lp-photos img.pos-fac{object-position:78% 20%}
+.lp-photos img.pos-skin{object-position:22% center}
+.lp-photos img.pos-treat{object-position:center 46%}
+.lp-acc{font-size:13.5px;line-height:1.8;color:#4a413c}
+.lp-acc b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.08em;margin:0 0 4px;color:#3a322c}
+.lp-disc{font-size:10.5px;color:#8a7e76;line-height:1.7;padding:16px 18px 20px}
+.lp-stick{position:sticky;bottom:0;left:0;right:0;padding:10px 14px 14px;background:linear-gradient(180deg,transparent, #f6f1eb 28%);z-index:3}
+.lp-stick .lp-cta{
+  display:block;width:100%;margin:0;text-align:center;
+  background:#3a322c;color:#f6f1eb;border-radius:999px;
+  padding:12px 14px;font-size:13.5px;font-weight:500;
+  letter-spacing:.12em;text-decoration:none;font-family:var(--sans)
+}
+.lp-note{font-size:12px;color:#8a7e76;line-height:1.7;margin:8px 0 0}
+
+.adx-grid{display:grid;gap:20px}
+.adx-item{min-width:0}
+.adx-item .cap{font-size:12px;color:var(--faint);margin:8px 0 0;line-height:1.5}
+
+.adx-teaser{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px;box-shadow:var(--shadow-s);width:100%;text-align:left;cursor:pointer;display:block;position:relative}
+.adx-teaser .row{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.adx-teaser .thumbs{display:flex;gap:8px}
+.adx-teaser .thumbs img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#efe8de;flex:none}
+.adx-teaser .tx{flex:1;min-width:0;padding-right:18px}
+.adx-teaser .tx b{display:block;font-size:15px;line-height:1.45}
+.adx-teaser .tx span{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.55}
+.adx-teaser .go{font-size:22px;color:var(--pink);position:absolute;right:10px;top:14px}
+
+@media (min-width:700px){
+  .adx-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .adx-grid .adx-lpcol{grid-column:1 / -1}
+}
+@media (min-width:1024px){
+  .adx-grid{grid-template-columns:minmax(0,1fr) 332px;align-items:start;column-gap:28px}
+  .adx-grid .adx-item:not(.adx-lpcol){grid-column:1;max-width:400px}
+  .adx-grid .adx-lpcol{grid-column:2;grid-row:1 / span 8;position:sticky;top:12px}
+}
+.step .adx-wrap{max-width:1100px}
+@media (max-width:480px){
+  .adx-tabs{gap:6px}
+  .adx-tab{font-size:13px;padding:9px 6px}
+  .adx-st{width:min(100%,260px)}
+  .step .adx-wrap{padding-bottom:88px}
+  .step .ttl h1{font-size:1.15em}
+}
+
+
+
+/* v7d：焼き込み済みクリエイティブ。業種タブ＋店の切り替え。 */
+.step .adx-wrap{padding-bottom:96px}
+@media (min-width:1024px){
+  .adx-phone{width:min(100%,280px)}
+}
+
+.adx-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.adx-tabs::-webkit-scrollbar{display:none;height:0}
+.adx-tab{flex:1 0 auto;padding:9px 8px;font-size:12.5px}
+.adx-shops{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.adx-shop-tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.adx-shop-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.adx-shop-pane{display:none}
+.adx-shop-pane.on{display:block}
+.adx-av.txt,.adx-shop .avtxt{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;flex:none;border:1px solid rgba(0,0,0,.06)}
+.adx-shop .avtxt{width:36px;height:36px;border-radius:10px;font-size:13px}
+.lp-fv.r916{aspect-ratio:9/16;min-height:0}
+.lp-fv.r916>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.adx-media>img.baked{object-fit:cover;object-position:center}
+@media (max-width:480px){
+  .adx-tab{font-size:12px;padding:8px 7px}
+}
+
+
+.galrow{text-decoration:none;color:inherit;margin-top:10px}
+.adx-gal{margin:0 0 16px;font-size:14px;line-height:1.7}
+.adx-gal a{color:var(--pink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--pink-line)}
+
 </style>
 </head>
 <body>
@@ -542,7 +836,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt="" width="900" height="506" decoding="sync" fetchpriority="high"></div>
       <div class="body">
         <h2>今日のお客様の、<br>喜びの声を記録します</h2>
-        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。</p>
+        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。残した声・写真・動画・カルテ・メモは、広告とLPづくりに使えます。</p>
         <button type="button" class="btn primary" id="startVoice"><svg class="ico"><use href="#i-mic"/></svg>声を記録する</button>
         <label class="btn pickmain" for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>スマホの写真・動画を選ぶ</label>
         <div class="two">
@@ -559,11 +853,29 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <div class="lbl"><b>あなたのサロンデータ（見本）</b>喜びの声・写真・動画・カルテ・メモ</div>
       <span class="go">›</span>
     </button>
-    <div class="sec">最近できた下書き</div>
-    <div id="draftHome"></div>
-    <button type="button" class="morebtn" id="openDrafts"><span>下書きをすべて見る（<span id="draftN">5</span>件・見本）</span><span class="go">›</span></button>
+    <div class="sec">広告とLPの見本</div>
+    <button type="button" class="adx-teaser" id="openAds" aria-label="広告とLPの見本を開く">
+      <div class="row">
+        <div class="thumbs">
+          <img src="img/d02_miel_sq.webp" alt="">
+          <img src="img/d01_nemu_sq.webp" alt="">
+          <img src="img/d07_irolash_sq.webp" alt="">
+          <img src="img/d09_etoile_sq.webp" alt="">
+        </div>
+        <div class="tx"><b>こんな広告とLPができます</b>
+        <span>フェイシャル・ヘッドスパ・まつげなどの見本。Meta広告と、スマホのLPです。</span></div>
+        <span class="go">›</span>
+      </div>
+    </button>
+    <a class="setrow galrow" href="gallery.html" id="openGallery">
+      <svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg>
+      <span><b>クリエイティブ一覧</b><span>9デザインの正方形と縦長を、まとめて見られます（見本）</span></span>
+      <span class="go" style="margin-left:auto;font-size:22px;color:var(--pink)">›</span>
+    </a>
+    <div id="draftHome" class="hide" hidden></div>
+    <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
     <button type="button" class="setrow" id="openSet2"><svg class="ico"><use href="#i-gear"/></svg><span><b>サロンの設定（見本）</b><span>メニューとロゴを、サロンごとに登録できます</span></span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v6）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-11-30（v7f）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -656,12 +968,14 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     </div>
     <div class="done">
       <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-      <h1>記録できました。<br>下書きもできています</h1>
-      <p>声・写真・動画・カルテ・メモから、インスタとホットペッパーの下書きができます。このデモでは、どこにも送っていません。文章は見本です。</p>
+      <h1>記録できました。<br>広告とLPの見本ができます</h1>
+      <p>残した声・写真・動画・カルテ・メモは、広告とLPづくりに使えます。下のボタンから、業種別の見本を見てください。このデモでは、どこにも送っていません。</p>
     </div>
     <div class="got" id="got"></div>
     <div class="memodone hide" id="memoDone"><div class="k"><svg class="ico"><use href="#i-memo"/></svg>残したメモ（この画面の中だけ）</div><span id="memoDoneT"></span></div>
 
+    <button type="button" class="btn primary" id="toAdsFromDone" style="width:100%;margin:8px 0 16px"><svg class="ico"><use href="#i-ad"/></svg>広告とLPの見本を見る</button>
+    <div class="hide" hidden aria-hidden="true">
     <div class="seg">
       <button type="button" class="on" id="tabIg"><svg class="ico"><use href="#i-insta"/></svg>インスタ</button>
       <button type="button" id="tabHp"><svg class="ico"><use href="#i-doc"/></svg>ホットペッパー</button>
@@ -718,11 +1032,12 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <div class="spec" id="specHp"></div>
     </article>
 
+    </div>
     <div class="acts">
-      <button type="button" class="btn primary" id="copy"><svg class="ico"><use href="#i-copy"/></svg>文章をコピーする</button>
+      <button type="button" class="btn primary hide" hidden id="copy" tabindex="-1">文章をコピーする</button>
       <button type="button" class="btn ghost" id="again"><svg class="ico"><use href="#i-home"/></svg>最初にもどる</button>
     </div>
-    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。最初にもどると、写真・動画・声・メモは消えます。</span></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>広告の配信も、自動で投稿されることもありません。最初にもどると、写真・動画・声・メモは消えます。</span></div>
   </section>
 
   <!-- ===== 画面4：サロンの設定（見本） ===== -->
@@ -734,7 +1049,7 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     </div>
     <div class="q" style="margin-top:4px"><svg class="ico"><use href="#i-heart"/></svg>お店のロゴ</div>
     <div class="card">
-      <div class="logobox"><img id="logoPrev" src="img/logo_sample.svg" alt="ロゴ"><p>ホームの店名の横と、インスタの画像の案に出ます。<br><span id="logoNote" style="font-size:12.5px;color:var(--faint)">いまは見本のロゴです（架空）。</span></p></div>
+      <div class="logobox"><img id="logoPrev" src="img/logo_sample.svg" alt="ロゴ"><p>ホームの店名の横と、広告の画像の案に出ます。<br><span id="logoNote" style="font-size:12.5px;color:var(--faint)">いまは見本のロゴです（架空）。</span></p></div>
       <div class="two">
         <label class="mini" for="logoIn" id="pickLogo" role="button"><svg class="ico"><use href="#i-roll"/></svg>カメラロール<br>から選ぶ</label>
         <button type="button" class="mini" id="logoReset"><svg class="ico"><use href="#i-photo"/></svg>見本のロゴ<br>にもどす</button>
@@ -780,6 +1095,437 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
       <h1>記録の中身</h1><span class="sample">見本</span>
     </div>
     <div id="smileDetail"></div>
+  </section>
+
+
+  <section class="view" id="v-ads">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backAds" aria-label="前の画面にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>広告とLP</h1><span class="sample">見本</span>
+    </div>
+    <div class="adx-wrap">
+      <p class="adx-lead">あなたの素材から、<b>こんな広告とLPができます</b>。残した声・写真・動画・カルテ・メモをもとに、GRANが裏側で作ります（見本）。配信も投稿もしません。業種のタブで切り替えて見てください。</p>
+      <p class="adx-gal"><a href="gallery.html">クリエイティブ一覧を見る</a>（9デザイン・18点）</p>
+      <b class="adx-fontboot" aria-hidden="true">あ</b>
+<div class="adx-tabs" role="tablist">
+<button type="button" class="adx-tab on" data-ind="facial">フェイシャル</button>
+<button type="button" class="adx-tab" data-ind="head">ヘッドスパ</button>
+<button type="button" class="adx-tab" data-ind="lash">まつげ</button>
+<button type="button" class="adx-tab" data-ind="bridal">ブライダル</button>
+<button type="button" class="adx-tab" data-ind="recruit">求人</button>
+</div>
+<div class="adx-pane on" data-ind="facial">
+<div class="adx-shops" role="tablist">
+<button type="button" class="adx-shop-tab on" data-shop="miel">miel</button>
+<button type="button" class="adx-shop-tab" data-shop="suiface">SUI FACE</button>
+<button type="button" class="adx-shop-tab" data-shop="lilas">LILAS</button>
+<button type="button" class="adx-shop-tab" data-shop="hadanote">HADA NOTE</button>
+</div>
+<div class="adx-shop-pane on" data-shop="miel">
+<div class="adx-shop"><span class="avtxt" style="background:#53765D" aria-hidden="true">m</span><div>
+        <b>miel</b><small>フェイシャルサロン／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#53765D" aria-hidden="true">m</span>
+              <div class="nm"><b>miel_facial</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回40分 1,980円（例）】
+はじめての方へ、特別価格でご招待。
+うるおいフェイシャル 40分。通常4,800円→1,980円（例）。</span><span class="rest">
+通常価格は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#フェイシャル #みほん駅 #個室</p>
+            <div class="adx-media r11"><img class="baked" src="img/d02_miel_sq.webp" alt="mielのフェイシャルのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 1,980円（例）</b><small>40分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。通常価格は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d02_miel_fv.webp" alt="mielのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>うるおいフェイシャル<span>初回40分</span></td><td class="yen">1,980円</td></tr></tbody></table>
+                <p class="lp-note">通常価格は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-shop-pane" data-shop="suiface">
+<div class="adx-shop"><span class="avtxt" style="background:#00676D" aria-hidden="true">S</span><div>
+        <b>SUI FACE</b><small>フェイス＆ヘッドケア／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#00676D" aria-hidden="true">S</span>
+              <div class="nm"><b>sui_face</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回60分 4,800円（例）】
+鏡を見る時間が、楽しみに。
+顔と頭を、60分じっくり。</span><span class="rest">
+比較写真は表情の演出例です。施術効果を示すものではありません（架空）。店名・プラン・料金は架空の見本です。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#フェイシャル #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d03_suiface_sq.webp" alt="SUI FACEのフェイシャルのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 4,800円（例）</b><small>60分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。比較写真は表情の演出例です。施術効果を示すものではありません（架空）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d03_suiface_fv.webp" alt="SUI FACEのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>オールハンドのフェイスケア<span>初回60分</span></td><td class="yen">4,800円</td></tr></tbody></table>
+                <p class="lp-note">比較写真は表情の演出例です。施術効果を示すものではありません（架空）。画像の中の料金も、すべて例です。</p>
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-shop-pane" data-shop="lilas">
+<div class="adx-shop"><span class="avtxt" style="background:#6D2859" aria-hidden="true">L</span><div>
+        <b>LILAS</b><small>大人のフェイシャルサロン／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#6D2859" aria-hidden="true">L</span>
+              <div class="nm"><b>lilas_facial</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回50分 4,980円（例）】
+私のための50分、大人の肌時間。
+LILASのうるおいフェイシャル。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#フェイシャル #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d05_lilas_sq.webp" alt="LILASのフェイシャルのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 4,980円（例）</b><small>50分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d05_lilas_fv.webp" alt="LILASのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>うるおいフェイシャル（大人の肌時間）<span>初回50分</span></td><td class="yen">4,980円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-shop-pane" data-shop="hadanote">
+<div class="adx-shop"><span class="avtxt" style="background:#513C32" aria-hidden="true">H</span><div>
+        <b>HADA NOTE</b><small>フェイシャルサロン／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#513C32" aria-hidden="true">H</span>
+              <div class="nm"><b>hada_note</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回45分 3,980円（例）】
+仕事帰りに、肌のご褒美。
+うるおいフェイシャル＆毛穴ケア。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#フェイシャル #みほん駅 #仕事帰り</p>
+            <div class="adx-media r11"><img class="baked" src="img/d10_hadanote_sq.webp" alt="HADA NOTEのフェイシャルのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 3,980円（例）</b><small>45分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d10_hadanote_fv.webp" alt="HADA NOTEのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>うるおいフェイシャル＆毛穴ケア<span>初回45分</span></td><td class="yen">3,980円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+</div>
+<div class="adx-pane" data-ind="head">
+<div class="adx-shops" role="tablist">
+<button type="button" class="adx-shop-tab on" data-shop="nemu">NEMU</button>
+<button type="button" class="adx-shop-tab" data-shop="nagi">凪 -nagi-</button>
+</div>
+<div class="adx-shop-pane on" data-shop="nemu">
+<div class="adx-shop"><span class="avtxt" style="background:#142C41" aria-hidden="true">N</span><div>
+        <b>NEMU</b><small>ヘッド＆フェイスケア／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#142C41" aria-hidden="true">N</span>
+              <div class="nm"><b>salon_nemu</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回60分 5,800円（例）】
+頭から、ひと息。
+ヘッドとフェイスのご褒美ケア。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#ヘッドスパ #フェイシャル #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d01_nemu_sq.webp" alt="NEMUのヘッド＆フェイスケアのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 5,800円（例）</b><small>60分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d01_nemu_fv.webp" alt="NEMUのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>ヘッドとフェイスのご褒美ケア<span>初回60分</span></td><td class="yen">5,800円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-shop-pane" data-shop="nagi">
+<div class="adx-shop"><span class="avtxt" style="background:#284C48" aria-hidden="true">凪</span><div>
+        <b>凪 -nagi-</b><small>ヘッド＆フェイスサロン／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#284C48" aria-hidden="true">凪</span>
+              <div class="nm"><b>salon_nagi</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回60分 5,500円（例）】
+顔も、頭も。ほっとひと息。
+忙しい毎日に、ひと休みする時間を。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#ヘッドスパ #フェイシャル #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d04_nagi_sq.webp" alt="凪のヘッド＆フェイスケアのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 5,500円（例）</b><small>60分・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d04_nagi_fv.webp" alt="凪のLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>フェイス＆ヘッドケア<span>初回60分</span></td><td class="yen">5,500円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+</div>
+<div class="adx-pane" data-ind="lash">
+<div class="adx-shop"><span class="avtxt" style="background:#B76046" aria-hidden="true">i</span><div>
+        <b>iro lash</b><small>アイラッシュサロン／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#B76046" aria-hidden="true">i</span>
+              <div class="nm"><b>iro_lash</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回 5,500円（例）】
+まつげで選ぶ、今日の私。
+まつげパーマとマツエクのご案内です。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#アイラッシュ #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d07_irolash_sq.webp" alt="iro lashのアイラッシュのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回 5,500円（例）</b><small>カウンセリング付き・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d07_irolash_fv.webp" alt="iro lashのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>カウンセリング付き（まつげパーマ／マツエク）<span>初回</span></td><td class="yen">5,500円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-pane" data-ind="bridal">
+<div class="adx-shop"><span class="avtxt" style="background:#B87880" aria-hidden="true">É</span><div>
+        <b>ÉTOILE BRIDAL</b><small>ブライダルエステ／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#B87880" aria-hidden="true">É</span>
+              <div class="nm"><b>etoile_bridal</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【初回体験 3,800円（例）】
+ドレスを選んだら、肌の準備も。
+花嫁のための肌ケア（背中・デコルテ体験）。</span><span class="rest">
+店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#ブライダルエステ #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d09_etoile_sq.webp" alt="ÉTOILE BRIDALのブライダルエステのフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>初回体験 3,800円（例）</b><small>花嫁のための肌ケア・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d09_etoile_fv.webp" alt="ÉTOILE BRIDALのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>ブライダルエステ（背中・デコルテ体験）<span>初回体験</span></td><td class="yen">3,800円</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<div class="adx-pane" data-ind="recruit">
+<div class="adx-shop"><span class="avtxt" style="background:#36352E" aria-hidden="true">é</span><div>
+        <b>écru atelier</b><small>アイデザイナー採用／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#36352E" aria-hidden="true">é</span>
+              <div class="nm"><b>ecru_atelier</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【サロン見学 受付中（見本）】
+「美容が好き」を、仕事に。
+一人ひとりのペースで学べるサロンです。</span><span class="rest">
+採用・見学の案内は架空の見本です。応募や予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#美容求人 #アイリスト #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d08_ecru_sq.webp" alt="écru atelierの採用のフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>サロン見学 受付中（見本）</b><small>研修サポート・見学歓迎（架空）</small></div>
+              <span class="adx-btn">詳しくはこちら</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d08_ecru_fv.webp" alt="écru atelierの採用LPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>サロン見学<span>見学</span></td><td class="yen">受付中（例）</td></tr></tbody></table>
+                
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">見学を予約する（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
+<p class="adx-note">店名・駅名・写真・文章・料金はすべて架空の見本です。料金には「（例）」を付けています。画像の中の料金も例です。効果を言い切る表現としてお読みにならないでください。広告の配信も、予約や応募の送信もしません。</p>
+    </div>
   </section>
 
   <!-- ===== 画面7：最近できた下書き（見本一覧） ===== -->
@@ -1474,10 +2220,10 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     }
     if(r.karte.length) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-karte"/></svg>カルテ（見本）</div><table class="ktab">'+r.karte.map(function(k){return '<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table></div>';
     if(r.memo) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-memo"/></svg>メモ</div><p class="dmemo">'+esc(r.memo)+'</p></div>';
-    if(r.draft) h+='<button type="button" class="btn ghost" id="toDraft" style="margin-top:14px"><svg class="ico"><use href="#i-doc"/></svg>この記録からできた下書き</button>';
+    if(r.draft) h+='<button type="button" class="btn ghost" id="toDraft" style="margin-top:14px"><svg class="ico"><use href="#i-doc"/></svg>この記録からできた広告とLP</button>';
     h+='<p class="fine">この記録は見本（架空）です。<br>お名前や連絡先は入れていません。保存も送信もしません。</p>';
     $('#smileDetail').innerHTML=h; go('smiled');
-    if(r.draft) on('#toDraft',function(){ openDraft(r.draft,'smiled') });
+    if(r.draft) on('#toDraft',function(){ go('ads') });
   }
   function draftRow(d){ return '<button type="button" class="rowx" data-d="'+d.id+'"><img src="'+esc(d.img)+'" alt=""><div><div class="k">'+KN[d.kind]+'<span class="st2">下書き</span></div><div class="v">'+esc(d.head||d.title||d.capB.replace(/<br>/g,''))+'</div></div><span class="go" style="color:var(--pink);font-size:22px;font-weight:700">›</span></button>' }
   function bindRows(sel,from){ $$(sel+' .rowx').forEach(function(b){ b.addEventListener('click',function(){ openDraft(b.getAttribute('data-d'),from) }) }) }
@@ -1625,8 +2371,13 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
   on('#aiOk',aiFinish);
   on('#backAi',function(){ var id=ai.d&&ai.d.id; aiReset(); if(id) openDraft(id,draftFrom); else go('drafts') });
   drawSmileList(); drawDrafts();
+  
+  var adsFrom='home';
+  on('#openAds',function(){ adsFrom='home'; go('ads'); });
+  on('#toAdsFromDone',function(){ adsFrom='dekita'; go('ads'); });
+  on('#backAds',function(){ go(adsFrom||'home'); });
   on('#openSmile',function(){ go('smile') });
-  on('#openDrafts',function(){ go('drafts') });
+  on('#openDrafts',function(){ go('ads') });
   on('#backS1',function(){ go('home') });
   on('#backS2',function(){ go('smile') });
   on('#backD1',function(){ go('home') });
@@ -1634,5 +2385,44 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
   window.__omakase={aiOpen:function(id){aiOpen(DRAFTS.filter(function(x){return x.id===id})[0])},aiAsk:aiAsk,aiFinish:aiFinish,ai:function(){return ai},openSmile:openSmile,openDraft:openDraft,go:go,reset:reset,resetAll:resetAll,openNum:openNum,showIg:showIg,state:st,MAX_PHOTOS:MAX_PHOTOS,MAX_VIDEOS:MAX_VIDEOS,MAX_MS:MAX_MS,onTick:onTick,stopRec:stopRec};
 })();
 </script>
+
+
+<script>
+(function(){
+  function bindAdx(root){
+    root = root || document;
+    root.querySelectorAll('.adx-tabs').forEach(function(tabbar){
+      var wrap = tabbar.parentElement;
+      tabbar.addEventListener('click', function(ev){
+        var b = ev.target.closest('.adx-tab'); if(!b) return;
+        var k = b.getAttribute('data-ind');
+        wrap.querySelectorAll('.adx-tab').forEach(function(x){ x.classList.toggle('on', x===b); });
+        wrap.querySelectorAll('.adx-pane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-ind')===k); });
+      });
+    });
+    root.querySelectorAll('.adx-shops').forEach(function(bar){
+      var pane = bar.closest('.adx-pane'); if(!pane) return;
+      bar.addEventListener('click', function(ev){
+        var b = ev.target.closest('.adx-shop-tab'); if(!b) return;
+        var k = b.getAttribute('data-shop');
+        pane.querySelectorAll('.adx-shop-tab').forEach(function(x){ x.classList.toggle('on', x===b); });
+        pane.querySelectorAll('.adx-shop-pane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-shop')===k); });
+      });
+    });
+    root.querySelectorAll('.adx-morelink').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var p = this.closest('.adx-pri'); if(!p) return;
+        p.classList.toggle('open');
+        this.textContent = p.classList.contains('open') ? '閉じる' : 'もっと見る';
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ bindAdx(); });
+  else bindAdx();
+  window.bindAdx = bindAdx;
+})();
+</script>
+
 </body>
 </html>
