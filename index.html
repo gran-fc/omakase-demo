@@ -18,18 +18,21 @@
 /* 見本の画面です。店名・数字・文章は架空です。
    撮った写真と録った声は、この端末のこの画面の中だけで使います。どこにも送りません。保存もしません。閉じると消えます。 */
 :root{
-  --bg:#FBF7F2; --paper:#FFFFFF; --beige:#F3EADF; --beige2:#E9DCCB; --line:#EADFD2;
-  --ink:#33292A; --sub:#6B5D5A; --faint:#8C7D78;
-  --pink:#D6336C; --pink2:#E65A88; --pink-soft:#FCE9EF; --pink-line:#F5C6D5;
-  --shadow:0 10px 30px rgba(120,84,60,.10), 0 2px 6px rgba(120,84,60,.06);
-  --shadow-s:0 4px 14px rgba(120,84,60,.08);
+  --bg:#FAFAFA; --paper:#FFFFFF; --beige:#F0ECEA; --beige2:#F0ECEA; --line:#D8D8DE;
+  --ink:#171717; --sub:#666666; --faint:#8A8A8A;
+  --pink:#E84F83; --pink2:#E84F83; --pink-soft:#FFF0F5; --pink-line:#F6A3BF;
+  --rule:#303030; --badge:#F0ECEA; --disabled:#B8B8BE; --on-primary:#FFFFFF;
+  --shadow:0 8px 24px rgba(23,23,23,0.08);
+  --shadow-s:0 2px 8px rgba(23,23,23,0.08);
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;min-height:100%}
 body{
-  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
-  color:var(--ink); background:var(--bg); font-size:17px; line-height:1.7; font-weight:500;
+  font-family:var(--sans);
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.7; font-weight:400;
   -webkit-font-smoothing:antialiased; touch-action:manipulation; overscroll-behavior-y:none;
 }
 button,label.btn,label.mini{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -480,6 +483,8 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 @font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ShipporiMincho-Medium.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/NotoSansJP-Regular.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/NotoSansJP-Medium.woff2") format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/ShipporiMincho-Bold.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/NotoSansJP-Bold.woff2") format("woff2")}
 
 .adx-fontboot{position:absolute;width:0;height:0;overflow:hidden;clip:rect(0,0,0,0);font-family:"Shippori Mincho";font-weight:500}
 .adx-wrap{margin:0 0 8px;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Hiragino Mincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo",sans-serif;--ink2:#3a322c;--cream:#f6f1eb;--accent:#c48a5a}
@@ -769,9 +774,157 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 .adx-gal{margin:0 0 16px;font-size:14px;line-height:1.7}
 .adx-gal a{color:var(--pink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--pink-line)}
 
+/* v7h：サンプルとの差分（写真・文字の太さ）を寄せる */
+.ico{stroke-width:1.55;color:var(--ink)}
+.app::before,.app::after{display:none!important}
+.app{background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-x:clip;overflow-y:visible}
+body[data-view="home"] .app,
+body[data-view="smile"] .app,
+body[data-view="drafts"] .app,
+body[data-view="settei"] .app{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+
+/* header */
+.top{align-items:flex-start;margin-bottom:4px}
+.brand{font-family:var(--serif);font-weight:400;font-size:13px;letter-spacing:.28em;color:var(--ink);gap:2px}
+.brand .omk,b.omk{background:none;color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em;padding:0;border-radius:0;box-shadow:none;line-height:1.4}
+.sample{font-size:11px;font-weight:700;color:var(--pink);background:var(--paper);border:1px solid var(--pink);border-radius:999px;padding:3px 10px;letter-spacing:.06em}
+.avbtn{margin-left:8px;padding:0;border:0;background:none}
+.avatar{width:48px;height:48px;border:0;box-shadow:none;object-position:center 20%}
+
+.shop-row{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.shop-row img,.shop-row .shop-av,.shop-row .slogo{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--badge);flex:none}
+.shop-row b{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.rule{display:block;height:2px;background:var(--rule);border:0;margin:2px 0 8px}
+
+.hello{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.28;letter-spacing:.04em;margin:0 0 8px;color:var(--ink)}
+.hello small{display:none}
+
+.dayrow{display:flex;align-items:center;gap:12px;margin:0 0 8px;width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.dayrow .daypill{display:inline-flex;align-items:center;gap:5px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 16px;font-size:15.5px;font-weight:700;letter-spacing:.04em;flex:none}
+.dayrow .daypill b,.dayrow .daypill small{font-weight:700;color:#fff;font-size:inherit}
+.dayrow .daypill .ch{opacity:1;font-size:12px;font-weight:700}
+.dayrow .dllink{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+
+.nums{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:0;margin:0;background:transparent;align-items:stretch}
+.nb{background:transparent;box-shadow:none;border-radius:0;padding:2px 8px 4px;position:relative}
+.nb + .nb{border-left:1px solid var(--line)}
+.nb .k{font-size:12px;font-weight:700;color:var(--ink);height:auto;letter-spacing:0;gap:4px}
+.nb .k .ico{width:16px;height:16px;color:var(--pink);stroke-width:1.8}
+.nb .v{font-size:28px;font-weight:700;line-height:1.1;height:auto;margin-top:2px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.nb .v small{font-size:13px;font-weight:700;color:var(--ink);margin-left:2px}
+.nb .pen{display:block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--pink)}
+.numnote{font-size:11.5px;color:var(--faint);text-align:left;margin:2px 0 8px}
+
+.recband{display:flex;align-items:center;gap:12px;width:100%;background:var(--pink);color:#fff;border-radius:20px;padding:16px 14px 14px 16px;text-align:left;margin:0 0 4px;box-shadow:none;min-height:96px}
+.recband .mic{width:28px;height:28px;flex:none;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;align-self:flex-start;margin-top:14px}
+.recband .tx{flex:1;min-width:0}
+.recband .k{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;opacity:.95}
+.recband .t{display:block;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.08em;line-height:1.25;margin-top:2px}
+.recband .ww{display:flex;align-items:center;gap:2.5px;height:18px;margin-top:10px;width:56%;max-width:200px;min-width:140px}
+.recband .ww i{display:block;width:2px;background:#fff;border-radius:1px;align-self:center;flex:none}
+.recband .go-round{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.recband .go-round svg{width:22px;height:22px;fill:none;stroke:var(--pink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin:0}
+
+.quick3{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quick3 > *{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;background:none;border:0;border-radius:0;box-shadow:none;min-height:68px}
+.quick3 > * + *{border-left:1px solid var(--line)}
+.quick3 .ico{width:28px;height:28px;stroke-width:1.7}
+
+.sec-h{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.04em;margin:2px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--rule);color:var(--ink)}
+
+.rrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;box-shadow:none;border-radius:0}
+.rrow .th{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--badge);flex:none}
+.rrow .th.ico-ph{display:grid;place-items:center;color:var(--sub)}
+.rrow .m{flex:1;min-width:0}
+.rrow .rname{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.rrow .qt{display:block;font-family:var(--serif);font-weight:700;font-size:17.5px;letter-spacing:.04em;line-height:1.4;margin:2px 0 3px;color:var(--ink)}
+.rrow .meta{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+.rrow .kinds2{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;font-size:12px;color:var(--ink)}
+.rrow .kinds2 .ki{display:inline-flex;align-items:center;gap:4px;background:none;padding:0;border:0;color:var(--ink);font-weight:700}
+.rrow .kinds2 .ki .ico{width:14px;height:14px;stroke-width:1.7;color:var(--ink)}
+.rrow .go{color:var(--ink);font-size:18px;opacity:.45;margin-left:4px;font-weight:700}
+
+#recentList .rrow{padding:7px 0}
+#recentList .rrow .th{width:72px;height:52px;border-radius:10px}
+#recentList .rrow .qt{font-size:16.5px;margin:0 0 2px}
+
+.slimlinks{display:flex;flex-direction:column;gap:0;margin:12px 0 16px;border-top:1px solid var(--line)}
+.slimlinks a,.slimlinks button{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;background:none;width:100%;text-align:left}
+.slimlinks .go{color:var(--pink)}
+
+.fine{font-size:11.5px;color:var(--faint);line-height:1.7;margin-top:18px}
+
+/* records list */
+.bar-lite{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.bar-lite .brandline{flex:1;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink);min-width:0}
+.bar-lite .brandline b{font-family:var(--serif);font-weight:700;letter-spacing:.18em;margin-right:6px}
+.bar-lite .demo{font-size:10.5px;font-weight:700;color:var(--pink);border:1px solid var(--pink-line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.bell{width:36px;height:36px;display:grid;place-items:center;color:var(--ink);background:none;border:0}
+.bell svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.reclist-h{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}
+.reclist-h h1{font-family:var(--serif);font-weight:700;font-size:40px;letter-spacing:.08em;color:var(--ink)}
+.reclist-h .n{font-size:13px;color:var(--ink);font-weight:700}
+
+.search{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--ink);padding:8px 0 8px;margin:0 0 14px}
+.search svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6;flex:none}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none;padding:0;font-weight:700}
+.search input::placeholder{color:var(--faint);font-weight:400}
+
+.r-tabs{display:flex;gap:18px;margin:0 -20px 8px;padding:0 20px;border-bottom:1px solid var(--line)}
+.r-tabs button{padding:8px 0 10px;font-size:14px;font-weight:700;color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px}
+.r-tabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+
+.btn-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--pink);color:#fff;border-radius:14px;padding:16px 16px;font-size:16px;font-weight:700;letter-spacing:.06em;margin:18px 0 8px}
+
+/* detail */
+.det-head{display:flex;align-items:center;justify-content:center;position:relative;padding:6px 0 12px;margin:0 -20px 16px;padding-left:20px;padding-right:20px;border-bottom:1.5px solid var(--ink)}
+.det-head h1{font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.det-head .back{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:auto;min-width:32px;height:auto;padding:4px 8px;display:grid;place-items:center;background:none!important;box-shadow:none!important;border-radius:0!important;border:0;color:var(--ink);font-size:24px;font-weight:700;line-height:1}
+.det-head .back .ico{display:none}
+.det-who{font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink)}
+.det-sub{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.det-quote{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.4;letter-spacing:.04em;margin:0 0 16px;color:var(--ink)}
+.det-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 0 18px}
+.det-photos img{width:100%;aspect-ratio:141/159;object-fit:cover;border-radius:4px;background:var(--badge)}
+.player-row{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+.player-row .play{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.player-row .play svg{width:16px;height:16px;fill:#fff;stroke:none;margin-left:2px}
+.player-row .bars{flex:1;display:flex;align-items:center;gap:2px;height:36px}
+.player-row .bars i{width:3px;background:var(--pink);border-radius:1px;display:block;align-self:center}
+.player-row .dur{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.badge-demo{font-size:10.5px;font-weight:700;color:var(--sub);background:var(--badge);border-radius:999px;padding:3px 8px;flex:none}
+
+.kart-h{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.04em;margin:8px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
+.ktab th{text-align:left;font-weight:500;color:var(--sub);width:34%;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ktab td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:700}
+.dmemo{font-size:14.5px;line-height:1.75;color:var(--ink);margin:0 0 18px;font-weight:700}
+
+.det-actions{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.det-actions .btn-add{margin:0;flex:1}
+.btn-edit{flex:none;border:0;background:none;box-shadow:none;border-radius:0;padding:8px 4px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.det-link{display:inline-block;color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:4px 0 16px;background:none;border:0;padding:0}
+
+/* tab bar */
+.tabbar{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:40;
+  background:#fff;border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  justify-content:space-around;align-items:stretch}
+body[data-view="home"] .tabbar,
+body[data-view="smile"] .tabbar,
+body[data-view="drafts"] .tabbar,
+body[data-view="settei"] .tabbar{display:flex}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;font-size:11px;font-weight:700;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent;border-radius:0}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--pink);border-bottom-color:var(--pink)}
+
+/* old daycard if leftover */
+.daycard{display:none}
+
 </style>
 </head>
-<body>
+<body data-view="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500h3.200L8.800 6h6.400l1.600 2.500H20v10H4z"/><circle cx="12" cy="13.200" r="3.300"/></symbol>
@@ -819,63 +972,47 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     <div class="top">
       <div class="brand">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
       <span class="sample">見本</span>
-      <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/P36.jpg" alt=""></button>
+      <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/r_avatar_top.webp" alt=""></button>
     </div>
-    <h1 class="hello"><small><img class="slogo" src="img/logo_sample.svg" alt="ロゴ">プライベートエステ みほん</small>今日も、おつかれさまです。</h1>
+    <div class="shop-row"><img class="shop-av" src="img/r_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
+    <hr class="rule">
+    <h1 class="hello">今日も、<br>お疲れ様です。</h1>
 
-    <button type="button" class="daycard" id="openCal" aria-label="今月の記録カレンダーを開く"><span class="dd"><b id="todayMD">11/29</b><small id="todayW">(日)</small><span class="hh">♡</span></span><span class="dl">記録した日を見る<svg class="ico"><use href="#i-heart"/></svg></span></button>
+    <button type="button" class="dayrow" id="openCal" aria-label="今月の記録カレンダーを開く">
+      <span class="daypill">📅 <b id="todayMD">11/30</b> <small id="todayW">(月)</small> <span class="ch">⌄</span></span>
+      <span class="dllink">記録した日を見る →</span>
+    </button>
 
     <div class="nums">
       <button type="button" class="nb" data-n="visit"><div class="k"><svg class="ico"><use href="#i-user"/></svg>今日の来店</div><div class="v"><span id="nv-visit">6</span><small>人</small></div><span class="pen">タップで入力</span></button>
       <button type="button" class="nb" data-n="new"><div class="k"><svg class="ico"><use href="#i-new"/></svg>新規</div><div class="v"><span id="nv-new">2</span><small>人</small></div><span class="pen">タップで入力</span></button>
       <button type="button" class="nb" data-n="sales"><div class="k"><svg class="ico"><use href="#i-yen"/></svg>今日の売上</div><div class="v"><span id="nv-sales">72,600</span><small>円</small></div><span class="pen">タップで入力</span></button>
     </div>
-    <p class="numnote" id="numnote">数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。</p>
+    <p class="numnote" id="numnote">数字は見本です。入力は任意・保存されません。</p>
 
-    <article class="today">
-      <div class="ph"><span class="tag">今日やること</span><img src="img/P30c.jpg" alt="" width="900" height="506" decoding="sync" fetchpriority="high"></div>
-      <div class="body">
-        <h2>今日のお客様の、<br>喜びの声を記録します</h2>
-        <p>施術中やお帰りの前の会話を、そのまま録音できます。写真（10枚まで）、動画（3本まで）、カルテ、メモも一緒に残せます。残した声・写真・動画・カルテ・メモは、広告とLPづくりに使えます。</p>
-        <button type="button" class="btn primary" id="startVoice"><svg class="ico"><use href="#i-mic"/></svg>声を記録する</button>
-        <label class="btn pickmain" for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>スマホの写真・動画を選ぶ</label>
-        <div class="two">
-          <label class="mini" for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで撮る</label>
-          <label class="mini" for="cam" id="shootKarte" role="button"><svg class="ico"><use href="#i-karte"/></svg>カルテを撮る</label>
-        </div>
-        <div class="demos"><button type="button" class="demolink" id="useSample">デモ用の写真を使う</button></div>
-      </div>
-    </article>
+    <button type="button" class="recband" id="startVoice" aria-label="声を録音する">
+      <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0"/><path d="M12 16.5v3.5M9 20.5h6"/></svg>
+      <span class="tx"><span class="k">RECORD</span><span class="t">声を録音する</span>
+        <span class="ww" aria-hidden="true"><i style="height:6px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:15px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i></span>
+      </span>
+      <span class="go-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12"/><path d="M13 6l6 6-6 6"/></svg></span>
+    </button>
+    <div class="quick3">
+      <label for="roll" id="pickRoll" role="button"><svg class="ico"><use href="#i-roll"/></svg>写真・動画</label>
+      <label for="cam" id="shoot" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラ</label>
+      <button type="button" id="openMemo"><svg class="ico"><use href="#i-karte"/></svg>メモ・カルテ</button>
+    </div>
 
-    <div class="sec">お客様の笑顔DB</div>
-    <button type="button" class="stock" id="openSmile" aria-label="お客様の笑顔DBの見本一覧を開く">
-      <div class="num">24<small>こ</small></div>
-      <div class="lbl"><b>あなたのサロンデータ（見本）</b>喜びの声・写真・動画・カルテ・メモ</div>
-      <span class="go">›</span>
-    </button>
-    <div class="sec">広告とLPの見本</div>
-    <button type="button" class="adx-teaser" id="openAds" aria-label="広告とLPの見本を開く">
-      <div class="row">
-        <div class="thumbs">
-          <img src="img/d02_miel_sq.webp" alt="">
-          <img src="img/d01_nemu_sq.webp" alt="">
-          <img src="img/d07_irolash_sq.webp" alt="">
-          <img src="img/d09_etoile_sq.webp" alt="">
-        </div>
-        <div class="tx"><b>こんな広告とLPができます</b>
-        <span>フェイシャル・ヘッドスパ・まつげなどの見本。Meta広告と、スマホのLPです。</span></div>
-        <span class="go">›</span>
-      </div>
-    </button>
-    <a class="setrow galrow" href="gallery.html" id="openGallery">
-      <svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg>
-      <span><b>クリエイティブ一覧</b><span>9デザインの正方形と縦長を、まとめて見られます（見本）</span></span>
-      <span class="go" style="margin-left:auto;font-size:22px;color:var(--pink)">›</span>
-    </a>
+    <h2 class="sec-h">最近の記録</h2>
+    <div id="recentList"></div>
+
+    <div class="slimlinks">
+      <button type="button" id="openAds" aria-label="広告とLPの見本を開く">広告とLPの見本<span class="go">→</span></button>
+      <a href="gallery.html" id="openGallery">クリエイティブ一覧<span class="go">→</span></a>
+    </div>
     <div id="draftHome" class="hide" hidden></div>
     <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
-    <button type="button" class="setrow" id="openSet2"><svg class="ico"><use href="#i-gear"/></svg><span><b>サロンの設定（見本）</b><span>メニューとロゴを、サロンごとに登録できます</span></span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-11-30（v7f）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-11-30（v7h）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -1077,26 +1214,36 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 
   <!-- ===== 画面5：お客様の笑顔DB（見本一覧） ===== -->
   <section class="view" id="v-smile">
-    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
-    <div class="head">
-      <button type="button" class="back" id="backS1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
-      <h1>お客様の笑顔DB</h1><span class="sample">見本</span>
+    <div class="bar-lite">
+      <div class="brandline"><b>GRAN</b> | おまかせマーケティング® <span class="demo">デモ</span></div>
+      <button type="button" class="bell" id="bellBtn" aria-label="お知らせ（見本）">
+        <svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5L20 19H4z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
+      </button>
     </div>
-    <p class="lead2">残した記録の見本です（架空）。お名前や連絡先は入れません。ここでは<span class="nw">お客様A・B…</span>と表示しています。</p>
+    <div class="shop-row"><img class="shop-av" src="img/r_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
+    <div class="reclist-h"><h1>記録</h1><span class="n">24件</span></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <input type="search" id="smileQ" placeholder="記録を検索" aria-label="記録を検索" enterkeyhint="search">
+    </div>
+    <div class="r-tabs" id="smileTabs" role="tablist">
+      <button type="button" class="on" data-f="all">すべて</button>
+      <button type="button" data-f="voice">声</button>
+      <button type="button" data-f="media">写真・動画</button>
+      <button type="button" data-f="memo">メモ</button>
+    </div>
     <div id="smileList"></div>
-    <p class="fine">一覧は見本の<span id="smileN">6</span>件です。ホームの「24こ」も見本の数字です。<br>保存も送信もしません。</p>
+    <button type="button" class="btn-add" id="newRec">＋ 新しい記録</button>
+    <p class="fine">一覧は見本です。お名前や連絡先は入れません。保存も送信もしません。</p>
   </section>
 
-  <!-- ===== 画面6：記録1件（見本） ===== -->
   <section class="view" id="v-smiled">
-    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
-    <div class="head">
-      <button type="button" class="back" id="backS2" aria-label="一覧にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
-      <h1>記録の中身</h1><span class="sample">見本</span>
+    <div class="det-head">
+      <button type="button" class="back" id="backS2" aria-label="一覧にもどる"><span aria-hidden="true">&lt;</span></button>
+      <h1>記録の詳細</h1>
     </div>
     <div id="smileDetail"></div>
   </section>
-
 
   <section class="view" id="v-ads">
     <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
@@ -1106,13 +1253,14 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
     </div>
     <div class="adx-wrap">
       <p class="adx-lead">あなたの素材から、<b>こんな広告とLPができます</b>。残した声・写真・動画・カルテ・メモをもとに、GRANが裏側で作ります（見本）。配信も投稿もしません。業種のタブで切り替えて見てください。</p>
-      <p class="adx-gal"><a href="gallery.html">クリエイティブ一覧を見る</a>（9デザイン・18点）</p>
+      <p class="adx-gal"><a href="gallery.html">クリエイティブ一覧を見る</a>（10デザイン・20点）</p>
       <b class="adx-fontboot" aria-hidden="true">あ</b>
 <div class="adx-tabs" role="tablist">
 <button type="button" class="adx-tab on" data-ind="facial">フェイシャル</button>
 <button type="button" class="adx-tab" data-ind="head">ヘッドスパ</button>
 <button type="button" class="adx-tab" data-ind="lash">まつげ</button>
 <button type="button" class="adx-tab" data-ind="bridal">ブライダル</button>
+<button type="button" class="adx-tab" data-ind="epil">光脱毛</button>
 <button type="button" class="adx-tab" data-ind="recruit">求人</button>
 </div>
 <div class="adx-pane on" data-ind="facial">
@@ -1524,6 +1672,50 @@ LILASのうるおいフェイシャル。</span><span class="rest">
         </div>
         </div>
 </div>
+
+<div class="adx-pane" data-ind="epil">
+<div class="adx-shop"><span class="avtxt" style="background:#245C82" aria-hidden="true">S</span><div>
+        <b>SERA beauty salon</b><small>エステの光脱毛／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#245C82" aria-hidden="true">S</span>
+              <div class="nm"><b>sera_beauty</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【総額49,800円（例）】
+自己処理の時間を、私の時間へ。
+VIO光脱毛 5回プラン。</span><span class="rest">
+店名・プラン・料金は架空の見本です。医療脱毛ではありません。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#光脱毛 #エステ #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d06_sera_sq.webp" alt="SERA beauty salonの光脱毛のフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>総額 49,800円（例）</b><small>5回プラン・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。医療脱毛ではなく、エステの光脱毛の見本です。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d06_sera_fv.webp" alt="SERA beauty salonのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>VIO光脱毛 5回プラン<span>エステの光脱毛</span></td><td class="yen">49,800円</td></tr></tbody></table>
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。医療脱毛ではありません。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
 <p class="adx-note">店名・駅名・写真・文章・料金はすべて架空の見本です。料金には「（例）」を付けています。画像の中の料金も例です。効果を言い切る表現としてお読みにならないでください。広告の配信も、予約や応募の送信もしません。</p>
     </div>
   </section>
@@ -1533,9 +1725,13 @@ LILASのうるおいフェイシャル。</span><span class="rest">
     <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
     <div class="head">
       <button type="button" class="back" id="backD1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
-      <h1>最近できた下書き</h1><span class="sample">見本</span>
+      <h1>制作物</h1><span class="sample">見本</span>
     </div>
     <p class="lead2">記録からできた下書きの見本です（架空）。インスタの投稿・リール・ホットペッパーのブログがあります。</p>
+    <div class="slimlinks">
+      <button type="button" id="openAdsFromDrafts" aria-label="広告とLPの見本を開く">広告とLPの見本<span class="go">→</span></button>
+      <a href="gallery.html">クリエイティブ一覧（10デザイン）<span class="go">→</span></a>
+    </div>
     <div id="draftList"></div>
     <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。</span></div>
   </section>
@@ -1608,6 +1804,12 @@ LILASのうるおいフェイシャル。</span><span class="rest">
   <div class="making" id="making"><div><div class="ring"></div><b>下書きをつくっています</b></div></div>
   <div class="toast" id="toast"></div>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="メインメニュー">
+  <button type="button" data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5 20 11.5v8H15v-5h-6v5H4z"/></svg>ホーム</button>
+  <button type="button" data-go="smile"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16.5" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>記録</button>
+  <button type="button" data-go="drafts"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4.5M9.5 12h6M9.5 15.5h6"/></svg>制作物</button>
+  <button type="button" data-go="settei"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.8v2.2M12 18v2.2M4.8 7.2l1.6 1.6M17.6 15.2l1.6 1.6M3.8 12h2.2M18 12h2.2M4.8 16.8l1.6-1.6M17.6 8.8l1.6-1.6"/></svg>設定</button>
+</nav>
 
 <script>
 /* 見本用の動きだけ。通信はしない。保存もしない（localStorage なども使わない）。
@@ -1627,7 +1829,16 @@ LILASのうるおいフェイシャル。</span><span class="rest">
     $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+name)});
     window.scrollTo(0,0);
     document.body.setAttribute('data-view',name);
+    var tab = {home:'home',smile:'smile',drafts:'drafts',settei:'settei'}[name];
+    $$('#tabbar [data-go]').forEach(function(b){ b.classList.toggle('on', !!tab && b.getAttribute('data-go')===tab); });
   }
+  if($('#tabbar')) $('#tabbar').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-go]'); if(!b) return;
+    go(b.getAttribute('data-go'));
+  });
+  on('#bellBtn',function(){ toast('見本のため、お知らせはありません') });
+  on('#newRec',function(){ go('nokosu') });
+  on('#openMemo',function(){ setKind('memo'); go('nokosu'); setTimeout(function(){ var m=$('#memoIn'); if(m) m.focus(); }, 50); });
   function on(sel,fn){var e=$(sel); if(e) e.addEventListener('click',function(ev){try{fn.call(e,ev)}catch(err){toast('うまく動きませんでした。もう一度押してください')}})}
   function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 
@@ -1797,9 +2008,8 @@ LILASのうるおいフェイシャル。</span><span class="rest">
     if(kind==='both' && pf && vf){ stopOpen(ev,'写真は10枚、動画は3本まで入っています。足すときは、先にどれかを消してください。'); return }
     st.nextKind= kind==='karte' ? 'karte' : 'photo';
   } }
-  ['#shoot','#shoot2','#pickRoll','#pickRoll2'].forEach(function(id){ $(id).addEventListener('click',guard('both')) });
-  $('#shootV').addEventListener('click',guard('video'));
-  $('#shootKarte').addEventListener('click',function(ev){ if(st.photos.length>=MAX_PHOTOS){ stopOpen(ev,FULL_P) } else { st.nextKind='karte' } });
+  ['#shoot','#shoot2','#pickRoll','#pickRoll2','#shootV'].forEach(function(id){ var e=$(id); if(e) e.addEventListener('click', guard(id==='#shootV'?'video':'both')); });
+  var sk=$('#shootKarte'); if(sk) sk.addEventListener('click',function(ev){ if(st.photos.length>=MAX_PHOTOS){ stopOpen(ev,FULL_P) } else { st.nextKind='karte' } });
   function onFiles(){
     var inp=this, fs=Array.prototype.slice.call(inp.files||[]);
     inp.value='';
@@ -2055,7 +2265,7 @@ LILASのうるおいフェイシャル。</span><span class="rest">
   function drawNums(){
     var any=false;
     Object.keys(NUM0).forEach(function(k){ $('#nv-'+k).textContent=yen(st.nums[k]); $('#nv-'+k).parentNode.classList.toggle('sm',yen(st.nums[k]).length>6); var ed=st.nums[k]!==NUM0[k]; if(ed) any=true; $('.nb[data-n="'+k+'"]').classList.toggle('edited',ed) });
-    $('#numnote').textContent= any ? '入れた数字は、この画面の中だけです。保存も送信もしません。閉じると見本の数字にもどります。' : '数字は見本（架空）です。タップすると入れられます。入れなくても進めます。保存はしません。';
+    $('#numnote').textContent= any ? '入れた数字は、この画面の中だけです。保存されません。' : '数字は見本です。入力は任意・保存されません。';
   }
   function drawSheet(){ var d=NUMDEF[ns.k]; $('#nsT').textContent=d.t; $('#nsV').textContent=yen(ns.v); $('#nsU').textContent=d.u; $('#nsStepM').textContent=yen(d.step); $('#nsStepP').textContent=yen(d.step) }
   function openNum(k){ ns.k=k; ns.v=st.nums[k]; ns.fresh=true; drawSheet(); $('#numSheet').classList.add('on') }
@@ -2172,17 +2382,19 @@ LILASのうるおいフェイシャル。</span><span class="rest">
   /* ---------- お客様の笑顔DB・最近できた下書き（見本一覧。すべて架空。保存も送信もしない） ---------- */
   var WD=['日','月','火','水','木','金','土'];
   function ago(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')' }
+  function dayMD(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'/'+d.getDate(); }
+  function dayLong(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
   var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>';
   var SMILE=[
-    {id:'A',ago:0,age:'30代',menu:'フェイシャル 90分',q:'「ひとりの時間って感じ」',voice:'2:14',photos:['img/sample.jpg','img/P30c.jpg','img/P06.jpg'],videos:[],
-     karte:[['肌のようす','乾燥しやすい（ご本人のお話）'],['好み','香りは弱め。お話は少なめ'],['次の希望','年内にもう一度']],memo:'お仕事帰りのご来店。個室が静かで落ち着くとのこと。',draft:'d1'},
-    {id:'B',ago:1,age:'40代',menu:'ヘッドスパ 60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',photos:['img/P06.jpg'],videos:['img/P06.jpg'],
+    {id:'A',ago:0,age:'30代',menu:'フェイシャル90分',q:'「ひとりの時間って感じ」',voice:'2:14',listThumb:'img/r_list_a.webp',homeThumb:'img/r_home1.webp',photos:['img/r_detail_1.webp','img/r_detail_2.webp','img/r_detail_3.webp'],videos:[],
+     karte:[['肌のようす','乾燥しやすい'],['好み','香りは弱め'],['次の希望','年内にもう一度']],memo:'お仕事帰り。静かな個室がお気に入り。',draft:'d1'},
+    {id:'B',ago:1,age:'40代',menu:'ボディ60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',listThumb:'img/r_list_b.webp',homeThumb:'img/r_home2.webp',photos:['img/r_list_b.webp'],videos:[],
      karte:[['好み','お湯は少しぬるめ'],['気をつけること','首を長く傾けない']],memo:'',draft:'d2'},
-    {id:'C',ago:2,age:'20代',menu:'ブライダル 準備コース',q:'「式までに、あと3回来たいです」',voice:'',photos:['img/P33a.jpg','img/sample.jpg'],videos:[],
+    {id:'C',ago:2,age:'20代',menu:'ブライダル',q:'「式までに、あと3回来たいです」',voice:'',listThumb:'img/r_list_c.webp',homeThumb:'img/r_list_c.webp',photos:['img/r_list_c.webp','img/r_detail_2.webp'],videos:[],
      karte:[['日程','挙式は3月（ご本人のお話）'],['肌のようす','季節の変わり目に敏感になる']],memo:'次回の予約を一緒に決めた。式場の名前は書かない。',draft:'d4'},
-    {id:'D',ago:3,age:'50代',menu:'ボディ 90分',q:'「ここに来ると、ほっとします」',voice:'0:48',photos:[],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
-    {id:'E',ago:5,age:'30代',menu:'フェイシャル 60分',q:'「お部屋の香りが好きです」',voice:'',photos:['img/P36.jpg'],videos:['img/P36.jpg'],karte:[],memo:'',draft:''},
-    {id:'F',ago:7,age:'40代',menu:'フェイシャル 90分',q:'「お昼休みにも来やすいです」',voice:'1:32',photos:['img/P25.jpg','img/P30c.jpg'],videos:[],
+    {id:'D',ago:3,age:'50代',menu:'ボディ90分',q:'「ここに来ると、ほっとします」',voice:'0:48',listThumb:'img/r_list_d.webp',homeThumb:'img/r_list_d.webp',photos:['img/r_list_d.webp'],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
+    {id:'E',ago:5,age:'30代',menu:'フェイシャル60分',q:'「お部屋の香りが好きです」',voice:'',listThumb:'img/r_list_e.webp',homeThumb:'img/r_list_e.webp',photos:['img/r_list_e.webp'],videos:['img/r_home2.webp'],karte:[],memo:'',draft:''},
+    {id:'F',ago:7,age:'40代',menu:'フェイシャル90分',q:'「お昼休みにも来やすいです」',voice:'1:32',listThumb:'img/r_list_f.webp',homeThumb:'img/r_list_f.webp',photos:['img/r_list_f.webp','img/r_home1.webp'],videos:[],
      karte:[['好み','60分で戻れる日を選びたい']],memo:'平日の昼の枠を気に入ってくださった。',draft:'d5'}
   ];
   var DRAFTS=[
@@ -2199,31 +2411,78 @@ LILASのうるおいフェイシャル。</span><span class="rest">
      body:['「お昼休みにも来やすいです」と話してくださったお客様がいらっしゃいます。','平日の昼には、60分のフェイシャルの枠を用意しています。お着替えの時間も含めて、ご案内します。','空いている枠は、ホットペッパービューティーのご予約ページでご確認ください。']}
   ];
   var KN={ig:'インスタの投稿',reel:'インスタのリール',hp:'ホットペッパーのブログ'}, KH={ig:'インスタの投稿',reel:'リール',hp:'ホットペッパー'};
-  function kindsOf(r){ var k=[]; if(r.voice) k.push('声 '+r.voice); if(r.photos.length) k.push('写真 '+r.photos.length+'枚'); if(r.videos.length) k.push('動画 '+r.videos.length+'本'); if(r.karte.length) k.push('カルテ'); if(r.memo) k.push('メモ'); return k }
-  function thumb(src,ico){ return src? '<img class="th" src="'+esc(src)+'" alt="">' : '<span class="th"><svg class="ico"><use href="#'+ico+'"/></svg></span>' }
-  function drawSmileList(){
-    $('#smileList').innerHTML=SMILE.map(function(r){
-      return '<button type="button" class="srow" data-s="'+r.id+'">'+thumb(r.photos[0],'i-mic')+'<span class="m"><span class="d1 nw"><b>お客様'+r.id+'</b>　'+ago(r.ago)+'　'+r.age+'</span><span class="d1 nw">'+esc(r.menu)+'</span><span class="q2" style="display:block">'+esc(r.q)+'</span><span class="kinds2">'+kindsOf(r).map(function(x){return '<span>'+x+'</span>'}).join('')+'</span></span><span class="go">›</span></button>';
-    }).join('');
-    $('#smileN').textContent=SMILE.length;
-    $$('#smileList .srow').forEach(function(b){ b.addEventListener('click',function(){ openSmile(b.getAttribute('data-s')) }) });
+  function kindsIcons(r){
+    var k=[];
+    if(r.voice) k.push('<span class="ki"><svg class="ico"><use href="#i-mic"/></svg>'+r.voice+'</span>');
+    if(r.photos.length) k.push('<span class="ki"><svg class="ico"><use href="#i-photo"/></svg>写真'+r.photos.length+'枚</span>');
+    if(r.videos.length) k.push('<span class="ki"><svg class="ico"><use href="#i-video"/></svg>動画'+r.videos.length+'本</span>');
+    if(r.karte.length) k.push('<span class="ki"><svg class="ico"><use href="#i-karte"/></svg>カルテ</span>');
+    if(r.memo) k.push('<span class="ki"><svg class="ico"><use href="#i-memo"/></svg>メモ</span>');
+    return k;
   }
+  function thumbOf(r, which){
+    var src = which==='home' ? (r.homeThumb||r.listThumb||r.photos[0]||'') : (r.listThumb||r.photos[0]||'');
+    return src? '<img class="th" src="'+esc(src)+'" alt="">' : '<span class="th ico-ph"><svg class="ico"><use href="#i-photo"/></svg></span>';
+  }
+  function kindsOf(r){ var k=[]; if(r.voice) k.push('声 '+r.voice); if(r.photos.length) k.push('写真 '+r.photos.length+'枚'); if(r.videos.length) k.push('動画 '+r.videos.length+'本'); if(r.karte.length) k.push('カルテ'); if(r.memo) k.push('メモ'); return k }
+  function thumb(src,ico){ return src? '<img class="th" src="'+esc(src)+'" alt="">' : '<span class="th ico-ph"><svg class="ico"><use href="#'+ico+'"/></svg></span>' }
+  function waveBars(){ var h=[8,16,28,14,22,10,18,30,12,24,9,20,15,27,11,19,29,13,21,8,17,25,10,22,14,28,12,18]; return h.map(function(x){return '<i style="height:'+x+'px"></i>'}).join('') }
+  var smileFilter='all', smileQ='';
+  function passSmile(r){
+    if(smileFilter==='voice' && !r.voice) return false;
+    if(smileFilter==='media' && !r.photos.length && !r.videos.length) return false;
+    if(smileFilter==='memo' && !r.memo && !r.karte.length) return false;
+    if(smileQ){ var hay=('お客様'+r.id+' '+r.q+' '+r.menu+' '+(r.memo||'')).toLowerCase(); if(hay.indexOf(smileQ)<0) return false; }
+    return true;
+  }
+  function recCard(r){
+    return '<button type="button" class="rrow" data-s="'+r.id+'">'+thumbOf(r,'list')+'<span class="m"><span class="rname">お客様'+r.id+'</span><span class="qt">'+esc(r.q)+'</span><span class="meta">'+dayMD(r.ago)+'・'+esc(r.menu)+'</span><span class="kinds2">'+kindsIcons(r).join('')+'</span></span><span class="go">›</span></button>';
+  }
+  function recCardHome(r){
+    var meta=[dayMD(r.ago)];
+    if(r.voice) meta.push('声 '+r.voice);
+    if(r.photos.length) meta.push('写真'+r.photos.length+'枚');
+    else if(r.videos.length) meta.push('動画'+r.videos.length+'本');
+    return '<button type="button" class="rrow" data-s="'+r.id+'">'+thumbOf(r,'home')+'<span class="m"><span class="qt">'+esc(r.q)+'</span><span class="meta">'+meta.join('・')+'</span></span><span class="go">›</span></button>';
+  }
+  function drawSmileList(){
+    var rows=SMILE.filter(passSmile);
+    var empty = rows.length? '' : '<p class="fine">該当する記録はありません（見本）。</p>';
+    $('#smileList').innerHTML=rows.map(recCard).join('')+empty;
+    $$('#smileList .rrow').forEach(function(b){ b.addEventListener('click',function(){ openSmile(b.getAttribute('data-s')) }) });
+    var rec=$('#recentList');
+    if(rec){ rec.innerHTML=SMILE.slice(0,2).map(recCardHome).join(''); $$('#recentList .rrow').forEach(function(b){ b.addEventListener('click',function(){ openSmile(b.getAttribute('data-s')) }) }); }
+  }
+  if($('#smileTabs')) $('#smileTabs').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-f]'); if(!b) return;
+    smileFilter=b.getAttribute('data-f');
+    $$('#smileTabs button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    drawSmileList();
+  });
+  if($('#smileQ')) $('#smileQ').addEventListener('input',function(){ smileQ=(this.value||'').trim().toLowerCase(); drawSmileList(); });
   function openSmile(id){
     var r=SMILE.filter(function(x){return x.id===id})[0]; if(!r) return;
-    var h='<div class="dcard"><div class="dmeta"><b>お客様'+r.id+'</b><span>'+ago(r.ago)+'</span><span>'+r.age+'</span><span>'+esc(r.menu)+'</span></div><div class="dquote">'+esc(r.q)+'</div><div class="kinds2">'+kindsOf(r).map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>';
-    if(r.voice) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-mic"/></svg>喜びの声</div><div class="fakeplay"><i>'+PLAY+'</i><span class="bar2"></span><b>'+r.voice+'</b></div><p class="fine" style="margin-top:6px;text-align:left">見本のため、音は入っていません。</p></div>';
+    var h='<p class="det-who">お客様'+r.id+'</p><p class="det-sub">'+dayLong(r.ago)+'・'+esc(r.menu)+'</p><p class="det-quote">'+esc(r.q)+'</p>';
     if(r.photos.length||r.videos.length){
-      h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-photo"/></svg>写真・動画</div><div class="dgrid">';
-      r.photos.forEach(function(u){ h+='<div><img src="'+esc(u)+'" alt=""></div>' });
-      r.videos.forEach(function(u){ h+='<div><img src="'+esc(u)+'" alt=""><span class="vb">動画 0:12</span></div>' });
-      h+='</div></div>';
+      h+='<div class="det-photos">';
+      r.photos.forEach(function(u){ h+='<img src="'+esc(u)+'" alt="">' });
+      r.videos.forEach(function(u){ h+='<img src="'+esc(u)+'" alt="動画の見本">' });
+      h+='</div>';
     }
-    if(r.karte.length) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-karte"/></svg>カルテ（見本）</div><table class="ktab">'+r.karte.map(function(k){return '<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table></div>';
-    if(r.memo) h+='<div class="dcard"><div class="k"><svg class="ico"><use href="#i-memo"/></svg>メモ</div><p class="dmemo">'+esc(r.memo)+'</p></div>';
-    if(r.draft) h+='<button type="button" class="btn ghost" id="toDraft" style="margin-top:14px"><svg class="ico"><use href="#i-doc"/></svg>この記録からできた広告とLP</button>';
+    if(r.voice) h+='<div class="player-row"><button type="button" class="play" aria-label="再生（見本）" id="demoPlay">'+PLAY+'</button><span class="bars" aria-hidden="true">'+waveBars()+'</span><b class="dur">'+r.voice+'</b><span class="badge-demo">デモ音声</span></div>';
+    if(r.karte.length || r.memo){
+      h+='<h2 class="kart-h">カルテ・メモ</h2>';
+      if(r.karte.length) h+='<table class="ktab">'+r.karte.map(function(k){return '<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table>';
+      if(r.memo) h+='<p class="dmemo">'+esc(r.memo)+'</p>';
+    }
+    h+='<div class="det-actions"><button type="button" class="btn-add" id="addToRec">＋ この記録に追加</button><button type="button" class="btn-edit" id="editRec">✎ 編集</button></div>';
+    if(r.draft) h+='<button type="button" class="det-link" id="toDraft">この記録からできた制作物 →</button>';
     h+='<p class="fine">この記録は見本（架空）です。<br>お名前や連絡先は入れていません。保存も送信もしません。</p>';
     $('#smileDetail').innerHTML=h; go('smiled');
     if(r.draft) on('#toDraft',function(){ go('ads') });
+    on('#addToRec',function(){ toast('見本のため、ここでは追加できません') });
+    on('#editRec',function(){ toast('見本のため、ここでは編集できません') });
+    on('#demoPlay',function(){ toast('見本のため、音は入っていません') });
   }
   function draftRow(d){ return '<button type="button" class="rowx" data-d="'+d.id+'"><img src="'+esc(d.img)+'" alt=""><div><div class="k">'+KN[d.kind]+'<span class="st2">下書き</span></div><div class="v">'+esc(d.head||d.title||d.capB.replace(/<br>/g,''))+'</div></div><span class="go" style="color:var(--pink);font-size:22px;font-weight:700">›</span></button>' }
   function bindRows(sel,from){ $$(sel+' .rowx').forEach(function(b){ b.addEventListener('click',function(){ openDraft(b.getAttribute('data-d'),from) }) }) }

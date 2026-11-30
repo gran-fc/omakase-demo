@@ -13,11 +13,12 @@
 /* 見本の画面です。店名・人・数字・文章・写真はすべて架空です。
    iPhone の画面とはつながっていません。来場者の写真や声は、ここには届きません。通信も保存もしません。 */
 :root{
-  --bg:#FBF7F2; --paper:#FFFFFF; --beige:#F3EADF; --beige2:#E9DCCB; --line:#EADFD2;
-  --ink:#33292A; --sub:#6B5D5A; --faint:#8C7D78;
-  --pink:#D6336C; --pink2:#E65A88; --pink-soft:#FCE9EF; --pink-line:#F5C6D5;
-  --shadow:0 10px 30px rgba(120,84,60,.10), 0 2px 6px rgba(120,84,60,.06);
-  --shadow-s:0 4px 14px rgba(120,84,60,.08);
+  --bg:#FAFAFA; --paper:#FFFFFF; --beige:#F0ECEA; --beige2:#F0ECEA; --line:#D8D8DE;
+  --ink:#171717; --sub:#666666; --faint:#8A8A8A;
+  --pink:#E84F83; --pink2:#E84F83; --pink-soft:#FFF0F5; --pink-line:#F6A3BF;
+  --rule:#303030;
+  --shadow:0 8px 24px rgba(23,23,23,0.08);
+  --shadow-s:0 2px 8px rgba(23,23,23,0.08);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -413,8 +414,10 @@ td b{font-weight:900}
 /* v7c 広告・LP見本。店名・文章・料金は架空。（例）は見本の料金。配信・投稿はしない。 */
 @font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ShipporiMincho-Regular.woff2") format("woff2")}
 @font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ShipporiMincho-Medium.woff2") format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/ShipporiMincho-Bold.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/NotoSansJP-Regular.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/NotoSansJP-Medium.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/NotoSansJP-Bold.woff2") format("woff2")}
 
 .adx-fontboot{position:absolute;width:0;height:0;overflow:hidden;clip:rect(0,0,0,0);font-family:"Shippori Mincho";font-weight:500}
 .adx-wrap{margin:0 0 8px;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Hiragino Mincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo",sans-serif;--ink2:#3a322c;--cream:#f6f1eb;--accent:#c48a5a}
@@ -747,7 +750,7 @@ td b{font-weight:900}
       <button data-s="8"><span class="n">8</span>データベースへの入り方</button>
     </nav>
     <a class="gallink" href="gallery.html">クリエイティブ一覧</a>
-    <div class="foot">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-11-30（v7f）</div>
+    <div class="foot">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-11-30（v7h）</div>
   </aside>
 
   <main class="main">
@@ -815,7 +818,7 @@ td b{font-weight:900}
     <!-- 3 案 -->
     <section class="step" data-s="3">
       <div class="ttl"><span class="n">3</span><h1>広告とLPの原案を作ります<span class="tagm">見本</span></h1></div>
-      <p class="lede">お客様Aの言葉「ひとりの時間」「仕事帰り」をもとに、AIがMeta広告とLPの原案を作りました。原案はサロンのアプリに届き、オーナーがAIと相談して直せます。業種（フェイシャル／ヘッドスパ／まつげ／ブライダル／求人）は、下のタブで切り替えられます。</p>
+      <p class="lede">お客様Aの言葉「ひとりの時間」「仕事帰り」をもとに、AIがMeta広告とLPの原案を作りました。原案はサロンのアプリに届き、オーナーがAIと相談して直せます。業種（フェイシャル／ヘッドスパ／まつげ／ブライダル／光脱毛／求人）は、下のタブで切り替えられます。</p>
       <p class="galline"><a class="galbtn" href="gallery.html">クリエイティブ一覧を見る</a></p>
       <div class="adx-wrap">
       
@@ -825,6 +828,7 @@ td b{font-weight:900}
 <button type="button" class="adx-tab" data-ind="head">ヘッドスパ</button>
 <button type="button" class="adx-tab" data-ind="lash">まつげ</button>
 <button type="button" class="adx-tab" data-ind="bridal">ブライダル</button>
+<button type="button" class="adx-tab" data-ind="epil">光脱毛</button>
 <button type="button" class="adx-tab" data-ind="recruit">求人</button>
 </div>
 <div class="adx-pane on" data-ind="facial">
@@ -1236,6 +1240,49 @@ LILASのうるおいフェイシャル。</span><span class="rest">
         </div>
         </div>
 </div>
+<div class="adx-pane" data-ind="epil">
+<div class="adx-shop"><span class="avtxt" style="background:#245C82" aria-hidden="true">S</span><div>
+        <b>SERA beauty salon</b><small>エステの光脱毛／東京・みほん駅 徒歩4分（架空）／この画面は見本です</small>
+        </div></div>
+        <div class="adx-grid">
+        <div class="adx-item">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-ig">
+            <div class="adx-ig-hd"><span class="adx-av txt" style="background:#245C82" aria-hidden="true">S</span>
+              <div class="nm"><b>sera_beauty</b><small>広告</small></div>
+              <span class="adx-more" aria-hidden="true">···</span></div>
+            <p class="adx-pri"><span class="adx-pri-body">【総額49,800円（例）】
+自己処理の時間を、私の時間へ。
+VIO光脱毛 5回プラン。</span><span class="rest">
+店名・プラン・料金は架空の見本です。医療脱毛ではありません。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#光脱毛 #エステ #みほん駅</p>
+            <div class="adx-media r11"><img class="baked" src="img/d06_sera_sq.webp" alt="SERA beauty salonの光脱毛のフィード広告（見本）"></div>
+            <div class="adx-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.35-7.2-9.3A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.2 2.5C19.2 15.65 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.2H8.2L5 18.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.2 21 4.2 14 20.8l-2.3-7.2z"/><path d="M11.7 13.6 21 4.2"/></svg><span class="sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15l-5-3.2L7 20z"/></svg></span></div>
+            <div class="adx-cta"><div class="tx"><b>総額 49,800円（例）</b><small>5回プラン・架空のプラン</small></div>
+              <span class="adx-btn">予約する</span></div>
+          </div>
+          <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。医療脱毛ではなく、エステの光脱毛の見本です。</p>
+        </div>
+        <div class="adx-item adx-lpcol">
+          <div class="adx-h">スマホ向け LP（最初の画面・見本）</div>
+          <div class="adx-phone"><div class="adx-notch"></div>
+            <div class="adx-lp">
+              <div class="lp-fv r916">
+                <img src="img/d06_sera_fv.webp" alt="SERA beauty salonのLPファーストビュー（見本）">
+              </div>
+              <div class="lp-sec"><h3>メニューと料金（例）</h3>
+                <table class="lp-menu"><thead><tr><th>メニュー</th><th style="text-align:right">料金（例）</th></tr></thead>
+                <tbody><tr><td>VIO光脱毛 5回プラン<span>エステの光脱毛</span></td><td class="yen">49,800円</td></tr></tbody></table>
+                <p class="lp-note">画像の中の料金も、すべて例です。店名・プランは架空です。医療脱毛ではありません。</p>
+              </div>
+              <div class="lp-sec"><h3>アクセス（架空）</h3>
+                <div class="lp-acc"><b>みほん駅 徒歩4分（架空）</b>東京。店名・駅名は見本です。</div></div>
+              <p class="lp-disc">このページは見本です。店名・駅名・メニュー・料金は架空です。料金には「（例）」を付けています。効果を約束する表現としてお読みにならないでください。予約や応募は実際には送信されません。</p>
+              <div class="lp-stick"><span class="lp-cta">ご予約はこちら（見本）</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+</div>
 <p class="adx-note">店名・駅名・写真・文章・料金はすべて架空の見本です。料金には「（例）」を付けています。画像の中の料金も例です。効果を言い切る表現としてお読みにならないでください。広告の配信も、予約や応募の送信もしません。</p>
     </div>
             <div class="card diff">
@@ -1441,7 +1488,7 @@ LILASのうるおいフェイシャル。</span><span class="rest">
         </div>
       </div>
     </section>
-    <p class="foot2">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-11-30（v7f）</p>
+    <p class="foot2">この画面は見本です。店名・人・数字・文章・写真は、すべて架空のものです。iPhoneの画面とはつながっていません。来場者の写真や声は、ここには届きません。<br>画面の版：2026-11-30（v7h）</p>
   </main>
 </div>
 
