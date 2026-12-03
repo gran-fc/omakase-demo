@@ -1012,7 +1012,7 @@ body[data-view="settei"] .tabbar{display:flex}
     </div>
     <div id="draftHome" class="hide" hidden></div>
     <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-01（v7i）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-03（v7j）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -1727,13 +1727,14 @@ VIO光脱毛 5回プラン。</span><span class="rest">
       <button type="button" class="back" id="backD1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>制作物</h1><span class="sample">見本</span>
     </div>
-    <p class="lead2">記録からできた下書きの見本です（架空）。インスタの投稿・リール・ホットペッパーのブログがあります。</p>
+    <p class="lead2">残した記録をもとに、GRANが作る広告とLPの見本です（架空）。</p>
     <div class="slimlinks">
       <button type="button" id="openAdsFromDrafts" aria-label="広告とLPの見本を開く">広告とLPの見本<span class="go">→</span></button>
       <a href="gallery.html">クリエイティブ一覧（10デザイン）<span class="go">→</span></a>
     </div>
-    <div id="draftList"></div>
-    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>自動で投稿されることはありません。使うかどうかは、あなたが決めます。</span></div>
+    <!-- v7j：インスタ・ホットペッパーの下書き一覧は、アプリ側では見せない（2026-12-03 充奈さん）。将来使うかもしれないので、削除せずに隠す。 -->
+    <div class="hide" hidden aria-hidden="true"><div id="draftList"></div></div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>広告が自動で配信されることも、自動で投稿されることもありません。</span></div>
   </section>
 
   <!-- ===== 画面8：下書き1件（見本） ===== -->
@@ -2634,6 +2635,7 @@ VIO光脱毛 5回プラン。</span><span class="rest">
   var adsFrom='home';
   on('#openAds',function(){ adsFrom='home'; go('ads'); });
   on('#toAdsFromDone',function(){ adsFrom='dekita'; go('ads'); });
+  on('#openAdsFromDrafts',function(){ adsFrom='drafts'; go('ads'); }); // v7j：v7iまで処理が無く、押しても動かなかった
   on('#backAds',function(){ go(adsFrom||'home'); });
   on('#openSmile',function(){ go('smile') });
   on('#openDrafts',function(){ go('ads') });
