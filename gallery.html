@@ -127,19 +127,18 @@ body.lb-on{overflow:hidden}
       <div class="flab">業種</div>
       <div class="chips" id="indChips" role="tablist" aria-label="業種で絞り込む">
         <button type="button" class="on" data-ind="all">すべて</button>
-        <button type="button" data-ind="facial">フェイシャル</button>
         <button type="button" data-ind="head">ヘッドスパ</button>
-        <button type="button" data-ind="lash">まつげ</button>
-        <button type="button" data-ind="bridal">ブライダル</button>
-        <button type="button" data-ind="epil">光脱毛</button>
-        <button type="button" data-ind="recruit">求人</button>
+        <button type="button" data-ind="facial">フェイシャル</button>
+        <button type="button" data-ind="epil">エステの光脱毛</button>
+        <button type="button" data-ind="seitai">整体</button>
+        <button type="button" data-ind="slim">痩身</button>
       </div>
     </div>
     <div>
       <div class="flab">サイズ</div>
       <div class="chips" id="sizeChips" role="tablist" aria-label="サイズで切り替える">
         <button type="button" class="on" data-size="all">すべて</button>
-        <button type="button" data-size="sq">正方形（Meta広告）</button>
+        <button type="button" data-size="sq">広告（Meta）</button>
         <button type="button" data-size="fv">縦長（LPの最初の画面）</button>
       </div>
     </div>
@@ -169,26 +168,26 @@ body.lb-on{overflow:hidden}
 <script>
 (function(){
   var ITEMS = [
-    {src:"img/d02_miel_sq.webp", brand:"miel", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080, note:"通常価格は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ"},
-    {src:"img/d02_miel_fv.webp", brand:"miel", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920, note:"通常価格は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ"},
-    {src:"img/d03_suiface_sq.webp", brand:"SUI FACE", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080, note:"比較写真は表情の演出例です。施術効果を示すものではありません（架空）"},
-    {src:"img/d03_suiface_fv.webp", brand:"SUI FACE", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920, note:"比較写真は表情の演出例です。施術効果を示すものではありません（架空）"},
-    {src:"img/d05_lilas_sq.webp", brand:"LILAS", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d05_lilas_fv.webp", brand:"LILAS", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d10_hadanote_sq.webp", brand:"HADA NOTE", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d10_hadanote_fv.webp", brand:"HADA NOTE", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d01_nemu_sq.webp", brand:"NEMU", ind:"head", indL:"ヘッドスパ", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d01_nemu_fv.webp", brand:"NEMU", ind:"head", indL:"ヘッドスパ", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d04_nagi_sq.webp", brand:"凪 -nagi-", ind:"head", indL:"ヘッドスパ", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d04_nagi_fv.webp", brand:"凪 -nagi-", ind:"head", indL:"ヘッドスパ", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d07_irolash_sq.webp", brand:"iro lash", ind:"lash", indL:"まつげ", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d07_irolash_fv.webp", brand:"iro lash", ind:"lash", indL:"まつげ", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d09_etoile_sq.webp", brand:"ÉTOILE BRIDAL", ind:"bridal", indL:"ブライダル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d09_etoile_fv.webp", brand:"ÉTOILE BRIDAL", ind:"bridal", indL:"ブライダル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d06_sera_sq.webp", brand:"SERA beauty salon", ind:"epil", indL:"光脱毛", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d06_sera_fv.webp", brand:"SERA beauty salon", ind:"epil", indL:"光脱毛", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
-    {src:"img/d08_ecru_sq.webp", brand:"écru atelier", ind:"recruit", indL:"求人", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
-    {src:"img/d08_ecru_fv.webp", brand:"écru atelier", ind:"recruit", indL:"求人", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920}
+    {src:"img/d04_nagi_sq.webp", brand:"ヘッドしずく", ind:"head", indL:"ヘッドスパ", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d04_nagi_fv.webp", brand:"ヘッドしずく", ind:"head", indL:"ヘッドスパ", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d01_nemu_sq.webp", brand:"nemu", ind:"head", indL:"ヘッドスパ", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d01_nemu_fv.webp", brand:"nemu", ind:"head", indL:"ヘッドスパ", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d02_miel_sq.webp", brand:"LUMIÈRE", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d02_miel_fv.webp", brand:"LUMIÈRE", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d03_suiface_sq.webp", brand:"Salon Kumo", ind:"facial", indL:"フェイシャル", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d03_suiface_fv.webp", brand:"Salon Kumo", ind:"facial", indL:"フェイシャル", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d05_lilas_sq.webp", brand:"LINO", ind:"epil", indL:"エステの光脱毛", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d05_lilas_fv.webp", brand:"LINO", ind:"epil", indL:"エステの光脱毛", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d06_sera_sq.webp", brand:"CLARTÉ", ind:"epil", indL:"エステの光脱毛", size:"sq", use:"Meta広告（フィード）", dim:"正方形 1080×1080", w:1080, h:1080},
+    {src:"img/d06_sera_fv.webp", brand:"CLARTÉ", ind:"epil", indL:"エステの光脱毛", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d07_irolash_sq.webp", brand:"ほぐし整体 ゆるり", ind:"seitai", indL:"整体", size:"sq", use:"Meta広告（リール・ストーリーズ）", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d07_irolash_fv.webp", brand:"ほぐし整体 ゆるり", ind:"seitai", indL:"整体", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d08_ecru_sq.webp", brand:"みほん整体", ind:"seitai", indL:"整体", size:"sq", use:"Meta広告（リール・ストーリーズ）", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d08_ecru_fv.webp", brand:"みほん整体", ind:"seitai", indL:"整体", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d09_etoile_sq.webp", brand:"みほん痩身エステ", ind:"slim", indL:"痩身", size:"sq", use:"Meta広告（縦長）", dim:"縦長 1080×1700", w:1080, h:1700},
+    {src:"img/d09_etoile_fv.webp", brand:"みほん痩身エステ", ind:"slim", indL:"痩身", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920},
+    {src:"img/d10_hadanote_sq.webp", brand:"mio", ind:"slim", indL:"痩身", size:"sq", use:"Meta広告（フィード・縦長）", dim:"縦長 1080×1350", w:1080, h:1350},
+    {src:"img/d10_hadanote_fv.webp", brand:"mio", ind:"slim", indL:"痩身", size:"fv", use:"LPの最初の画面", dim:"縦長 1080×1920", w:1080, h:1920}
   ];
 
   var grid = document.getElementById('grid');
