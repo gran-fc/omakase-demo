@@ -783,6 +783,12 @@ h1,h2,h3,.art .cap b,.reelph .cap b,.reel .cap b,.done h1{text-wrap:balance}
 .lp-fv.r916{aspect-ratio:9/16;min-height:0}
 .lp-fv.r916>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .adx-media>img.baked{object-fit:cover;object-position:center}
+/* v7o：広告も LP と同じスマホの枠・同じ幅で見せる。画像は正方形 */
+.adx-grid{display:flex !important;flex-wrap:wrap;gap:22px 28px;align-items:flex-start}
+.adx-grid .adx-item{flex:0 0 auto;width:min(100%,320px);max-width:none !important;position:static !important}
+.adx-grid .adx-phone{width:100% !important;margin:0}
+.adx-adphone .adx-ig{max-width:none;border:0;border-radius:18px;box-shadow:none}
+.adx-item .cap{max-width:320px}
 @media (max-width:480px){
   .adx-tab{font-size:12px;padding:8px 7px}
 }
@@ -839,6 +845,7 @@ body[data-view="settei"] .app{padding-bottom:calc(108px + env(safe-area-inset-bo
 .recband .tx{flex:1;min-width:0}
 .recband .k{display:block;font-size:10px;font-weight:500;letter-spacing:.28em;opacity:.95}
 .recband .t{display:block;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:.08em;line-height:1.25;margin-top:2px}
+.recband .sb{display:block;font-size:13px;font-weight:500;letter-spacing:.06em;opacity:.95;margin-top:6px}
 .recband .ww{display:flex;align-items:center;gap:2.5px;height:18px;margin-top:10px;width:56%;max-width:200px;min-width:140px}
 .recband .ww i{display:block;width:2px;background:#fff;border-radius:1px;align-self:center;flex:none}
 .recband .go-round{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -950,6 +957,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 .sx-item{display:flex;gap:10px;align-items:flex-start}
 .sx-item .n{flex:0 0 26px;height:26px;border-radius:99px;background:var(--pink-soft);color:var(--pink);font-size:13.5px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .sx-item b{display:block;font-size:15.5px;font-weight:500;line-height:1.5}
+.sx-item .sx-fig{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0 4px;background:#F5EEE8}
+.sx-item > div{flex:1;min-width:0}
 .sx-item span{display:block;font-size:14px;color:var(--sub);line-height:1.65}
 .sx-dots{margin:0;padding:0 0 0 1.1em;font-size:14.5px;line-height:1.7}
 .sx-dots li{margin:2px 0}
@@ -958,6 +967,34 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 .sx-inds button.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink)}
 .sx-tag{display:inline-block;font-size:12px;font-weight:500;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
 .sx-open{margin-top:10px}
+.cust{margin-top:12px}
+.cust label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.cust label small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.cust input{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:#fff}
+.cust .fine{margin-top:6px}
+.chit{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-top:6px;font-family:inherit;font-size:14.5px;color:var(--ink)}
+.chit b{font-weight:500}.chit small{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
+.chit.on{border-color:var(--pink);background:var(--pink-soft)}
+.cno{display:inline-block;font-size:11.5px;color:var(--sub);background:var(--bg);border-radius:99px;padding:1px 7px;margin-right:6px;vertical-align:1px;font-weight:500}
+.samec{margin-top:14px}.samec h2{font-size:15px;font-weight:500;margin:0 0 4px}
+
+.bell{position:relative}
+.bell .dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:99px;background:var(--pink);box-shadow:0 0 0 2px var(--bg)}
+.top .bell{margin-left:auto;margin-right:4px}
+.ntf{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:0;border-radius:16px;padding:11px 12px;margin-top:8px;box-shadow:var(--shadow-s);font-family:inherit}
+.ntf .ic{flex:0 0 34px;height:34px;border-radius:99px;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;font-size:16px}
+.ntf .m{flex:1;min-width:0}
+.ntf b{display:block;font-size:14.5px;font-weight:500;line-height:1.5;color:var(--ink)}
+.ntf span{display:block;font-size:13px;color:var(--sub);line-height:1.6;margin-top:2px}
+.ntf small{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+.ntf.new b:after{content:'';display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--pink);margin-left:6px;vertical-align:2px}
+.nset{display:flex;flex-direction:column;gap:0}
+.nset label{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.nset label:last-child{border-bottom:0}
+.nset label span{flex:1;line-height:1.5}
+.nset label small{display:block;font-size:12px;color:var(--sub)}
+.nset input{width:20px;height:20px;accent-color:#D6336C;flex:none}
+
 .goal{margin-top:8px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:9px 14px 10px}
 .goal .gh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--sub);margin-bottom:3px}
 .goal .gh small{font-size:11.5px;color:var(--faint);font-weight:500}
@@ -1030,6 +1067,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     <div class="top">
       <div class="brand">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
       <span class="sample">見本</span>
+      <button type="button" class="bell" id="bellHome" aria-label="お知らせ（見本）"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5L20 19H4z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><i class="dot" data-dot></i></button>
       <button type="button" class="avbtn" id="openSet" aria-label="サロンの設定を開く"><img class="avatar" src="img/rec_avatar_top.webp" alt=""></button>
     </div>
     <div class="shop-row"><img class="shop-av" src="img/rec_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
@@ -1053,10 +1091,9 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       <button type="button" class="gsw" id="goalToSet">この欄は、設定で「出さない」にもできます ›</button>
     </div>
 
-    <button type="button" class="recband" id="startVoice" aria-label="声を録音する">
+    <button type="button" class="recband" id="startVoice" aria-label="記録する（声・写真・動画・メモ）">
       <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0"/><path d="M12 16.5v3.5M9 20.5h6"/></svg>
-      <span class="tx"><span class="k">RECORD</span><span class="t">声を録音する</span>
-        <span class="ww" aria-hidden="true"><i style="height:6px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:6px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:15px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i></span>
+      <span class="tx"><span class="k">RECORD</span><span class="t">記録する</span><span class="sb">声・写真・動画・メモ</span>
       </span>
       <span class="go-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h12"/><path d="M13 6l6 6-6 6"/></svg></span>
     </button>
@@ -1076,7 +1113,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     </div>
     <div id="draftHome" class="hide" hidden></div>
     <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-04（v7n）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-04（v7o）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -1085,6 +1122,13 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     <div class="head">
       <button type="button" class="back" id="back1" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>記録する</h1><span class="sample">見本</span>
+    </div>
+
+    <div class="q"><svg class="ico"><use href="#i-heart"/></svg>どのお客様の記録ですか<small>はじめに選びます</small></div>
+    <div class="who" style="margin-bottom:16px">
+      <div class="chips one" id="visit"><button type="button" class="chip">はじめて</button><button type="button" class="chip">2回目以上</button></div>
+      <div class="cust" id="custNew" hidden><label for="cName">お名前<small>オーナーだけが見られます。空でも残せます。</small></label><input type="text" id="cName" maxlength="20" placeholder="例：佐藤さん" enterkeyhint="done"><p class="fine">この方には番号「<span id="cNextNo"></span>」が付きます。GRANには、番号だけが届きます。</p></div>
+      <div class="cust" id="custOld" hidden><label for="cFind">どのお客様ですか<small>お名前か番号で探せます</small></label><input type="search" id="cFind" placeholder="例：佐藤、12" enterkeyhint="search"><div id="cHits"></div><p class="fine">GRANには、番号だけが届きます。</p></div>
     </div>
 
     <div class="reccard">
@@ -1125,10 +1169,10 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       <p class="rules" id="mediaRules">写真は10枚まで、動画は3本までです（おひとり分）。動画は3分までがおすすめです（3分を超えるリールは、新しい人にはおすすめされません）。15分を超える動画と、300MBを超える動画は、重くなるので入れません。「スマホの写真・動画を選ぶ」では、アルバムから写真と動画をまとめて選べます。上限を超えた分は足さずに、理由をお知らせします。</p>
     </div>
 
-    <div class="q"><svg class="ico"><use href="#i-memo"/></svg>メモ<small>書かなくても大丈夫です</small></div>
+    <div class="q"><svg class="ico"><use href="#i-memo"/></svg>メモ</div>
     <div class="card memo2">
       <textarea id="memoIn" maxlength="200" placeholder="例：結婚式の前に、また来たいとのこと" aria-label="メモ（200字まで）"></textarea>
-      <div class="mc"><span>お名前・連絡先・体の状態は書かないでください。</span><b id="memoCount">0 / 200字</b></div>
+      <div class="mc"><span>お名前は下の欄に入れます。連絡先は書かないでください。</span><b id="memoCount">0 / 200字</b></div>
     </div>
 
     <div class="q">残したものは、どれですか？<small>いくつでも</small></div>
@@ -1144,18 +1188,16 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 
     <div class="q"><svg class="ico"><use href="#i-heart"/></svg>このお客様のこと<small>タップだけ</small></div>
     <div class="who">
-      <div class="lead"><svg class="ico"><use href="#i-heart"/></svg><span>記録するほど、あなたのサロンに合うお客様に届く広告を、つくりやすくなります。<small>このお客様おひとり分だけです。お名前や連絡先は入れません。</small></span></div>
+      <div class="lead"><svg class="ico"><use href="#i-heart"/></svg><span>記録するほど、あなたのサロンに合うお客様に届く広告を、つくりやすくなります。<small>このお客様おひとり分だけです。お名前は、このサロンの中だけで使います。</small></span></div>
       <div class="k">年代</div>
       <div class="chips one" id="age"><button type="button" class="chip">20代</button><button type="button" class="chip">30代</button><button type="button" class="chip">40代</button><button type="button" class="chip">50代</button><button type="button" class="chip">60代〜</button></div>
       <div class="k">メニュー<span style="font-weight:500;font-size:12px;margin-left:6px;white-space:nowrap">サロンの設定で変えられます</span></div>
       <div class="chips one" id="menu"></div>
-      <div class="k">ご来店</div>
-      <div class="chips one" id="visit"><button type="button" class="chip">はじめて</button><button type="button" class="chip">2回目以上</button></div>
     </div>
 
     <button type="button" class="ok on" id="ok">
       <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
-      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった声・写真・動画・カルテだけを、残してください。メモにお名前や連絡先は書きません。</span></span>
+      <span><b>お客様に、使う許可をもらいました</b><span>許可をもらった声・写真・動画・カルテだけを、残してください。</span></span>
     </button>
 
     <div class="go"><button type="button" class="btn primary" id="save">これで残す</button></div>
@@ -1254,6 +1296,12 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">「動画の撮り方」で、この業種の撮るとよい場面を最初に出します。</p>
       <div class="sx-inds" id="setInd"><button type="button" data-ind="seitai">整体</button><button type="button" data-ind="hari">鍼灸・美容鍼</button><button type="button" data-ind="facial" class="on">エステ・フェイシャル</button><button type="button" data-ind="kogao">小顔</button><button type="button" data-ind="body">ボディ・オイル</button><button type="button" data-ind="head">ヘッドスパ</button><button type="button" data-ind="slim">痩身</button><button type="button" data-ind="nail">ネイル</button><button type="button" data-ind="hair">美容室</button><button type="button" data-ind="ashitsubo">足つぼ</button><button type="button" data-ind="pilates">ピラティス・パーソナルジム</button></div>
     </div>
+    <div class="q"><svg class="ico"><use href="#i-heart"/></svg>お知らせ<small>記録が止まったときだけ届きます</small></div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:4px">記録が止まっているときだけ、お知らせが届きます。印を外すと、届かなくなります。</p>
+      <div class="nset" id="ntfSet"><label><input type="checkbox" data-nk="remind" checked><span>記録が空いたとき<small>定休日をのぞいて3日空いたら、営業時間のあとに1回だけ。次は7日あけます。</small></span></label></div>
+      <p class="fine" style="margin-top:8px">お知らせは見本です。保存も送信もしません。</p>
+    </div>
     <div class="q"><svg class="ico"><use href="#i-heart"/></svg>今月の目標<small>ご自分で入れます</small></div>
     <div class="card">
       <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">ホームに、目標までの進み具合をハートで小さく出します。出したくないときは「出さない」を選びます。</p>
@@ -1320,7 +1368,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     <p class="lead2">広告の動画に使う場面を、スマホと三脚で撮っておく方法です。動画にまとめる作業は、GRANが行います。</p>
 
     <div class="q"><svg class="ico"><use href="#i-video"/></svg>撮っておく5つの場面</div>
-    <div class="card"><div class="sx-list"><div class="sx-item"><span class="n">1</span><div><b>施術しているところ</b><span>手元のアップと、少し離れた位置からの両方を撮ります。あなたの顔も入るようにします。施術の音も入るように撮ります。思わず見てしまう動きがあれば、向きを変えて何回か撮ります。</span></div></div><div class="sx-item"><span class="n">2</span><div><b>カウンセリング</b><span>お客様の側から見たあなたと、あなたの側から見たお客様の、2つの向きで撮ります。</span></div></div><div class="sx-item"><span class="n">3</span><div><b>お客様の反応</b><span>気持ちよさそうな声と表情を撮ります。鏡を見て、表情がゆるむ瞬間も撮ります。反応は、頼んで言ってもらわないようにします。頼んだ反応は、作ったものだと見る人に分かってしまいます。</span></div></div><div class="sx-item"><span class="n">4</span><div><b>施術のあとのひと言</b><span>いちばん大事な場面です。終わったら、お客様に起き上がって体を動かしてもらいます。お顔の施術なら、鏡を見てもらいます。台本は渡さずに、自然に出た言葉をそのまま撮ります。お顔を出せない方は、声だけで大丈夫です。</span></div></div><div class="sx-item"><span class="n">5</span><div><b>アドバイスしているところ</b><span>施術中の説明や、おうちでのケアを伝えているところを撮ります。</span></div></div></div>
+    <div class="card"><div class="sx-list"><div class="sx-item"><span class="n">1</span><div><b>施術しているところ</b><span>手元のアップと、少し離れた位置からの両方を撮ります。あなたの顔も入るようにします。施術の音も入るように撮ります。思わず見てしまう動きがあれば、向きを変えて何回か撮ります。</span><img class="sx-fig" src="img/satsuei_01.webp" alt="施術しているところを、手元と少し離れた位置の2台のスマホで撮る図" loading="lazy" width="900" height="600"></div></div><div class="sx-item"><span class="n">2</span><div><b>カウンセリング</b><span>お客様の側から見たあなたと、あなたの側から見たお客様の、2つの向きで撮ります。</span><img class="sx-fig" src="img/satsuei_02.webp" alt="カウンセリングを、向かい合う2つの向きから撮る図" loading="lazy" width="900" height="600"></div></div><div class="sx-item"><span class="n">3</span><div><b>お客様の反応</b><span>気持ちよさそうな声と表情を撮ります。鏡を見て、表情がゆるむ瞬間も撮ります。反応は、頼んで言ってもらわないようにします。頼んだ反応は、作ったものだと見る人に分かってしまいます。</span><img class="sx-fig" src="img/satsuei_03.webp" alt="鏡を見て表情がゆるむお客様を撮る図" loading="lazy" width="900" height="600"></div></div><div class="sx-item"><span class="n">4</span><div><b>施術のあとのひと言</b><span>いちばん大事な場面です。終わったら、お客様に起き上がって体を動かしてもらいます。お顔の施術なら、鏡を見てもらいます。台本は渡さずに、自然に出た言葉をそのまま撮ります。お顔を出せない方は、声だけで大丈夫です。</span><img class="sx-fig" src="img/satsuei_04.webp" alt="起き上がったお客様が話すところを撮る図" loading="lazy" width="900" height="600"></div></div><div class="sx-item"><span class="n">5</span><div><b>アドバイスしているところ</b><span>施術中の説明や、おうちでのケアを伝えているところを撮ります。</span><img class="sx-fig" src="img/satsuei_05.webp" alt="おうちでのケアを説明しているところを撮る図" loading="lazy" width="900" height="600"></div></div></div>
       <p class="rules">お客様とあなたが一緒に写った写真も、撮っておいてください。お客様に感想をボードに書いてもらい、それを持って写ると使いやすくなります。</p></div>
 
     <div class="q"><svg class="ico"><use href="#i-shop"/></svg>あなたの業種で撮るとよい場面</div>
@@ -1367,7 +1415,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     <div class="bar-lite">
       <div class="brandline"><b>GRAN</b> | おまかせマーケティング® <span class="demo">デモ</span></div>
       <button type="button" class="bell" id="bellBtn" aria-label="お知らせ（見本）">
-        <svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5L20 19H4z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5L20 19H4z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><i class="dot" data-dot></i>
       </button>
     </div>
     <div class="shop-row"><img class="shop-av" src="img/rec_avatar_shop.webp" alt=""><b>プライベートエステ みほん</b></div>
@@ -1424,7 +1472,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#5B3F86" aria-hidden="true">し</span>
               <div class="nm"><b>head_shizuku</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1435,7 +1483,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d04_nagi_sq.webp" alt="ヘッドしずくのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>はじめての方 3,480円（例）</b><small>55分・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1466,7 +1514,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#2E4A3B" aria-hidden="true">n</span>
               <div class="nm"><b>nemu_headspa</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1477,7 +1525,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d01_nemu_sq.webp" alt="nemuのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>はじめての方 4,200円〜（例）</b><small>45分・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。いつもの料金は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1514,7 +1562,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#7A5560" aria-hidden="true">L</span>
               <div class="nm"><b>lumiere_face</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1525,7 +1573,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d02_miel_sq.webp" alt="LUMIÈREのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>はじめての方 6,600円（例）</b><small>60分・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。いつもの料金は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。画像の中の「約2万人」「25年」も架空の目安です。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1556,7 +1604,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#232B45" aria-hidden="true">K</span>
               <div class="nm"><b>salon_kumo</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1567,7 +1615,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d03_suiface_sq.webp" alt="Salon Kumoのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>はじめての方 6,600円（例）</b><small>架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。いつもの料金は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1604,7 +1652,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#3D5A46" aria-hidden="true">L</span>
               <div class="nm"><b>lino_esthe</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1615,7 +1663,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d05_lilas_sq.webp" alt="LINOのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>1か所 1,500円〜（例）</b><small>1回ずつのお支払い・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。医療脱毛ではありません。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1646,7 +1694,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="adx-grid">
         <div class="adx-item">
           <div class="adx-h">Meta フィード広告<span>1:1</span></div>
-          <div class="adx-ig">
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#1E5A48" aria-hidden="true">C</span>
               <div class="nm"><b>clarte_esthe</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1657,7 +1705,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
             <div class="adx-media r11"><img class="baked" src="img/d06_sera_sq.webp" alt="CLARTÉのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>1か所 2,200円〜（例）</b><small>1回ずつのお支払い・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。医療脱毛ではありません。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1693,8 +1741,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         </div></div>
         <div class="adx-grid">
         <div class="adx-item">
-          <div class="adx-h">Meta リール・ストーリーズ広告<span>9:16</span></div>
-          <div class="adx-ig">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#24324F" aria-hidden="true">ゆ</span>
               <div class="nm"><b>hogushi_yururi</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1702,10 +1750,10 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 座りっぱなしの毎日で、腰が重い日に。
 腰まわり集中コースです。担当は毎回同じ人で、土日も営業しています。</span><span class="rest">
 店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#整体 #腰 #みほん駅</p>
-            <div class="adx-media r916"><img class="baked" src="img/d07_irolash_sq.webp" alt="ほぐし整体 ゆるりのリール・ストーリーズ広告（見本）"></div>
+            <div class="adx-media r11"><img class="baked" src="img/d07_irolash_sq.webp" alt="ほぐし整体 ゆるりのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>初回 2,480円（例）</b><small>腰まわり集中コース・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。いつもの料金は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1735,8 +1783,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         </div></div>
         <div class="adx-grid">
         <div class="adx-item">
-          <div class="adx-h">Meta リール・ストーリーズ広告<span>9:16</span></div>
-          <div class="adx-ig">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#8E2A40" aria-hidden="true">み</span>
               <div class="nm"><b>mihon_seitai</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1744,10 +1792,10 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 つらさの元になる体のクセを、一緒に探します。
 腰のつらさ、ひざの曲げのばし、肩が上がらないときに。</span><span class="rest">
 店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#整体 #みほん駅</p>
-            <div class="adx-media r916"><img class="baked" src="img/d08_ecru_sq.webp" alt="みほん整体のリール・ストーリーズ広告（見本）"></div>
+            <div class="adx-media r11"><img class="baked" src="img/d08_ecru_sq.webp" alt="みほん整体のフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>2回分 2,480円（例）</b><small>1回目と2回目・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1783,8 +1831,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         </div></div>
         <div class="adx-grid">
         <div class="adx-item">
-          <div class="adx-h">Meta 縦長の広告<span>1080×1700</span></div>
-          <div class="adx-ig">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#6A4A6E" aria-hidden="true">み</span>
               <div class="nm"><b>mihon_slim</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1792,10 +1840,10 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 温めて、動かす。2つのマシンを1回で受けられます。
 1回40分です。着替えて、すぐ始められます。</span><span class="rest">
 店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#痩身エステ #仕事帰り #みほん駅</p>
-            <div class="adx-media r1700"><img class="baked" src="img/d09_etoile_sq.webp" alt="みほん痩身エステの縦長広告（見本）"></div>
+            <div class="adx-media r11"><img class="baked" src="img/d09_etoile_sq.webp" alt="みほん痩身エステのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>はじめての方 3,980円（例）</b><small>1回40分・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。エステのケアで、医療ではありません。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1825,8 +1873,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         </div></div>
         <div class="adx-grid">
         <div class="adx-item">
-          <div class="adx-h">Meta フィード広告<span>4:5</span></div>
-          <div class="adx-ig">
+          <div class="adx-h">Meta フィード広告<span>1:1</span></div>
+          <div class="adx-phone adx-adphone"><div class="adx-notch"></div><div class="adx-ig">
             <div class="adx-ig-hd"><span class="adx-av txt" style="background:#5E7A63" aria-hidden="true">m</span>
               <div class="nm"><b>mio_bodycare</b><small>広告</small></div>
               <span class="adx-more" aria-hidden="true">···</span></div>
@@ -1834,10 +1882,10 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 部位集中ケアです。うで・おなか・あしから、1か所を選べます。
 1回60分です。着替えとタオルはご用意しています。</span><span class="rest">
 店名・プラン・料金は架空の見本です。この画面から予約は送信されません。</span><button type="button" class="adx-morelink">もっと見る</button></p><p class="adx-hash">#ボディケア #部位集中 #みほん駅</p>
-            <div class="adx-media r45"><img class="baked" src="img/d10_hadanote_sq.webp" alt="mioのフィード・縦長広告（見本）"></div>
+            <div class="adx-media r11"><img class="baked" src="img/d10_hadanote_sq.webp" alt="mioのフィード広告（見本）"></div>
             <div class="adx-cta"><div class="tx"><b>うで1か所 初回 7,800円（例）</b><small>1回60分・架空のプラン</small></div>
               <span class="adx-btn">予約する</span></div>
-          </div>
+          </div></div>
           <p class="cap">文字は画像に入っています。店名・料金は架空です。配信はしません（見本）。いつもの料金は（例）。比較対照価格の表示は、実際の販売実績がある場合のみ。エステのケアで、医療ではありません。</p>
         </div>
         <div class="adx-item adx-lpcol">
@@ -1931,6 +1979,16 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     </div>
   </div>
 
+  <div class="sheet" id="ntfSheet" role="dialog" aria-modal="true" aria-label="お知らせ">
+    <div class="sheetbox" style="max-height:88vh;overflow-y:auto">
+      <h2 style="font-size:18px;font-weight:500;margin:2px 0 2px">お知らせ</h2>
+      <p class="fine" style="margin:0">見本のお知らせです。押すと「記録する」の画面が開きます。</p>
+      <div id="ntfList"></div>
+      <button type="button" class="gsw" id="ntfToSet" style="display:block;margin:10px 0 0 auto;background:none;border:0;font-size:12.5px;color:var(--sub);font-family:inherit">このお知らせは、設定で止められます ›</button>
+      <button type="button" class="btn ghost" id="ntfClose" style="margin-top:8px">閉じる</button>
+    </div>
+  </div>
+
   <div class="sheet" id="calSheet" role="dialog" aria-modal="true" aria-label="今月の記録カレンダー">
     <div class="sheetbox">
       <div class="cal">
@@ -1985,7 +2043,11 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     var b=ev.target.closest('[data-go]'); if(!b) return;
     go(b.getAttribute('data-go'));
   });
-  on('#bellBtn',function(){ toast('見本のため、お知らせはありません') });
+  // 左上の「GRAN おまかせマーケティング®」を押すと、ホームにもどる
+  $$('.brand, .brandline').forEach(function(el){ el.setAttribute('role','link'); el.setAttribute('tabindex','0'); el.setAttribute('aria-label','ホームにもどる'); el.style.cursor='pointer'; });
+  document.addEventListener('click',function(ev){ if(ev.target.closest('.brand, .brandline')) go('home'); });
+  document.addEventListener('keydown',function(ev){ if((ev.key==='Enter'||ev.key===' ') && ev.target.closest && ev.target.closest('.brand, .brandline')){ ev.preventDefault(); go('home'); } });
+  on('#bellBtn',function(){ openNtf() });
   on('#newRec',function(){ go('nokosu') });
   on('#openMemo',function(){ setKind('memo'); go('nokosu'); setTimeout(function(){ var m=$('#memoIn'); if(m) m.focus(); }, 50); });
   function on(sel,fn){var e=$(sel); if(e) e.addEventListener('click',function(ev){try{fn.call(e,ev)}catch(err){toast('うまく動きませんでした。もう一度押してください')}})}
@@ -2214,7 +2276,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     if(st.videos.length>=MAX_VIDEOS){ phMsg(FULL_V); toast('動画は3本までです',3200); return }
     st.videos.push({url:SAMPLE_V, sample:true, dur:SAMPLE_V_DUR, size:335455, w:720, h:1280, warn:''}); setKind('video'); phMsg(''); drawPhotos();
   });
-  on('#startVoice',function(){setKind('voice');go('nokosu');startRec()});
+  on('#startVoice',function(){ go('nokosu'); window.scrollTo(0,0); });
 
   /* ---------- 声 ---------- */
   function voiceIdle(){
@@ -2330,8 +2392,32 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     setKind('memo',!!memoText());
   }
   $('#memoIn').addEventListener('input',onMemo);
-  function clearMemo(){ $('#memoIn').value=''; onMemo(); $('#memoDone').classList.add('hide'); $('#memoDoneT').textContent='' }
+  function clearMemo(){ if(typeof resetCust==='function' && $('#cName')) resetCust(); $('#memoIn').value=''; onMemo(); $('#memoDone').classList.add('hide'); $('#memoDoneT').textContent='' }
 
+
+  /* ---------- お客様の番号とお名前（見本。番号はアプリが自動で付ける。お名前はサロンの中だけ。GRANには番号だけ） ---------- */
+  var CUST=[{"no": 3, "n": "田中さん"}, {"no": 5, "n": "中村さん"}, {"no": 7, "n": "加藤さん"}, {"no": 8, "n": "鈴木さん"}, {"no": 10, "n": "伊藤さん"}, {"no": 11, "n": "山本さん"}, {"no": 12, "n": "佐藤さん"}, {"no": 14, "n": "高橋さん"}, {"no": 15, "n": "渡辺さん"}], CNEXT=16;
+  st.cust=null;
+  function custOf(no){ return CUST.filter(function(c){return c.no===no})[0] }
+  function custLabel(no){ var c=custOf(no); return '<span class="cno">No.'+no+'</span>'+(c&&c.n?esc(c.n):'お名前なし') }
+  function lastVisit(no){ var r=SMILE.filter(function(x){return x.c===no}); return r.length? '前回 '+dayMD(Math.min.apply(null,r.map(function(x){return x.ago}))) : '' }
+  function drawHits(){
+    var q=($('#cFind').value||'').trim().replace(/^no\.?/i,'');
+    var rows=CUST.filter(function(c){ return !q || c.n.indexOf(q)>=0 || String(c.no).indexOf(q)===0 });
+    if(st.cust) rows=rows.filter(function(c){return c.no===st.cust}).concat(rows.filter(function(c){return c.no!==st.cust}));
+    $('#cHits').innerHTML = rows.slice(0,5).map(function(c){ return '<button type="button" class="chit'+(st.cust===c.no?' on':'')+'" data-c="'+c.no+'"><span class="cno">No.'+c.no+'</span><b>'+esc(c.n)+'</b><small>'+lastVisit(c.no)+'</small></button>' }).join('')
+      || '<p class="fine">見つかりません。はじめての方なら、上で「はじめて」を選んでください。</p>';
+  }
+  function syncCust(){
+    var v=picked('visit');
+    $('#custNew').hidden = v!=='はじめて'; $('#custOld').hidden = v!=='2回目以上';
+    $('#cNextNo').textContent='No.'+CNEXT;
+    if(v==='2回目以上') drawHits();
+  }
+  $('#visit').addEventListener('click',function(){ setTimeout(syncCust,0) });
+  $('#cFind').addEventListener('input',drawHits);
+  $('#cHits').addEventListener('click',function(ev){ var b=ev.target.closest('[data-c]'); if(!b) return; st.cust=+b.getAttribute('data-c'); drawHits(); });
+  function resetCust(){ st.cust=null; if($('#cName')){ $('#cName').value=''; $('#cFind').value=''; } syncCust(); }
   /* ---------- 残す ---------- */
   on('#ok',function(){this.classList.toggle('on')});
   function picked(id){var c=$('#'+id+' .chip.on');return c?c.textContent:''}
@@ -2341,6 +2427,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     var mt=memoText();
     if(!st.voiceUrl && !st.hasPhoto && !st.videos.length && !mt){ toast('声・写真・動画・メモのどれかを、ひとつ残してください'); return }
     if(!$('#ok').classList.contains('on')){toast('使う許可をもらったものだけ、残せます');return}
+    if(picked('visit')==='2回目以上' && !st.cust){ toast('どのお客様か、下の欄で選んでください'); return }
     stopPlay(); closePlayer(); st.mainIdx=0; drawDone();
     var g=[]; if(st.voiceUrl) g.push('声 '+fmt(st.secs)); if(st.photos.length) g.push('写真 '+st.photos.length+'枚');
     if(st.videos.length) g.push('動画 '+st.videos.length+'本');
@@ -2348,6 +2435,8 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     ks.forEach(function(k){ if(k!=='喜びの声' && k!=='施術の写真' && !(k.indexOf('動画')===0 && st.videos.length) && !(k==='メモ' && mt)) g.push(k) });
     $('#memoDoneT').textContent=mt; $('#memoDone').classList.toggle('hide',!mt);
     ['age','menu','visit'].forEach(function(id){var v=picked(id); if(v) g.push(v)});
+    if(picked('visit')==='はじめて'){ var nm=($('#cName').value||'').trim(); g.push('No.'+CNEXT+' '+(nm||'お名前なし')); }
+    else if(picked('visit')==='2回目以上' && st.cust){ var cc=custOf(st.cust); g.push('No.'+st.cust+' '+(cc?cc.n:'')); }
     $('#got').innerHTML=g.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
     showTab('ig'); showIg('feed');
     $('#making').classList.add('on');
@@ -2540,7 +2629,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   on('#cadd',addComp);
   function resetComps(){ st.comps=COMP0.slice(); $('#cname').value=''; $('#curl').value=''; $$('#ckind .chip').forEach(function(x,i){x.classList.toggle('on',i===0)}); drawComps() }
   drawComps();
-  function resetSettings(){ if(typeof sxSetInd==='function') sxSetInd(SX_DEF); if(typeof resetGoal==='function') resetGoal(); st.menus=MENU0.slice(); st.prices=Object.assign({},PRICE0); $('#mname').value=''; if($('#mprice')) $('#mprice').value=''; setLogo(LOGO0); drawMenus(); resetComps() }
+  function resetSettings(){ if(typeof resetNtf==='function') resetNtf(); if(typeof sxSetInd==='function') sxSetInd(SX_DEF); if(typeof resetGoal==='function') resetGoal(); st.menus=MENU0.slice(); st.prices=Object.assign({},PRICE0); $('#mname').value=''; if($('#mprice')) $('#mprice').value=''; setLogo(LOGO0); drawMenus(); resetComps() }
   drawMenus(); drawNums(); drawPhotos();
 
   /* ---------- もどる・最初にもどる ---------- */
@@ -2610,6 +2699,33 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   function resetGoal(){ st.goal={sales:GOAL0.sales,'new':GOAL0['new'],rec:GOAL0.rec}; st.goalOn=true; if($('#gSales')){ $('#gSales').value=yen(GOAL0.sales); $('#gNew').value=GOAL0['new']; $('#gRec').value=GOAL0.rec; } setGoalOn(true); }
   setGoalOn(true);
   on('#goalToSet',function(){ $('#openSet').click(); setTimeout(function(){ var g=$('#goalShow'); if(g) g.scrollIntoView({block:'center'}); },250); });
+
+  /* ---------- お知らせ（見本。保存も送信もしない） ---------- */
+  var NTF=[{"k": "remind", "ic": "♡", "t": "3日間、記録がありません", "d": "今日のお客様のひと言を、声で残してみませんか。30秒でも、広告の材料になります。", "w": "今日 19:00", "go": "nokosu"}];
+  st.ntfOff={}; st.ntfRead=false;
+  function drawNtf(){
+    var rows=NTF.filter(function(n){ return !st.ntfOff[n.k] });
+    $('#ntfList').innerHTML = rows.length ? rows.map(function(n,i){ return '<button type="button" class="ntf'+(st.ntfRead?'':' new')+'" data-go="'+n.go+'"><span class="ic" aria-hidden="true">'+n.ic+'</span><span class="m"><b>'+esc(n.t)+'</b><span>'+esc(n.d)+'</span><small>'+n.w+'</small></span></button>' }).join('')
+      : '<p class="fine" style="margin-top:12px">お知らせは、設定で止めてあります。</p>';
+    $$('[data-dot]').forEach(function(d){ d.hidden = st.ntfRead || !rows.length; });
+  }
+  function openNtf(){ drawNtf(); $('#ntfSheet').classList.add('on'); }
+  function closeNtf(){ $('#ntfSheet').classList.remove('on'); if(!st.ntfRead){ st.ntfRead=true; drawNtf(); } }
+  on('#bellHome',openNtf);
+  on('#ntfClose',closeNtf);
+  $('#ntfSheet').addEventListener('click',function(ev){ if(ev.target===this) closeNtf() });
+  $('#ntfList').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-go]'); if(!b) return; var g=b.getAttribute('data-go');
+    closeNtf();
+    if(g==='satsuei'){ $('#openSatsuei').click(); }
+    else if(g==='kotsu'){ $('#openKotsu').click(); }
+    else if(g==='ads'){ $('#openAds').click(); }
+    else { go(g); }
+  });
+  on('#ntfToSet',function(){ closeNtf(); $('#openSet').click(); setTimeout(function(){ var g=$('#ntfSet'); if(g) g.scrollIntoView({block:'center'}); },250); });
+  $('#ntfSet').addEventListener('change',function(ev){ var c=ev.target.closest('[data-nk]'); if(!c) return; st.ntfOff[c.getAttribute('data-nk')]=!c.checked; drawNtf(); });
+  function resetNtf(){ st.ntfOff={}; st.ntfRead=false; $$('#ntfSet [data-nk]').forEach(function(c){ c.checked=true }); drawNtf(); }
+  drawNtf();
   // 閉じたときは、数字とサロンの設定も見本にもどす
   function resetAll(){ reset(); resetNums(); resetSettings() }
   on('#back1',function(){
@@ -2633,15 +2749,15 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   function dayLong(n){ var d=new Date(); d.setDate(d.getDate()-n); return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
   var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg>';
   var SMILE=[
-    {id:'A',ago:0,age:'30代',menu:'フェイシャル90分',q:'「ひとりの時間って感じ」',voice:'2:14',listThumb:'img/rec_list_a.webp',homeThumb:'img/rec_home1.webp',photos:['img/rec_detail_1.webp','img/rec_detail_2.webp','img/rec_detail_3.webp'],videos:[],
+    {id:'A',c:12,ago:0,age:'30代',menu:'フェイシャル90分',q:'「ひとりの時間って感じ」',voice:'2:14',listThumb:'img/rec_list_a.webp',homeThumb:'img/rec_home1.webp',photos:['img/rec_detail_1.webp','img/rec_detail_2.webp','img/rec_detail_3.webp'],videos:[],
      karte:[['肌のようす','乾燥しやすい'],['好み','香りは弱め'],['次の希望','年内にもう一度']],memo:'お仕事帰り。静かな個室がお気に入り。',draft:'d1'},
-    {id:'B',ago:1,age:'40代',menu:'ボディ60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',listThumb:'img/rec_list_b.webp',homeThumb:'img/rec_home2.webp',photos:['img/rec_list_b.webp'],videos:[],
+    {id:'B',c:8,ago:1,age:'40代',menu:'ボディ60分',q:'「途中で寝てしまいそうでした」',voice:'1:05',listThumb:'img/rec_list_b.webp',homeThumb:'img/rec_home2.webp',photos:['img/rec_list_b.webp'],videos:[],
      karte:[['好み','お湯は少しぬるめ'],['気をつけること','首を長く傾けない']],memo:'',draft:'d2'},
-    {id:'C',ago:2,age:'20代',menu:'ブライダル',q:'「式までに、あと3回来たいです」',voice:'',listThumb:'img/rec_list_c.webp',homeThumb:'img/rec_list_c.webp',photos:['img/rec_list_c.webp','img/rec_detail_2.webp'],videos:[],
+    {id:'C',c:15,ago:2,age:'20代',menu:'ブライダル',q:'「式までに、あと3回来たいです」',voice:'',listThumb:'img/rec_list_c.webp',homeThumb:'img/rec_list_c.webp',photos:['img/rec_list_c.webp','img/rec_detail_2.webp'],videos:[],
      karte:[['日程','挙式は3月（ご本人のお話）'],['肌のようす','季節の変わり目に敏感になる']],memo:'次回の予約を一緒に決めた。式場の名前は書かない。',draft:'d4'},
-    {id:'D',ago:3,age:'50代',menu:'ボディ90分',q:'「ここに来ると、ほっとします」',voice:'0:48',listThumb:'img/rec_list_d.webp',homeThumb:'img/rec_list_d.webp',photos:['img/rec_list_d.webp'],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
-    {id:'E',ago:5,age:'30代',menu:'フェイシャル60分',q:'「お部屋の香りが好きです」',voice:'',listThumb:'img/rec_list_e.webp',homeThumb:'img/rec_list_e.webp',photos:['img/rec_list_e.webp'],videos:['img/rec_home2.webp'],karte:[],memo:'',draft:''},
-    {id:'F',ago:7,age:'40代',menu:'フェイシャル90分',q:'「お昼休みにも来やすいです」',voice:'1:32',listThumb:'img/rec_list_f.webp',homeThumb:'img/rec_list_f.webp',photos:['img/rec_list_f.webp','img/rec_home1.webp'],videos:[],
+    {id:'D',c:3,ago:3,age:'50代',menu:'ボディ90分',q:'「ここに来ると、ほっとします」',voice:'0:48',listThumb:'img/rec_list_d.webp',homeThumb:'img/rec_list_d.webp',photos:['img/rec_list_d.webp'],videos:[],karte:[],memo:'お子さんの受験が終わったら、また通いたいとのこと。',draft:''},
+    {id:'E',c:12,ago:5,age:'30代',menu:'フェイシャル60分',q:'「お部屋の香りが好きです」',voice:'',listThumb:'img/rec_list_e.webp',homeThumb:'img/rec_list_e.webp',photos:['img/rec_list_e.webp'],videos:['img/rec_home2.webp'],karte:[],memo:'',draft:''},
+    {id:'F',c:10,ago:7,age:'40代',menu:'フェイシャル90分',q:'「お昼休みにも来やすいです」',voice:'1:32',listThumb:'img/rec_list_f.webp',homeThumb:'img/rec_list_f.webp',photos:['img/rec_list_f.webp','img/rec_home1.webp'],videos:[],
      karte:[['好み','60分で戻れる日を選びたい']],memo:'平日の昼の枠を気に入ってくださった。',draft:'d5'}
   ];
   var DRAFTS=[
@@ -2679,11 +2795,11 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     if(smileFilter==='voice' && !r.voice) return false;
     if(smileFilter==='media' && !r.photos.length && !r.videos.length) return false;
     if(smileFilter==='memo' && !r.memo && !r.karte.length) return false;
-    if(smileQ){ var hay=('お客様'+r.id+' '+r.q+' '+r.menu+' '+(r.memo||'')).toLowerCase(); if(hay.indexOf(smileQ)<0) return false; }
+    if(smileQ){ var cu=custOf(r.c); var hay=('no.'+r.c+' '+(cu?cu.n:'')+' '+r.q+' '+r.menu+' '+(r.memo||'')).toLowerCase(); if(hay.indexOf(smileQ)<0) return false; }
     return true;
   }
   function recCard(r){
-    return '<button type="button" class="rrow" data-s="'+r.id+'">'+thumbOf(r,'list')+'<span class="m"><span class="rname">お客様'+r.id+'</span><span class="qt">'+esc(r.q)+'</span><span class="meta">'+dayMD(r.ago)+'・'+esc(r.menu)+'</span><span class="kinds2">'+kindsIcons(r).join('')+'</span></span><span class="go">›</span></button>';
+    return '<button type="button" class="rrow" data-s="'+r.id+'">'+thumbOf(r,'list')+'<span class="m"><span class="rname">'+custLabel(r.c)+'</span><span class="qt">'+esc(r.q)+'</span><span class="meta">'+dayMD(r.ago)+'・'+esc(r.menu)+'</span><span class="kinds2">'+kindsIcons(r).join('')+'</span></span><span class="go">›</span></button>';
   }
   function recCardHome(r){
     var meta=[dayMD(r.ago)];
@@ -2709,7 +2825,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   if($('#smileQ')) $('#smileQ').addEventListener('input',function(){ smileQ=(this.value||'').trim().toLowerCase(); drawSmileList(); });
   function openSmile(id){
     var r=SMILE.filter(function(x){return x.id===id})[0]; if(!r) return;
-    var h='<p class="det-who">お客様'+r.id+'</p><p class="det-sub">'+dayLong(r.ago)+'・'+esc(r.menu)+'</p><p class="det-quote">'+esc(r.q)+'</p>';
+    var h='<p class="det-who">'+custLabel(r.c)+'</p><p class="det-sub">'+dayLong(r.ago)+'・'+esc(r.menu)+'</p><p class="det-quote">'+esc(r.q)+'</p>';
     if(r.photos.length||r.videos.length){
       h+='<div class="det-photos">';
       r.photos.forEach(function(u){ h+='<img src="'+esc(u)+'" alt="">' });
@@ -2722,10 +2838,13 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       if(r.karte.length) h+='<table class="ktab">'+r.karte.map(function(k){return '<tr><th>'+esc(k[0])+'</th><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table>';
       if(r.memo) h+='<p class="dmemo">'+esc(r.memo)+'</p>';
     }
+    var same=SMILE.filter(function(x){return x.c===r.c && x.id!==r.id});
+    if(same.length) h+='<div class="samec"><h2>このお客様の、ほかの記録</h2>'+same.map(recCard).join('')+'</div>';
     h+='<div class="det-actions"><button type="button" class="btn-add" id="addToRec">＋ この記録に追加</button><button type="button" class="btn-edit" id="editRec">✎ 編集</button></div>';
     if(r.draft) h+='<button type="button" class="det-link" id="toDraft">この記録からできた制作物 →</button>';
-    h+='<p class="fine">この記録は見本（架空）です。<br>お名前や連絡先は入れていません。保存も送信もしません。</p>';
-    $('#smileDetail').innerHTML=h; go('smiled');
+    h+='<p class="fine">この記録は見本（架空）です。保存も送信もしません。<br>お名前は、このサロンの中だけで使います。GRANには、番号だけが届きます。</p>';
+    $('#smileDetail').innerHTML=h; go('smiled'); window.scrollTo(0,0);
+    $$('#smileDetail .samec .rrow').forEach(function(b){ b.addEventListener('click',function(){ openSmile(b.getAttribute('data-s')) }) });
     if(r.draft) on('#toDraft',function(){ go('ads') });
     on('#addToRec',function(){ toast('見本のため、ここでは追加できません') });
     on('#editRec',function(){ toast('見本のため、ここでは編集できません') });
@@ -2735,7 +2854,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   function bindRows(sel,from){ $$(sel+' .rowx').forEach(function(b){ b.addEventListener('click',function(){ openDraft(b.getAttribute('data-d'),from) }) }) }
   function drawDrafts(){
     $('#draftHome').innerHTML=DRAFTS.slice(0,3).map(draftRow).join(''); bindRows('#draftHome','home');
-    $('#draftList').innerHTML=DRAFTS.map(function(d){ return '<div class="dstat"><span>'+ago(d.ago)+'</span>'+(d.from?'<span>お客様'+d.from+'の記録から</span>':'<span>サロンの記録から</span>')+'</div>'+draftRow(d) }).join('').replace(/<div class="dstat">/g,'<div class="dstat" style="margin-top:12px">');
+    $('#draftList').innerHTML=DRAFTS.map(function(d){ return '<div class="dstat"><span>'+ago(d.ago)+'</span>'+(d.from?'<span>No.'+SMILE.filter(function(x){return x.id===d.from})[0].c+' の記録から</span>':'<span>サロンの記録から</span>')+'</div>'+draftRow(d) }).join('').replace(/<div class="dstat">/g,'<div class="dstat" style="margin-top:12px">');
     bindRows('#draftList','drafts'); $('#draftN').textContent=DRAFTS.length;
   }
   var draftFrom='home';

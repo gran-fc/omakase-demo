@@ -1,6 +1,6 @@
 // 画面の部品（ページ・絵・アイコン）だけを端末に置く。撮った写真や声は置かない・送らない。
 // 版を上げると、古い版の置き場は消える（activate で削除）。
-const V = 'omakase-demo-v7-20261204n';
+const V = 'omakase-demo-v7-20261204o2';
 const FILES = ['./',
   'index.html',
   'gran.html',
@@ -27,6 +27,11 @@ const FILES = ['./',
   'img/rec_detail_1.webp',
   'img/rec_detail_2.webp',
   'img/rec_detail_3.webp',
+  'img/satsuei_01.webp',
+  'img/satsuei_02.webp',
+  'img/satsuei_03.webp',
+  'img/satsuei_04.webp',
+  'img/satsuei_05.webp',
   'img/P06.jpg',
   'img/P25.jpg',
   'img/P30c.jpg',
