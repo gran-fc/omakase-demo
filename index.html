@@ -86,6 +86,13 @@ h1,h2,h3,p{margin:0}
 .daycard .dl .ico{width:15px;height:15px;color:var(--pink)}
 .daycard:active{transform:scale(.98)}
 #calSheet .cal{box-shadow:var(--shadow-s)}
+#calSheet .sheetbox{max-height:88vh;overflow-y:auto}
+.grid7 button.d{border:0;background:none;width:100%;padding:0;cursor:pointer;font-family:inherit}
+.grid7 .d.sel{outline:2px solid var(--pink);outline-offset:-2px}
+.grid7 .d.today.sel{outline-color:#fff;outline-offset:-4px}
+#calDay{margin-top:10px}
+#calDay h3{font-size:15px;font-weight:500;margin:0 0 2px}
+#calDay .none{font-size:13.5px;color:var(--sub);margin:4px 0 0}
 
 /* 今日の数字 */
 .nums{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.86fr) minmax(0,1.32fr);gap:7px;margin-top:10px;align-items:stretch}
@@ -338,7 +345,16 @@ h1,h2,h3,p{margin:0}
 .mrow span{flex:1}
 .mrow button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--sub);border:1px solid var(--line)}
 .mrow button svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
-.madd{display:flex;gap:8px;margin-top:10px}
+.madd{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:10px;align-items:center}
+.madd #mname{grid-column:1/-1}
+.madd .yen,.mrow .yen{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);font-weight:500}
+.madd #mprice{width:7.5em;flex:none;text-align:right}
+.mrow{gap:6px}
+.mrow .mn{flex:1 1 0;width:0;min-width:0;text-overflow:ellipsis;min-height:40px;border:1.5px solid transparent;border-radius:12px;background:transparent;padding:0 6px;margin-left:-8px;font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
+.mrow .mn:focus{border-color:var(--line);background:#fff;outline:none}
+.mrow .yen{flex:none}
+.mrow .yen input{width:5.6em;min-height:40px;border-radius:12px;border:1.5px solid var(--line);padding:0 8px;font:inherit;font-size:16px;text-align:right;background:#fff}
+.madd button{min-height:50px}
 .madd input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:#fff}
 .madd button{min-width:76px;border-radius:14px;background:var(--pink);color:#fff;font-weight:500;font-size:16px}
 .memo2 textarea{width:100%;min-height:96px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:10px 12px;font:inherit;font-size:16px;line-height:1.6;resize:vertical;color:var(--ink)}
@@ -927,6 +943,43 @@ body[data-view="settei"] .tabbar{display:flex}
 
 
 b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
+
+/* v7n：動画の撮り方 */
+.sx-sec{margin-top:6px}
+.sx-list{display:flex;flex-direction:column;gap:10px}
+.sx-item{display:flex;gap:10px;align-items:flex-start}
+.sx-item .n{flex:0 0 26px;height:26px;border-radius:99px;background:var(--pink-soft);color:var(--pink);font-size:13.5px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sx-item b{display:block;font-size:15.5px;font-weight:500;line-height:1.5}
+.sx-item span{display:block;font-size:14px;color:var(--sub);line-height:1.65}
+.sx-dots{margin:0;padding:0 0 0 1.1em;font-size:14.5px;line-height:1.7}
+.sx-dots li{margin:2px 0}
+.sx-inds{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.sx-inds button{min-height:42px;padding:0 12px;border-radius:99px;background:var(--paper);border:1.5px solid var(--line);font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+.sx-inds button.on{background:var(--pink-soft);border-color:var(--pink);color:var(--pink)}
+.sx-tag{display:inline-block;font-size:12px;font-weight:500;color:var(--pink);background:var(--pink-soft);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.sx-open{margin-top:10px}
+.goal{margin-top:8px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow-s);padding:9px 14px 10px}
+.goal .gh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--sub);margin-bottom:3px}
+.goal .gh small{font-size:11.5px;color:var(--faint);font-weight:500}
+.goal .gr{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+.goal .gk{flex:0 0 3.6em;color:var(--sub);font-weight:500}
+.goal .hs{display:inline-flex;gap:2px;font-size:14px;line-height:1;letter-spacing:0}
+.goal .hs i{font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent}
+.goal .gv{margin-left:auto;color:var(--sub);font-size:12.5px;white-space:nowrap}
+.goal .gv b{color:var(--ink);font-weight:500}
+.goal .gsw{display:block;margin:4px 0 0 auto;background:none;border:0;padding:4px 0;font-size:11.5px;color:var(--faint);font-weight:500;font-family:inherit}
+.goal .ok{color:var(--pink);font-size:11.5px;margin-left:4px}
+.goalset{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:14.5px}
+.goalset input{width:9.5em;text-align:right;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-family:inherit}
+
+.kt-lead{font-size:14px;color:var(--sub);line-height:1.7;margin:0 0 10px}
+.kt-list{display:flex;flex-direction:column;gap:0}
+.kt-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.kt-item:last-child{border-bottom:0}
+.kt-item b{display:block;font-size:15.5px;font-weight:500;line-height:1.55;padding-left:14px;position:relative}
+.kt-item b:before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:99px;background:var(--pink)}
+.kt-item span{display:block;font-size:14px;color:var(--sub);line-height:1.7;margin-top:3px;padding-left:14px}
+
 </style>
 </head>
 <body data-view="home">
@@ -994,6 +1047,11 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       <button type="button" class="nb" data-n="sales"><div class="k"><svg class="ico"><use href="#i-yen"/></svg>今日の売上</div><div class="v"><span id="nv-sales">72,600</span><small>円</small></div><span class="pen">タップで入力</span></button>
     </div>
     <p class="numnote" id="numnote">数字は見本です。入力は任意・保存されません。</p>
+    <div class="goal" id="goalCard" aria-label="今月の目標">
+      <div class="gh">今月の目標<small id="goalDays"></small></div>
+      <div id="goalRows"></div>
+      <button type="button" class="gsw" id="goalToSet">この欄は、設定で「出さない」にもできます ›</button>
+    </div>
 
     <button type="button" class="recband" id="startVoice" aria-label="声を録音する">
       <svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0"/><path d="M12 16.5v3.5M9 20.5h6"/></svg>
@@ -1014,10 +1072,11 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     <div class="slimlinks">
       <button type="button" id="openAds" aria-label="広告とLPの見本を開く">広告とLPの見本<span class="go">→</span></button>
       <a href="gallery.html" id="openGallery">クリエイティブ一覧<span class="go">→</span></a>
+      <button type="button" id="openKotsu" aria-label="集客のコツを開く">集客のコツ<span class="go">→</span></button>
     </div>
     <div id="draftHome" class="hide" hidden></div>
     <button type="button" class="hide" hidden id="openDrafts" tabindex="-1"><span id="draftN">0</span></button>
-    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-03（v7k）</p>
+    <p class="fine">この画面は見本です。<br>店名・数字・文章は、すべて架空のものです。<br>写真・動画・声・メモは、どこにも送りません。<br>保存もしません。<br>画面の版：2026-12-04（v7n）</p>
   </section>
 
   <!-- ===== 画面2：残す ===== -->
@@ -1060,6 +1119,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <label class="mini" for="cam" id="shoot2" role="button"><svg class="ico"><use href="#i-cam"/></svg>カメラで撮る</label>
         <label class="mini" for="camV" id="shootV" role="button"><svg class="ico"><use href="#i-video"/></svg>動画を撮る</label>
       </div>
+      <button type="button" class="btn ghost sx-open" id="openSatsuei"><svg class="ico"><use href="#i-video"/></svg>動画の撮り方を見る</button>
       <div class="demos"><button type="button" class="demolink" id="useSample2">デモ用の写真を使う</button><button type="button" class="demolink" id="useSampleV">デモ用の動画を使う</button></div>
       <div class="phmsg" id="phMsg"></div>
       <p class="rules" id="mediaRules">写真は10枚まで、動画は3本までです（おひとり分）。動画は3分までがおすすめです（3分を超えるリールは、新しい人にはおすすめされません）。15分を超える動画と、300MBを超える動画は、重くなるので入れません。「スマホの写真・動画を選ぶ」では、アルバムから写真と動画をまとめて選べます。上限を超えた分は足さずに、理由をお知らせします。</p>
@@ -1189,7 +1249,23 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       <button type="button" class="back" id="back3" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
       <h1>サロンの設定</h1><span class="sample">見本</span>
     </div>
-    <div class="q" style="margin-top:4px"><svg class="ico"><use href="#i-heart"/></svg>お店のロゴ</div>
+    <div class="q" style="margin-top:4px"><svg class="ico"><use href="#i-shop"/></svg>お店の業種<small>キックオフで登録します</small></div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">「動画の撮り方」で、この業種の撮るとよい場面を最初に出します。</p>
+      <div class="sx-inds" id="setInd"><button type="button" data-ind="seitai">整体</button><button type="button" data-ind="hari">鍼灸・美容鍼</button><button type="button" data-ind="facial" class="on">エステ・フェイシャル</button><button type="button" data-ind="kogao">小顔</button><button type="button" data-ind="body">ボディ・オイル</button><button type="button" data-ind="head">ヘッドスパ</button><button type="button" data-ind="slim">痩身</button><button type="button" data-ind="nail">ネイル</button><button type="button" data-ind="hair">美容室</button><button type="button" data-ind="ashitsubo">足つぼ</button><button type="button" data-ind="pilates">ピラティス・パーソナルジム</button></div>
+    </div>
+    <div class="q"><svg class="ico"><use href="#i-heart"/></svg>今月の目標<small>ご自分で入れます</small></div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">ホームに、目標までの進み具合をハートで小さく出します。出したくないときは「出さない」を選びます。</p>
+      <div class="sx-inds" id="goalShow"><button type="button" data-g="on" class="on">出す</button><button type="button" data-g="off">出さない</button></div>
+      <div class="goalset" id="goalSet">
+        <label for="gSales">売上</label><span><input id="gSales" inputmode="numeric" value="1,000,000"> 円</span>
+        <label for="gNew">新規のお客様</label><span><input id="gNew" inputmode="numeric" value="20"> 人</span>
+        <label for="gRec">記録</label><span><input id="gRec" inputmode="numeric" value="20"> 件</span>
+      </div>
+      <p class="fine" style="margin-top:8px">目標は見本です。保存はしません。</p>
+    </div>
+    <div class="q"><svg class="ico"><use href="#i-heart"/></svg>お店のロゴ</div>
     <div class="card">
       <div class="logobox"><img id="logoPrev" src="img/logo_sample.svg" alt="ロゴ"><p>ホームの店名の横と、広告の画像の案に出ます。<br><span id="logoNote" style="font-size:12.5px;color:var(--faint)">いまは見本のロゴです（架空）。</span></p></div>
       <div class="two">
@@ -1199,9 +1275,9 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     </div>
     <div class="q"><svg class="ico"><use href="#i-karte"/></svg>メニュー<small>サロンごとに登録できます</small></div>
     <div class="card">
-      <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">記録するときは、ここにあるメニューから選びます。メニューは、サロンごとに登録できます。</p>
+      <p style="font-size:14px;color:var(--sub);font-weight:500;line-height:1.6;margin-bottom:8px">記録するときは、ここにあるメニューから選びます。メニューはいくつでも登録できます。金額も入れられます。名前と金額は、押すとあとから直せます。</p>
       <div class="mlist" id="mlist"></div>
-      <div class="madd"><input type="text" id="mname" maxlength="20" placeholder="メニューの名前（例：まつ毛パーマ）" enterkeyhint="done"><button type="button" id="madd">足す</button></div>
+      <div class="madd"><input type="text" id="mname" maxlength="20" placeholder="メニューの名前（例：まつ毛パーマ）" enterkeyhint="next"><span class="yen"><input type="text" id="mprice" inputmode="numeric" maxlength="9" placeholder="金額" enterkeyhint="done" aria-label="金額（円）">円</span><button type="button" id="madd">足す</button></div>
     </div>
     <div class="q"><svg class="ico"><use href="#i-shop"/></svg>気になる競合サロン<small>キックオフで登録します</small></div>
     <div class="card">
@@ -1215,6 +1291,75 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
       </div>
     </div>
     <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の設定です。店名とURLは架空です。ここで変えた内容は、保存も送信もしません。URLを開くこともしません。アプリを閉じると、見本のメニュー・ロゴ・競合サロンにもどります。</span></div>
+  </section>
+
+
+  <!-- ===== 画面：動画の撮り方（v7n） ===== -->
+  <!-- ===== 集客のコツ（見本） ===== -->
+  <section class="view" id="v-kotsu">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backKotsu" aria-label="ホームにもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>集客のコツ</h1><span class="sample">見本</span>
+    </div>
+    <p class="lead2">広告から来た人が、予約して、また来てくれるまでに、お店の側で整えておけることです。</p>
+    <div class="card">
+      <div class="sx-inds" id="ktTabs"></div>
+      <p class="kt-lead" id="ktLead"></p>
+      <div class="kt-list" id="ktBody"></div>
+    </div>
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の画面です。</span></div>
+  </section>
+
+  <section class="view" id="v-satsuei">
+    <div class="brand sub">GRAN<b class="omk">おまかせマーケティング<sup>®</sup></b></div>
+    <div class="head">
+      <button type="button" class="back" id="backSatsuei" aria-label="記録する画面にもどる"><svg class="ico"><use href="#i-back"/></svg></button>
+      <h1>動画の撮り方</h1><span class="sample">見本</span>
+    </div>
+    <p class="lead2">広告の動画に使う場面を、スマホと三脚で撮っておく方法です。動画にまとめる作業は、GRANが行います。</p>
+
+    <div class="q"><svg class="ico"><use href="#i-video"/></svg>撮っておく5つの場面</div>
+    <div class="card"><div class="sx-list"><div class="sx-item"><span class="n">1</span><div><b>施術しているところ</b><span>手元のアップと、少し離れた位置からの両方を撮ります。あなたの顔も入るようにします。施術の音も入るように撮ります。思わず見てしまう動きがあれば、向きを変えて何回か撮ります。</span></div></div><div class="sx-item"><span class="n">2</span><div><b>カウンセリング</b><span>お客様の側から見たあなたと、あなたの側から見たお客様の、2つの向きで撮ります。</span></div></div><div class="sx-item"><span class="n">3</span><div><b>お客様の反応</b><span>気持ちよさそうな声と表情を撮ります。鏡を見て、表情がゆるむ瞬間も撮ります。反応は、頼んで言ってもらわないようにします。頼んだ反応は、作ったものだと見る人に分かってしまいます。</span></div></div><div class="sx-item"><span class="n">4</span><div><b>施術のあとのひと言</b><span>いちばん大事な場面です。終わったら、お客様に起き上がって体を動かしてもらいます。お顔の施術なら、鏡を見てもらいます。台本は渡さずに、自然に出た言葉をそのまま撮ります。お顔を出せない方は、声だけで大丈夫です。</span></div></div><div class="sx-item"><span class="n">5</span><div><b>アドバイスしているところ</b><span>施術中の説明や、おうちでのケアを伝えているところを撮ります。</span></div></div></div>
+      <p class="rules">お客様とあなたが一緒に写った写真も、撮っておいてください。お客様に感想をボードに書いてもらい、それを持って写ると使いやすくなります。</p></div>
+
+    <div class="q"><svg class="ico"><use href="#i-shop"/></svg>あなたの業種で撮るとよい場面</div>
+    <div class="card">
+      <div class="sx-inds" id="sxInds"><button type="button" data-ind="seitai">整体</button><button type="button" data-ind="hari">鍼灸・美容鍼</button><button type="button" data-ind="facial">エステ・フェイシャル</button><button type="button" data-ind="kogao">小顔</button><button type="button" data-ind="body">ボディ・オイル</button><button type="button" data-ind="head">ヘッドスパ</button><button type="button" data-ind="slim">痩身</button><button type="button" data-ind="nail">ネイル</button><button type="button" data-ind="hair">美容室</button><button type="button" data-ind="ashitsubo">足つぼ</button><button type="button" data-ind="pilates">ピラティス・パーソナルジム</button></div>
+      <div id="sxIndBody"></div>
+      <p class="rules">最初に出ているのは、サロンの設定で選んだ業種です。ほかの業種も、押すと見られます。</p>
+    </div>
+
+    <div class="q"><svg class="ico"><use href="#i-cam"/></svg>撮り方</div>
+    <div class="card"><ul class="sx-dots">
+      <li>スマホは縦にして、三脚に置きます。</li>
+      <li>倍率は1倍にします。0.5倍の広角は、形がゆがみます。</li>
+      <li>画質は「4K・30fps」に合わせます。設定の場所が分からないときは、スマホの機種名と「4K 30fps 設定」で調べると出てきます。</li>
+      <li>明かりは、お店のいつもの明るさに合わせます。撮影用のライトやレフ板で、不自然に明るく作り込まないでください。宣伝用の映像に見えてしまいます。</li>
+      <li>白い明かりのお店で暗く写るときだけ、明かりを足します。照明を落としているお店は、温かい色の明かりのままで大丈夫です。</li>
+      <li>撮ったら、すぐに見返して明るさを確かめます。</li>
+      <li>撮る向きは、主に3つです。上からのぞく向き、お客様から見たあなた、あなたから見たお客様です。</li>
+      <li>1つの場面を撮ったら、三脚を動かして、別の向きからも撮ります。</li>
+      <li>1回の撮影で、20〜30カットを目安に撮ります。</li>
+      <li>1カットは15秒〜1分で区切ります。撮りっぱなしにはしません。</li>
+    </ul></div>
+
+    <div class="q"><svg class="ico"><use href="#i-user"/></svg>モデルと同意</div>
+    <div class="card"><ul class="sx-dots">
+      <li>モデルは、撮り直しを気軽に頼める人にお願いします。家族、友人、親しいお客様、モニターの方、撮影用のモデルなどです。</li>
+      <li>その日のお客様に、施術のついでに頼むのは避けてください。お互いに緊張して、いい場面が撮りにくくなります。</li>
+      <li>撮る前に、モデルの方から同意書をもらいます。同意書には、広告に使うこと、載せる場所、途中で取り下げできない期間を書きます。期間は、たとえば1年です。</li>
+      <li>アプリに残すときは、「お客様に、使う許可をもらいました」に印を付けます。</li>
+    </ul></div>
+
+    <div class="q"><svg class="ico"><use href="#i-hand"/></svg>撮らなくてよいもの・気をつけること</div>
+    <div class="card"><ul class="sx-dots">
+      <li>駅からお店までの道、入口でのあいさつ、自己紹介は、撮る必要はありません。見る人が知りたいのは、施術を受けたらどうなるかです。</li>
+      <li>ビフォーアフター、肌が多く見える場面、紙の下着の場面は、広告の審査で止まることがあります。撮っておくのはかまいません。広告の動画に入れるかは、GRANが決めます。</li>
+      
+    </ul></div>
+
+    <div class="note"><svg class="ico"><use href="#i-hand"/></svg><span>見本の画面です。</span></div>
   </section>
 
   <!-- ===== 画面5：お客様の笑顔DB（見本一覧） ===== -->
@@ -1792,7 +1937,9 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
         <div class="mh"><b id="calM">12月</b><span id="calY">2026</span><i><svg class="ico" style="width:14px;height:14px;color:#D6336C"><use href="#i-heart"/></svg>声や写真を残した日（見本）</i></div>
         <div class="grid7" id="calG"></div>
       </div>
-      <p class="fine" style="margin-top:8px">印は見本（架空）です。保存も送信もしません。</p>
+      <p class="fine" style="margin-top:6px">日付を押すと、その日の記録が下に出ます。</p>
+      <div id="calDay"></div>
+      <p class="fine" style="margin-top:8px">記録は見本（架空）です。この画面では、保存も送信もしていません。</p>
       <button type="button" class="btn ghost" id="calClose" style="margin-top:8px">閉じる</button>
     </div>
   </div>
@@ -1845,23 +1992,45 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 
   /* ---------- カレンダー（見本） ---------- */
+  var calSel=null;
+  function calRecs(y,m,d){
+    if(typeof SMILE==='undefined') return [];
+    return SMILE.filter(function(r){ var t=new Date(); t.setDate(t.getDate()-r.ago); return t.getFullYear()===y && t.getMonth()===m && t.getDate()===d; });
+  }
   function drawCal(){
     var now=new Date(), y=now.getFullYear(), m=now.getMonth(), td=now.getDate();
     var first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+    if(calSel===null) calSel=td;
     $('#calM').textContent=(m+1)+'月'; $('#calY').textContent=y;
     var h='', w=['日','月','火','水','木','金','土'];
     w.forEach(function(x,i){h+='<div class="w'+(i===0?' su':i===6?' sa':'')+'">'+x+'</div>'});
     for(var i=0;i<first;i++) h+='<div class="d x">.</div>';
     for(var d=1;d<=last;d++){
-      var past=d<td, mark=(past && (d*7)%3!==0) || d===td;   // 見本の印（架空）
-      h+='<div class="d'+(d===td?' today':past?' past':'')+'">'+d+'<span class="h">'+(mark?'♥':'')+'</span></div>';
+      var mark=calRecs(y,m,d).length>0;
+      var cls='d'+(d===td?' today':d<td?' past':'')+(d===calSel?' sel':'');
+      if(d<=td) h+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="'+(m+1)+'月'+d+'日の記録を見る">'+d+'<span class="h">'+(mark?'♥':'')+'</span></button>';
+      else h+='<div class="'+cls+'">'+d+'<span class="h"></span></div>';
     }
     $('#calG').innerHTML=h;
     $('#todayMD').textContent=(m+1)+'/'+td; $('#todayW').textContent='('+w[now.getDay()]+')';
+    drawCalDay(y,m,calSel);
   }
+  function drawCalDay(y,m,d){
+    var box=$('#calDay'); if(!box) return;
+    var rs=calRecs(y,m,d);
+    var h='<h3>'+(m+1)+'月'+d+'日の記録</h3>';
+    if(rs.length && typeof recCard==='function') h+=rs.map(recCard).join('');
+    else h+='<p class="none">この日の記録はありません。</p>';
+    box.innerHTML=h;
+    $$('#calDay .rrow').forEach(function(b){ b.addEventListener('click',function(){ closeCal(); openSmile(b.getAttribute('data-s')); }) });
+  }
+  $('#calG').addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-day]'); if(!b) return;
+    calSel=+b.getAttribute('data-day'); drawCal();
+  });
   drawCal();
   function closeCal(){ $('#calSheet').classList.remove('on') }
-  on('#openCal',function(){ drawCal(); $('#calSheet').classList.add('on') });
+  on('#openCal',function(){ calSel=null; drawCal(); $('#calSheet').classList.add('on') });
   on('#calClose',closeCal);
   $('#calSheet').addEventListener('click',function(ev){ if(ev.target===this) closeCal() });
 
@@ -2268,6 +2437,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     var any=false;
     Object.keys(NUM0).forEach(function(k){ $('#nv-'+k).textContent=yen(st.nums[k]); $('#nv-'+k).parentNode.classList.toggle('sm',yen(st.nums[k]).length>6); var ed=st.nums[k]!==NUM0[k]; if(ed) any=true; $('.nb[data-n="'+k+'"]').classList.toggle('edited',ed) });
     $('#numnote').textContent= any ? '入れた数字は、この画面の中だけです。保存されません。' : '数字は見本です。入力は任意・保存されません。';
+    if(typeof drawGoal==='function') drawGoal();
   }
   function drawSheet(){ var d=NUMDEF[ns.k]; $('#nsT').textContent=d.t; $('#nsV').textContent=yen(ns.v); $('#nsU').textContent=d.u; $('#nsStepM').textContent=yen(d.step); $('#nsStepP').textContent=yen(d.step) }
   function openNum(k){ ns.k=k; ns.v=st.nums[k]; ns.fresh=true; drawSheet(); $('#numSheet').classList.add('on') }
@@ -2289,27 +2459,44 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
 
   /* ---------- サロンの設定（メニュー・ロゴ。保存しない） ---------- */
   var MENU0=['フェイシャル','ボディ','ヘッドスパ','ブライダル','そのほか'], LOGO0='img/logo_sample.svg', MAX_MENU=12;
-  st.menus=MENU0.slice(); st.logoUrl=null;
+  var PRICE0={'フェイシャル':8800,'ボディ':9900,'ヘッドスパ':6600,'ブライダル':16500};
+  st.menus=MENU0.slice(); st.prices=Object.assign({},PRICE0); st.logoUrl=null;
+  function pnum(v){ var n=parseInt(String(v||'').replace(/[^0-9]/g,''),10); return isNaN(n)?null:Math.min(n,9999999) }
   function drawMenus(){
     var sel=picked('menu');
-    $('#mlist').innerHTML=st.menus.map(function(m,i){ return '<div class="mrow"><span>'+esc(m)+'</span><button type="button" data-i="'+i+'" aria-label="'+esc(m)+'を消す">'+X_SVG+'</button></div>' }).join('');
+    $('#mlist').innerHTML=st.menus.map(function(m,i){ var pr=st.prices[m]; return '<div class="mrow"><input type="text" class="mn" maxlength="20" data-n="'+i+'" value="'+esc(m)+'" aria-label="メニューの名前"><span class="yen"><input type="text" inputmode="numeric" maxlength="9" data-m="'+i+'" value="'+(pr!=null?yen(pr):'')+'" placeholder="金額" aria-label="'+esc(m)+'の金額（円）">円</span><button type="button" data-i="'+i+'" aria-label="'+esc(m)+'を消す">'+X_SVG+'</button></div>' }).join('');
     $('#menu').innerHTML=st.menus.map(function(m){ return '<button type="button" class="chip'+(m===sel?' on':'')+'">'+esc(m)+'</button>' }).join('');
   }
   $('#menu').addEventListener('click',function(ev){ var c=ev.target.closest('.chip'); if(!c) return; var was=c.classList.contains('on'); $$('#menu .chip').forEach(function(x){x.classList.remove('on')}); if(!was) c.classList.add('on') });
   $('#mlist').addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b) return;
     if(st.menus.length<=1){ toast('メニューは1つ以上にしてください'); return }
-    st.menus.splice(+b.getAttribute('data-i'),1); drawMenus();
+    var gone=st.menus.splice(+b.getAttribute('data-i'),1)[0]; delete st.prices[gone]; drawMenus();
+  });
+  $('#mlist').addEventListener('change',function(ev){
+    var nm=ev.target.closest('input[data-n]');
+    if(nm){
+      var idx=+nm.getAttribute('data-n'), old=st.menus[idx], v=(nm.value||'').replace(/\s+/g,' ').trim();
+      if(!v){ toast('メニューの名前を入れてください'); nm.value=old; return }
+      if(v!==old && st.menus.indexOf(v)>=0){ toast('同じメニューがあります'); nm.value=old; return }
+      if(v===old) return;
+      st.menus[idx]=v; if(old in st.prices){ st.prices[v]=st.prices[old]; delete st.prices[old]; }
+      drawMenus(); toast('「'+v+'」に直しました（保存はしません）'); return;
+    }
+    var el=ev.target.closest('input[data-m]'); if(!el) return;
+    var m=st.menus[+el.getAttribute('data-m')], n=pnum(el.value);
+    if(n===null){ delete st.prices[m]; el.value=''; } else { st.prices[m]=n; el.value=yen(n); }
   });
   function addMenu(){
     var i=$('#mname'), v=(i.value||'').replace(/\s+/g,' ').trim();
     if(!v){ toast('メニューの名前を入れてください'); return }
     if(st.menus.indexOf(v)>=0){ toast('同じメニューがあります'); return }
     if(st.menus.length>=MAX_MENU){ toast('このデモでは、メニューは12こまでです'); return }
-    st.menus.push(v); i.value=''; drawMenus(); toast('「'+v+'」を足しました（保存はしません）');
+    var pn=pnum($('#mprice').value); st.menus.push(v); if(pn!==null) st.prices[v]=pn; i.value=''; $('#mprice').value=''; drawMenus(); toast('「'+v+'」を足しました（保存はしません）');
   }
   on('#madd',addMenu);
-  $('#mname').addEventListener('keydown',function(ev){ if(ev.key==='Enter' && !ev.isComposing){ ev.preventDefault(); addMenu() } });
+  $('#mname').addEventListener('keydown',function(ev){ if(ev.key==='Enter' && !ev.isComposing){ ev.preventDefault(); $('#mprice').focus() } });
+  $('#mprice').addEventListener('keydown',function(ev){ if(ev.key==='Enter' && !ev.isComposing){ ev.preventDefault(); addMenu() } });
   function setLogo(url){
     if(st.logoUrl && st.logoUrl!==url){ try{URL.revokeObjectURL(st.logoUrl)}catch(e){} }
     st.logoUrl= url===LOGO0 ? null : url;
@@ -2353,7 +2540,7 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
   on('#cadd',addComp);
   function resetComps(){ st.comps=COMP0.slice(); $('#cname').value=''; $('#curl').value=''; $$('#ckind .chip').forEach(function(x,i){x.classList.toggle('on',i===0)}); drawComps() }
   drawComps();
-  function resetSettings(){ st.menus=MENU0.slice(); $('#mname').value=''; setLogo(LOGO0); drawMenus(); resetComps() }
+  function resetSettings(){ if(typeof sxSetInd==='function') sxSetInd(SX_DEF); if(typeof resetGoal==='function') resetGoal(); st.menus=MENU0.slice(); st.prices=Object.assign({},PRICE0); $('#mname').value=''; if($('#mprice')) $('#mprice').value=''; setLogo(LOGO0); drawMenus(); resetComps() }
   drawMenus(); drawNums(); drawPhotos();
 
   /* ---------- もどる・最初にもどる ---------- */
@@ -2365,6 +2552,64 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:500}
     showIg('feed'); showTab('ig'); $('#making').classList.remove('on'); closeNum(); aiReset();
     go('home');
   }
+
+  /* ---------- v7n：動画の撮り方（業種はサロンの設定の値を最初に出す） ---------- */
+  var SX={"seitai": {"l": "整体", "p": ["骨が鳴る施術なら、その音も一緒に録ります。", "音が出ない施術なら、お客様の表情を撮ります。声と、シーツがこすれる音も録ります。", "お客様の腕を抱える、足を上げる、肩甲骨を回すなど、動きの大きい場面を撮ります。", "動きの少ない施術は、多めに撮っておいてください。GRANが早送りにして使います。"]}, "hari": {"l": "鍼灸・美容鍼", "p": ["鍼を刺すところを撮ります。", "美容鍼は、お顔の鍼が増えていく様子を、いろいろな向きから撮ります。", "施術の最中の声と、終わったあとのお客様の声を録ります。"]}, "facial": {"l": "エステ・フェイシャル", "p": ["何を塗っているかが分かるように、手元をアップで撮ります。塗るときの音も録ります。", "引き上げる手技を撮ります。そのときのお客様の声も録ります。", "終わって鏡を見たときの、お客様の表情を撮ります。"]}, "kogao": {"l": "小顔", "p": ["終わったあとの、お客様の最初のひと言を、何人分も撮っておきます。", "鏡を見た瞬間の表情を撮ります。"]}, "body": {"l": "ボディ・オイル", "p": ["オイルを塗って、ゆっくり圧をかけているところを撮ります。", "気持ちよさそうな表情を撮ります。声も録ります。"]}, "head": {"l": "ヘッドスパ", "p": ["明かりは落としたまま、温かい色の照明で撮ります。", "お湯を使うスパなら、水の音も録ります。", "お客様が眠ってしまったら、その寝息も録ります。"]}, "slim": {"l": "痩身", "p": ["お腹をもみほぐしているところを撮ります。手元とお腹の動きが見えるように撮ります。", "終わったあとに、お客様がお腹を見たときの声を録ります。", "肌が多く見える場面を広告に使えるかは、GRANが確かめます。"]}, "nail": {"l": "ネイル", "p": ["ジェルを取る、塗る、固めるところを、1つずつ撮ります。", "ストーンやマグネットを使うなら、その動きを撮ります。", "仕上がりは、光に当てて撮ります。", "爪を切る音と、やすりの音も録ります。", "ビフォーアフターも撮っておきます。"]}, "hair": {"l": "美容室", "p": ["薬剤を混ぜるところ、泡でシャンプーしているところを撮ります。", "手元は、アップと少し離れた位置の両方で撮ります。", "アイロンを使うなら、その音も録ります。", "仕上がった髪にお客様が触れたときの声を録ります。", "ビフォーアフターも撮っておきます。"]}, "ashitsubo": {"l": "足つぼ", "p": ["痛がる声も録っておきます。GRANが動画の途中で使います。", "終わったあとの、お客様のひと言を撮ります。"]}, "pilates": {"l": "ピラティス・パーソナルジム", "p": ["いつものレッスン風景は避けます。見る人がまだ体験したことのない動きを選んで撮ります。"]}}, SX_DEF='facial';
+  st.ind=SX_DEF;
+  function sxEsc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function sxShow(k){
+    if(!SX[k]) k=SX_DEF;
+    $$('#sxInds button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-ind')===k); });
+    var d=SX[k], tag=(k===st.ind)?'<span class="sx-tag">あなたの業種</span>':'';
+    $('#sxIndBody').innerHTML='<b style="display:block;font-size:15.5px;font-weight:500;margin-bottom:4px">'+sxEsc(d.l)+tag+'</b><ul class="sx-dots">'+d.p.map(function(x){return '<li>'+sxEsc(x)+'</li>'}).join('')+'</ul>';
+  }
+  function sxSetInd(k){ st.ind=k; $$('#setInd button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-ind')===k); }); }
+  if($('#setInd')) $('#setInd').addEventListener('click',function(ev){ var b=ev.target.closest('button[data-ind]'); if(b) sxSetInd(b.getAttribute('data-ind')); });
+  if($('#sxInds')) $('#sxInds').addEventListener('click',function(ev){ var b=ev.target.closest('button[data-ind]'); if(b) sxShow(b.getAttribute('data-ind')); });
+  on('#openSatsuei',function(){ sxShow(st.ind); go('satsuei'); });
+  on('#backSatsuei',function(){ go('nokosu'); });
+  var KT={"map": {"l": "Googleマップ", "lead": "お店の名前や「地域名＋業種」で調べた人に、最初に見られる場所です。Googleマップのお店の情報は、Googleビジネスプロフィールで管理します。", "p": [["オーナー確認を済ませる", "Googleビジネスプロフィールで、お店の持ち主であることを確かめてもらう手続きです。確認が済んだお店のほうが、検索結果に出やすいとGoogleは案内しています。"], ["営業時間・定休日・住所・カテゴリは、変わったらすぐ直す", "年末年始や臨時休業など、いつもと違う日も入れます。お客様が来てみたら閉まっていた、ということを防げます。"], ["説明文には、来る人が知りたいことを書く", "どんな悩みの方が多いか、受けたあとにどう過ごせるか、どのくらいの間隔で通う方が多いかを書きます。技術の名前や受賞歴を並べても、初めての人には伝わりにくいです。"], ["写真と投稿を、少しずつ足していく", "施術の様子、個室、入口の写真があると、初めての人が当日の様子を思い浮かべられます。更新が続いていると、今も営業しているお店だと分かります。"], ["広告の枠のほかに、お金で順位を上げる方法はない", "Googleの案内にそう書かれています。「順位を上げます」という営業の電話を受けたら、すぐに契約せず、中身を確かめてください。"]]}, "ai": {"l": "AIの検索", "lead": "Googleで調べると、検索結果のいちばん上に、AIがまとめた答えが出ることがあります。Googleは、これを「AIによる概要」と呼んでいます。AIと会話しながら調べる「AIモード」という画面もあります。ここに書いたのは、Googleの公式の案内にもとづく内容です。", "p": [["AIのための特別な作業は要らない", "AI専用のファイルや、AI向けの書き方は不要だとGoogleは案内しています。ふつうの検索で見つけてもらうための準備が、そのまま役に立ちます。"], ["Googleビジネスプロフィールを整える", "プロフィールを整えると、お店の情報がAIの答えにも、ふつうの検索結果にも出やすくなると案内されています。「Googleマップ」のタブに書いたことが、そのまま当てはまります。"], ["ホームページやブログには、あなたのお店でしか書けないことを書く", "実際の施術の流れ、よく聞かれる質問への答え、お客様が話してくださった言葉などです。お客様の言葉を載せるのは、ご本人の許可をいただいたものだけです。どこにでもある説明文より、自分のお店の経験から書いた内容が選ばれやすくなります。"], ["料金やメニューが変わったら、すぐに直す", "情報は、いつも正しく新しくしておきます。ホームページ、Googleマップ、ホットペッパーで、内容がちがわないようにします。"], ["「すぐ上に出せる」という方法は使わない", "同じような内容のページを大量に作ることや、うその口コミや紹介を集めることは、役に立ちません。Googleのルール違反になることもあります。"]]}, "kuchi": {"l": "口コミ", "lead": "初めての方は、予約の前に口コミの数と中身を確かめることが多いです。", "p": [["お願いするのは、施術が終わってすぐ", "受けた直後が、仕上がりや体の変化をいちばん感じているときです。お会計のあとになると、お客様の気持ちはもう次の予定に向いています。口コミを書く画面のQRコードを用意しておき、その場でお見せします。"], ["「正直なご感想をお聞かせください」とお願いする", "「星5でお願いします」と頼むと、お客様は思ったとおりに書きにくくなります。"], ["口コミのお礼に、値引きやプレゼントは付けない", "引き換えに何かを渡すことは、Googleのルールで禁止されています。"], ["何を書けばいいか迷う方には、近い悩みの方の口コミを見てもらう", "書き方の参考にしてもらうだけです。内容を指定したり、よい評価に誘導したりはしません。"], ["具体的な口コミが、これから来る方の役に立つ", "来る前に困っていたことや、受けたあとの変化が書かれた口コミは、同じ悩みの方が自分のことのように読めます。何回目の来店か、担当者がどうだったかも、読む方の参考になります。「よかったです」だけが並ぶと、かえって本当かどうか疑われることがあります。"], ["いただいた口コミには返事を書く", "Googleも、口コミへの返信を勧めています。感想を大事に読んでいることが、これから来る人にも伝わります。"]]}, "line": {"l": "LINE", "lead": "友だち追加のすぐあとに届く「あいさつメッセージ」で、初めての方の予約を受けるための書き方です。", "p": [["吹き出しは、最初から2つに分けて書く", "1つの吹き出しに入るのは500文字までです。1つ目にお店の紹介、お客様の言葉、初回用のメニューを入れます。2つ目に空いている日時と予約のしかたを入れます。"], ["初回用のメニューは1つにしぼる", "いくつも並べると、選べずに止まってしまいます。メニュー名と並べて、かかる時間と初回の料金を書きます。"], ["かかる時間は、お店に着いてから帰るまでの時間で書く", "施術の時間だけを書くと、お客様は前後の予定を立てにくくなります。広告で見せている時間とも、そろえておきます。"], ["空いている日時は、始まる時刻を1つずつ書く", "「1/8（金）11:00／15:30」のように書きます。「14時〜18時あいています」と幅で書くと、何時に行けばいいかをお客様が考えることになります。直近の2〜3週間分を並べます。並べる日時は、週に1回入れ替えます。"], ["予約で送ってもらうのは、お名前と希望の日時だけ", "電話番号や詳しいお悩みは、日時が決まったあとにお聞きすれば十分です。まだ来たことのないお店で、たくさん入力してくれる人は多くありません。"], ["「通常価格」には、実際にふだん受けていただいている金額を書く", "その値段で受けた方がいない金額を通常価格として並べ、安く見せる書き方は、景品表示法の二重価格表示にあたるおそれがあります。"]]}, "repeat": {"l": "リピート", "lead": "2回目、3回目と通っていただくために、施術の最中からできることです。", "p": [["変化を記録して、お客様と一緒に見返す", "ご本人は、少しずつの変化を見落としやすいものです。写真や、その日の様子のメモを残しておき、来店のたびに一緒に見ます。このアプリで残した記録も使えます。"], ["同じ悩みの方の感想を、まとめて見てもらえるようにする", "ほかにも同じことで通っている方がいると分かると、お客様は続けやすくなります。載せるのは、ご本人の許可をいただいたものだけです。"], ["次の予約を取るときに、その日にすることまで伝える", "「今日はここまで来ました。次はこの部分を見ていきます」のように、目指すところを共有します。日にちだけを決めるより、来る理由がはっきりします。"], ["励ましの一言が、ずれていないか気をつける", "まだ変化を感じていない方に「だいぶよくなりましたね」と言うと、ちゃんと見てもらえていないと感じさせてしまいます。お客様の感じ方を先に聞いてから話します。"]]}}, ktCur='map';
+  function ktShow(k){
+    ktCur=k; var d=KT[k]; if(!d) return;
+    $('#ktTabs').innerHTML=Object.keys(KT).map(function(x){ return '<button type="button" data-kt="'+x+'"'+(x===k?' class="on"':'')+'>'+KT[x].l+'</button>' }).join('');
+    $('#ktLead').textContent=d.lead;
+    $('#ktBody').innerHTML=d.p.map(function(t){ return '<div class="kt-item"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>' }).join('');
+  }
+  $('#ktTabs').addEventListener('click',function(ev){ var b=ev.target.closest('[data-kt]'); if(b) ktShow(b.getAttribute('data-kt')); });
+  on('#openKotsu',function(){ ktShow(ktCur); go('kotsu'); window.scrollTo(0,0); });
+  on('#backKotsu',function(){ go('home'); });
+
+  /* ---------- 今月の目標（見本。ハート5つで小さく見せる。保存しない） ---------- */
+  var GOAL0={sales:1000000,'new':20,rec:20}, GBASE={sales:648000,'new':11,rec:12};
+  st.goal={sales:GOAL0.sales,'new':GOAL0['new'],rec:GOAL0.rec}; st.goalOn=true;
+  function setGoalOn(v){ st.goalOn=v; $$('#goalShow button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-g')==='on')===v) }); drawGoal(); }
+  if($('#goalShow')) $('#goalShow').addEventListener('click',function(ev){ var b=ev.target.closest('[data-g]'); if(b) setGoalOn(b.getAttribute('data-g')==='on'); });
+  function hearts(r){
+    var h='', pink='#D6336C', pale='#F2CFDB';
+    for(var i=0;i<5;i++){ var f=Math.max(0,Math.min(1,r*5-i))*100; h+='<i style="background-image:linear-gradient(90deg,'+pink+' '+f+'%,'+pale+' '+f+'%)">♥</i>'; }
+    return '<span class="hs" aria-hidden="true">'+h+'</span>';
+  }
+  function gfmt(k,n){ return k==='sales' ? (n>=10000 ? (Math.round(n/1000)/10)+'万' : yen(n)) : String(n) }
+  function drawGoal(){
+    if(!$('#goalRows') || typeof GBASE==='undefined' || !st.goal) return;
+    $('#goalCard').hidden=!st.goalOn; $('#goalSet').style.opacity=st.goalOn?'1':'.45';
+    var now=new Date(), last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+    var cur={sales:GBASE.sales+(st.nums?st.nums.sales:0),'new':GBASE['new']+(st.nums?st.nums['new']:0),rec:GBASE.rec};
+    var L={sales:['売上','円'],'new':['新規','人'],rec:['記録','件']};
+    $('#goalDays').textContent='あと'+(last-now.getDate())+'日';
+    $('#goalRows').innerHTML=['sales','new','rec'].map(function(k){
+      var g=st.goal[k]||0, r=g>0?cur[k]/g:0;
+      return '<div class="gr" aria-label="'+L[k][0]+' 目標'+gfmt(k,g)+L[k][1]+'のうち '+gfmt(k,cur[k])+L[k][1]+'"><span class="gk">'+L[k][0]+'</span>'+hearts(r)+
+        (r>=1?'<span class="ok">とどきました</span>':'')+'<span class="gv"><b>'+gfmt(k,cur[k])+'</b> / '+gfmt(k,g)+L[k][1]+'</span></div>';
+    }).join('');
+  }
+  [['#gSales','sales'],['#gNew','new'],['#gRec','rec']].forEach(function(a){
+    var el=$(a[0]); if(!el) return;
+    el.addEventListener('change',function(){ var n=parseInt(String(el.value).replace(/[^0-9]/g,''),10)||0; st.goal[a[1]]=n; el.value=yen(n); drawGoal(); });
+  });
+  function resetGoal(){ st.goal={sales:GOAL0.sales,'new':GOAL0['new'],rec:GOAL0.rec}; st.goalOn=true; if($('#gSales')){ $('#gSales').value=yen(GOAL0.sales); $('#gNew').value=GOAL0['new']; $('#gRec').value=GOAL0.rec; } setGoalOn(true); }
+  setGoalOn(true);
+  on('#goalToSet',function(){ $('#openSet').click(); setTimeout(function(){ var g=$('#goalShow'); if(g) g.scrollIntoView({block:'center'}); },250); });
   // 閉じたときは、数字とサロンの設定も見本にもどす
   function resetAll(){ reset(); resetNums(); resetSettings() }
   on('#back1',function(){
